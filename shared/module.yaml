@@ -13,6 +13,11 @@ dependencies:
   - $libs.androidx.lifecycle.viewmodel.compose
   - $libs.androidx.lifecycle.runtime.compose
 
+  - $libs.adaptive.layout
+  - $libs.adaptive.navigation
+
+  - $libs.navigation.compose
+
 dependencies@android:
   - $compose.uiTooling
 

@@ -19,33 +19,15 @@ import org.jetbrains.compose.resources.painterResource
 
 import org.example.berva.resources.Res
 import org.example.berva.resources.compose_multiplatform
+import org.example.berva.ui.screens.RootScreen
+import org.example.berva.ui.theme.AppTheme
 
 @Composable
 @Preview
 @DevelopmentEntryPoint
 fun App() {
-    MaterialTheme {
-        var showContent by remember { mutableStateOf(false) }
-        Column(
-            modifier = Modifier
-                .background(MaterialTheme.colorScheme.primaryContainer)
-                .safeContentPadding()
-                .fillMaxSize(),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            Button(onClick = { showContent = !showContent }) {
-                Text("Click me!")
-            }
-            AnimatedVisibility(showContent) {
-                val greeting = remember { Greeting().greet() }
-                Column(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    Image(painterResource(Res.drawable.compose_multiplatform), null)
-                    Text("Compose: $greeting")
-                }
-            }
-        }
+    AppTheme {
+        RootScreen()
+
     }
 }

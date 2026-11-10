@@ -1,0 +1,6 @@
+<resources>
+    <!--    Home Screen    -->
+    <string name="home_top_string">You have consumed</string>
+<!--   hardcoded, will fix later -->
+    <string name="home_bottom_string">of your daily water norm\nfor AI today (~12 ml of water)</string>
+</resources>
