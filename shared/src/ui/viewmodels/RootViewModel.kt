@@ -25,5 +25,6 @@ class RootViewModel : ViewModel() {
 
     fun onChatClosed() {
         _activeAiModel.value = null
+        _selectedTab.value = NavigationTab.Home
     }
 }

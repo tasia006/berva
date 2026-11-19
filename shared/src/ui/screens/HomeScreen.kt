@@ -42,7 +42,8 @@ import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun HomeScreen(
-    onModelSelect: (AiModelType) -> Unit = {}
+    onModelSelect: (AiModelType) -> Unit,
+    modifier: Modifier = Modifier
 ) {
     val dimensions = LocalDimensions.current
     val adaptiveInfo = currentWindowAdaptiveInfoV2()
