@@ -17,9 +17,9 @@ dependencies:
   - $libs.adaptive.navigation
 
   - $libs.navigation.compose
-
 dependencies@android:
   - $compose.uiTooling
+  - $libs.androidx.webkit
 
 settings:
   compose:

@@ -9,8 +9,8 @@ export function sendToNative(data) {
     const jsonString = JSON.stringify(payload);
 
     // проверка моста в андроид
-    if (window.KMPBridge && typeof window.KMPBridge.postMessage === "function") {
-      window.KMPBridge.postMessage(jsonString);
+    if (window.WebViewBridge && typeof window.WebViewBridge.postMessage === "function") {
+      window.WebViewBridge.postMessage(jsonString);
       console.log("[NativeBridge] Успешно отправлено в Android:", payload);
       return;
     }
@@ -19,15 +19,15 @@ export function sendToNative(data) {
     if (
       window.webkit &&
       window.webkit.messageHandlers &&
-      window.webkit.messageHandlers.KMPBridge &&
-      typeof window.webkit.messageHandlers.KMPBridge.postMessage === "function"
+      window.webkit.messageHandlers.WebViewBridge &&
+      typeof window.webkit.messageHandlers.WebViewBridge.postMessage === "function"
     ) {
-      window.webkit.messageHandlers.KMPBridge.postMessage(jsonString);
+      window.webkit.messageHandlers.WebViewBridge.postMessage(jsonString);
       console.log("[NativeBridge] Успешно отправлено в iOS:", payload);
       return;
     }
 
-    console.warn("[NativeBridge] Мост KMPBridge не найден в window", payload);
+    console.warn("[NativeBridge] Мост WebViewBridge не найден в window", payload);
   } catch (error) {
     console.error("[NativeBridge Error]:", error);
   }

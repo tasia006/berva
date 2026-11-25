@@ -38,11 +38,13 @@ initGPTInterceptor({
           provider: "openai",
           model: modelName,
           tokens: outputTokenCount,
-          text: text,
-          waterConsumption: waterConsumption
+          waterConsumption: waterConsumption,
+//          if debug mode is on passes text too
+          ...(window.__BERVA_DEBUG__ === true ? { text: text } : {})
         });
 
   } catch (error) {
     console.error("[ChatGPT Pipeline Error]:", error);
   }
+}
 });

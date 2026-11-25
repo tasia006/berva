@@ -20,18 +20,18 @@ fun AiModelType.toUiModel(): AiModelUi = when (this) {
         type = this,
         displayName = "DeepSeek",
         iconRes = Res.drawable.ic_deepseek,
-        url = this.url
+        url = this.service.startUrl
     )
     AiModelType.CHATGPT -> AiModelUi(
         type = this,
         displayName = "ChatGPT",
         iconRes = Res.drawable.ic_chatgpt,
-        url = this.url
+        url = this.service.startUrl
     )
     AiModelType.GEMINI -> AiModelUi(
         type = this,
         displayName = "Gemini",
         iconRes = Res.drawable.ic_gemini,
-        url = this.url
+        url = this.service.startUrl
     )
 }

@@ -22,7 +22,7 @@ import org.example.berva.domain.model.AiModelType
 import org.example.berva.navigation.NavigationTab
 import org.example.berva.ui.components.common.BottomNavigationBar
 import org.example.berva.ui.theme.LocalDimensions
-import org.example.berva.ui.viewmodels.RootViewModel
+import org.example.berva.viewmodels.RootViewModel
 
 @Composable
 fun RootScreen(

@@ -1,3 +1,30 @@
+const PART_PATH = /^\/message\/content\/parts\/(\d+)$/;
+
+
+function deltaDecoder() {
+  let path = "";
+  let op = "";
+
+  function decode(raw, out = []) {
+    if (!raw || typeof raw !== "object") return out;
+
+    if (typeof raw.p === "string") path = raw.p;
+    if (typeof raw.o === "string") op = raw.o;
+
+    if (Array.isArray(raw.v)) {
+      for (const nested of raw.v) decode(nested, out);
+      return out;
+    }
+
+    if (!("v" in raw)) return out;
+
+    out.push({ path, op, value: raw.v });
+    return out;
+  }
+
+  return decode;
+}
+
 // Создаём объект для хранения сообщения.
 function createCapture(message, startedAt) {
   return {
@@ -18,44 +45,31 @@ function createCapture(message, startedAt) {
   };
 }
 
-
 // Применяем изменение к сохранённому сообщению.
-function applyPatch(capture, patch) {
-  if (!capture || !patch) return;
+function applyOperation(capture, { path, op, value }) {
+  if (!capture) return;
 
-  // Проверяем, относится ли изменение к части текста.
-  const contentMatch = patch.p?.match(
-    /^\/message\/content\/parts\/(\d+)$/
-  );
+  const contentMatch = PART_PATH.exec(path);
 
-  if (
-    contentMatch &&
-    typeof patch.v === "string"
-  ) {
+  if (contentMatch && typeof value === "string") {
     const index = Number(contentMatch[1]);
 
-    if (patch.o === "append") {
-      capture.parts[index] =
-        (capture.parts[index] || "") + patch.v;
-
-    } else if (
-      patch.o === "replace" ||
-      patch.o === "add"
-    ) {
-      capture.parts[index] = patch.v;
+    if (op === "append") {
+      capture.parts[index] = (capture.parts[index] ?? "") + value;
+    } else if (op === "replace" || op === "add") {
+      capture.parts[index] = value;
     }
+    return;
   }
 
   // Обновляем статус сообщения.
-  if (patch.p === "/message/status") {
-    capture.status = patch.v;
-  }
+  if (path === "/message/status") {
+      capture.status = value;
+      return;
+    }
 
   // Обновляем признак завершения хода.
-  if (
-    patch.p === "/message/end_turn" &&
-    patch.v === true
-  ) {
+  if (path === "/message/end_turn" && value === true) {
     capture.endTurn = true;
   }
 }
@@ -96,7 +110,6 @@ function finishCapture(capture, reason, onCapture) {
   console.log("Время генерации:", result.latencyMs, "мс");
   console.log("Результат целиком:", result);
 
-  // Позже здесь можно подключить передачу результата в Kotlin.
   if (typeof onCapture === "function") {
     try {
       onCapture(result);
@@ -114,6 +127,8 @@ function finishCapture(capture, reason, onCapture) {
 export function createEventHandler(startedAt, options = {}) {
   let capture = null;
 
+  const decode = deltaDecoder();
+
   return function handleEvent(event) {
 
     // Проверяем, не завершился ли поток.
@@ -122,55 +137,47 @@ export function createEventHandler(startedAt, options = {}) {
       return;
     }
 
+    // Нас интересуют только delta-события.
+    if (event.type !== "delta") return;
+
     // Получаем данные события.
     let data;
 
     try {
-      data = JSON.parse(event.data);
-    } catch {
-      return;
-    }
+          data = JSON.parse(event.data);
+        } catch (error) {
+          // Не глотаем молча: потерянное событие = потерянный текст.
+          if (options.debug) {
+            console.warn(
+              "[GPT Capture] Не удалось разобрать delta-событие:",
+              event.data
+            );
+          }
+          return;
+        }
 
-    // Нас интересуют только delta-события.
-    if (event.type !== "delta") return;
+    const operations = decode(data);
 
-    // Проверяем, появилось ли новое сообщение ассистента.
-    const message = data?.v?.message;
+    for (const operation of operations) {
 
-    if (
-      message?.author?.role === "assistant" &&
-      message?.channel === "final"
-    ) {
-      // Не создаём объект заново для уже известного сообщения.
+      // Появилось новое сообщение ассистента?
+      const message = operation.value?.message;
+
       if (
-        !capture ||
-        capture.messageId !== message.id
+        message?.author?.role === "assistant" &&
+        message?.channel === "final" &&
+        (!capture || capture.messageId !== message.id)
       ) {
-        capture = createCapture(
-          message,
-          startedAt
-        );
+        capture = createCapture(message, startedAt);
 
         console.log(
           "[GPT Capture] Найден финальный ответ:",
           message.id
         );
+        continue;
       }
-    }
 
-    // Обрабатываем массив изменений.
-    if (Array.isArray(data?.v)) {
-      for (const patch of data.v) {
-        applyPatch(capture, patch);
-      }
-    }
-
-    // Обрабатываем одиночное изменение.
-    else if (
-      typeof data?.p === "string" &&
-      data?.o
-    ) {
-      applyPatch(capture, data);
+      applyOperation(capture, operation);
     }
   };
 }

@@ -1,33 +1,46 @@
 package org.example.berva.ui.screens
 
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.ui.Modifier
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
 import org.example.berva.domain.model.AiModelType
-import org.example.berva.ui.components.webview.NativeWebView
+import org.example.berva.viewmodels.AiChatViewModel
+import org.example.berva.webview.NativeWebView
 
 @Composable
 fun AiChatScreen(
     modelType: AiModelType,
     modifier: Modifier = Modifier,
-    onBackClick: () -> Unit
+    onBackClick: () -> Unit,
+    viewModel: AiChatViewModel = viewModel(key = modelType.name) {
+        AiChatViewModel(modelType.service)
+    }
 ) {
+    val script by viewModel.script.collectAsStateWithLifecycle()
+
     Box(
         modifier = modifier
             .fillMaxSize()
             .statusBarsPadding()
-            .navigationBarsPadding()
     ) {
-        NativeWebView(
-            url = modelType.url,
-            onBackClick = onBackClick,
-            modifier = Modifier.fillMaxSize()
-        )
+        script?.let { js ->
+//          when the key changes compose deletes old instance of ServiceWebView (calling onRelease from AndroidView)
+//          and creates a new instance
+            key(modelType) {
+                NativeWebView(
+                    service = modelType.service,
+                    onBackClick = onBackClick,
+                    onMessageReceived = viewModel::onMessageReceived,
+                    script = js,
+                    modifier = Modifier.fillMaxSize()
+                )
+            }
+        }
     }
 }

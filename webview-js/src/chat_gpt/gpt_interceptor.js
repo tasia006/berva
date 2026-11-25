@@ -5,12 +5,10 @@ import { createEventHandler } from "./sse-parser.js";
 // для ошибок, чтобы не нарушать работу гпт и потом передавать в котлин
 function reportError(code, message, error = null) {
   console.error(`[GPTJS] ${code}: ${message}`, error || "");
-
-  // Позже здесь появится передача события в Kotlin.
 }
 
 export function initGPTInterceptor(options = {}) {
-  "use strict";
+//  "use strict";
   const SCRIPT_VERSION = 1;
   const DEBUG = true;
 

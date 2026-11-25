@@ -1,11 +1,14 @@
-package org.example.berva.ui.components.webview
+package org.example.berva.webview
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import org.example.berva.domain.model.AiService
 
 @Composable
 expect fun NativeWebView(
-    url: String,
+    service: AiService,
     onBackClick: () -> Unit,
+    onMessageReceived: (String) -> Unit,
+    script: String,
     modifier: Modifier = Modifier
 )

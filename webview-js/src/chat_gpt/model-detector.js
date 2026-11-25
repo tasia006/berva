@@ -15,5 +15,5 @@ export function detectGPTModel() {
     console.warn("[GPT Model Detector Warning]:", error);
   }
 
-  return DEFAULT_FREE_MODEL;
+  return DEFAULT_MODEL;
 }
