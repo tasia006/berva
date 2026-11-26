@@ -14,3 +14,5 @@ ideas.md
 /.idea/
 .idea/
 /for_record
+node_modules/
+dist/

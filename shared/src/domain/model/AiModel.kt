@@ -2,7 +2,7 @@ package org.example.berva.domain.model
 
 import org.example.berva.webview.NavigationPolicy
 
-data class AiService(
+data class AiModel(
     val id: String,
     val startUrl: String,
     val scriptPath: String,

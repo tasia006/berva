@@ -10,7 +10,7 @@ import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.example.berva.domain.model.AiModelType
-import org.example.berva.viewmodels.AiChatViewModel
+import org.example.berva.viewmodel.AiChatViewModel
 import org.example.berva.webview.NativeWebView
 
 @Composable
@@ -18,7 +18,10 @@ fun AiChatScreen(
     modelType: AiModelType,
     modifier: Modifier = Modifier,
     onBackClick: () -> Unit,
+//    if there's a viewmodel in memory viewModel() pulls it, if not - creates a new one
+//    key allows to have one viewmodel per model
     viewModel: AiChatViewModel = viewModel(key = modelType.name) {
+//        lambda "explaining" how to construct a AiChatViewModel
         AiChatViewModel(modelType.service)
     }
 ) {

@@ -1,4 +1,4 @@
-package org.example.berva.viewmodels
+package org.example.berva.viewmodel
 
 import androidx.lifecycle.ViewModel
 import kotlinx.coroutines.flow.MutableStateFlow

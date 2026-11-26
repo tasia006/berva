@@ -14,8 +14,7 @@ class NavigationPolicy(
 
         val isAuthOver = isFromAuth && isToService
 
-        val isAllowed = isToService || isToNativeAuth ||
-                (isFromAuth && isToExternalAuth)
+        val isAllowed = isToService || isToNativeAuth || isToExternalAuth
 
         return isAllowed to isAuthOver
     }

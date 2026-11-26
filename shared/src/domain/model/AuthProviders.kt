@@ -1,4 +1,4 @@
-package org.example.berva.webview
+package org.example.berva.domain.model
 
 object AuthProviders {
     private val googleSuffixes = listOf(
