@@ -1,0 +1,106 @@
+package org.example.berva.root.presentation
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.windowInsetsTopHeight
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
+import org.example.berva.ai_chat.presentation.AiChatScreen
+import org.example.berva.analytics.presentation.AnalyticsScreen
+import org.example.berva.core.domain.model.AiModelType
+import org.example.berva.core.presentation.theme.LocalDimensions
+import org.example.berva.home.presentation.HomeScreen
+import org.example.berva.root.presentation.components.BottomNavigationBar
+import org.example.berva.settings.presentation.SettingsScreen
+
+@Composable
+fun RootScreen(
+    modifier: Modifier = Modifier,
+    viewModel: RootViewModel = viewModel { RootViewModel() }
+) {
+    val selectedTab by viewModel.selectedTab.collectAsStateWithLifecycle()
+    val activeAiModel by viewModel.activeAiModel.collectAsStateWithLifecycle()
+
+    Box(modifier = modifier.fillMaxSize()) {
+        val aiModel = activeAiModel
+        if (aiModel != null) {
+            AiChatScreen(
+                modelType = aiModel,
+                onBackClick = viewModel::onChatClosed
+            )
+        } else {
+            MainScaffold(
+                selectedTab = selectedTab,
+                onTabSelected = viewModel::onTabSelected,
+                onModelSelect = viewModel::onModelSelected
+            )
+        }
+        StatusBarBackground(modifier = Modifier.align(Alignment.TopCenter))
+    }
+}
+
+@Composable
+private fun MainScaffold(
+    selectedTab: NavigationTab,
+    onTabSelected: (NavigationTab) -> Unit,
+    onModelSelect: (AiModelType) -> Unit
+) {
+    val dimensions = LocalDimensions.current
+
+    Scaffold(
+        containerColor = MaterialTheme.colorScheme.background,
+        bottomBar = {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .navigationBarsPadding()
+                    .padding(bottom = dimensions.bottomNavBottomPadding),
+                contentAlignment = Alignment.Center
+            ) {
+                BottomNavigationBar(
+                    selectedTab = selectedTab,
+                    onTabSelected = onTabSelected,
+                    contentColor = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.padding(horizontal = dimensions.paddingMedium)
+                )
+            }
+        }
+    ) { innerPadding ->
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(top = innerPadding.calculateTopPadding())
+        ) {
+            when (selectedTab) {
+                NavigationTab.Home -> HomeScreen(onModelSelect = onModelSelect)
+                NavigationTab.Analytics -> AnalyticsScreen()
+                NavigationTab.Settings -> SettingsScreen()
+            }
+        }
+    }
+}
+
+@Composable
+private fun StatusBarBackground(
+    modifier: Modifier = Modifier
+) {
+    Spacer(
+        modifier = modifier
+            .fillMaxWidth()
+            .windowInsetsTopHeight(WindowInsets.statusBars)
+            .background(MaterialTheme.colorScheme.primary)
+    )
+}
