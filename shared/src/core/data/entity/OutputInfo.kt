@@ -32,14 +32,14 @@ data class OutputInfo (
     @ColumnInfo(name = "latency_ms")
     val latencyMs: Long,
 
-    @ColumnInfo(name = "min_water_ml")
-    val minWaterMl: Double,
+    @ColumnInfo(name = "min_water_vol")
+    val minWaterVol: Double,
 
-    @ColumnInfo(name = "max_water_ml")
-    val maxWaterMl: Double,
+    @ColumnInfo(name = "max_water_vol")
+    val maxWaterVol: Double,
 
-    @ColumnInfo(name = "mid_water_ml")
-    val midWaterMl: Double,
+    @ColumnInfo(name = "mid_water_vol")
+    val midWaterVol: Double,
 
     val timestamp: Long
 )

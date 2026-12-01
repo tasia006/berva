@@ -11,31 +11,28 @@ interface OutputInfoDAO {
     @Insert
     suspend fun insertOutput(output: OutputInfo)
 
-    @Query("SELECT SUM(mid_water_ml) FROM outputs_info WHERE timestamp >= :startOfDayTimestamp")
-    fun getTodayWaterSum(startOfDayTimestamp: Long): Flow<Double?>
-
     @Query("""
-    SELECT SUM(mid_water_ml) 
+    SELECT SUM(mid_water_vol) 
     FROM outputs_info 
-    WHERE timestamp >= :startOfDayTimestamp AND timestamp <= :endOfDayTimestamp
+    WHERE timestamp >= :startOfPeriodTimestamp AND timestamp <= :endOfPeriodTimestamp
 """)
-    fun getWaterSumForDay(
-        startOfDayTimestamp: Long,
-        endOfDayTimestamp: Long
+    fun getWaterSumForPeriod(
+        startOfPeriodTimestamp: Long,
+        endOfPeriodTimestamp: Long
     ): Flow<Double?>
 
     @Query("""
-    SELECT SUM(o.mid_water_ml) 
+    SELECT SUM(o.mid_water_vol) 
     FROM outputs_info o
     INNER JOIN ai_models m ON o.model_id = m.id
     WHERE m.name = :modelName 
-      AND o.timestamp >= :startOfDayTimestamp 
-      AND o.timestamp <= :endOfDayTimestamp
+      AND o.timestamp >= :startOfPeriodTimestamp
+      AND o.timestamp <= :endOfPeriodTimestamp
 """)
-    fun getWaterSumForModelNameAndDay(
+    fun getWaterSumForModelAndPeriod(
         modelName: String,
-        startOfDayTimestamp: Long,
-        endOfDayTimestamp: Long
+        startOfPeriodTimestamp: Long,
+        endOfPeriodTimestamp: Long
     ): Flow<Double?>
 
 }
