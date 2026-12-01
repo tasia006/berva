@@ -1,0 +1,9 @@
+package org.example.berva.root.presentation.state
+
+import org.example.berva.core.domain.model.AiService
+import org.example.berva.root.presentation.NavigationTab
+
+data class RootState (
+    val selectedTab: NavigationTab = NavigationTab.Home,
+    val selectedModel: AiService? = null
+)

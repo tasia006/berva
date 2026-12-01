@@ -37,7 +37,7 @@ import androidx.core.content.FileProvider
 import androidx.core.net.toUri
 import androidx.webkit.WebViewCompat
 import androidx.webkit.WebViewFeature
-import org.example.berva.ai_chat.domain.model.AiModel
+import org.example.berva.ai_chat.domain.model.AiServiceConfig
 import org.example.berva.core.domain.config.isDebug
 import java.io.File
 
@@ -46,7 +46,7 @@ private const val TAG = "BERVA_LOG"
 
 @Composable
 actual fun NativeWebView(
-    service: AiModel,
+    service: AiServiceConfig,
     onBackClick: () -> Unit,
     onMessageReceived: (String) -> Unit,
     script: String,
@@ -207,7 +207,7 @@ private fun createCustomWebChromeClient(
 }
 
 private fun WebView.createCustomWebViewClient(
-    service: AiModel,
+    service: AiServiceConfig,
     isDebugMode: Boolean,
     uriHandler: UriHandler,
     onRenderGone: () -> Unit
@@ -293,7 +293,7 @@ private fun WebView.createCustomWebViewClient(
 }
 
 private fun WebView.setupBridgeAndScripts(
-    service: AiModel,
+    service: AiServiceConfig,
     script: String,
     isDebugMode: Boolean,
     onMessage: (String) -> Unit

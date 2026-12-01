@@ -6,7 +6,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.viewinterop.UIKitView
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.cinterop.readValue
-import org.example.berva.ai_chat.domain.model.AiModel
+import org.example.berva.ai_chat.domain.model.AiServiceConfig
 import platform.CoreGraphics.CGRectZero
 import platform.Foundation.NSURL
 import platform.Foundation.NSURLRequest
@@ -18,7 +18,7 @@ private const val TAG = "BERVA_LOG"
 @OptIn(ExperimentalForeignApi::class)
 @Composable
 actual fun NativeWebView(
-    service: AiModel,
+    service: AiServiceConfig,
     onBackClick: () -> Unit,
     onMessageReceived: (String) -> Unit,
     script: String,

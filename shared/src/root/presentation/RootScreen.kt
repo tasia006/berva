@@ -20,10 +20,11 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.example.berva.ai_chat.presentation.AiChatScreen
 import org.example.berva.analytics.presentation.AnalyticsScreen
-import org.example.berva.core.domain.model.AiModelType
+import org.example.berva.core.domain.model.AiService
 import org.example.berva.core.presentation.theme.LocalDimensions
 import org.example.berva.home.presentation.HomeScreen
 import org.example.berva.root.presentation.components.BottomNavigationBar
+import org.example.berva.root.presentation.state.RootIntent
 import org.example.berva.settings.presentation.SettingsScreen
 
 @Composable
@@ -31,21 +32,20 @@ fun RootScreen(
     modifier: Modifier = Modifier,
     viewModel: RootViewModel = viewModel { RootViewModel() }
 ) {
-    val selectedTab by viewModel.selectedTab.collectAsStateWithLifecycle()
-    val activeAiModel by viewModel.activeAiModel.collectAsStateWithLifecycle()
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
     Box(modifier = modifier.fillMaxSize()) {
-        val aiModel = activeAiModel
+        val aiModel = uiState.selectedModel
         if (aiModel != null) {
             AiChatScreen(
                 modelType = aiModel,
-                onBackClick = viewModel::onChatClosed
+                onBackClick = { viewModel.onIntent(RootIntent.CloseChat) }
             )
         } else {
             MainScaffold(
-                selectedTab = selectedTab,
-                onTabSelected = viewModel::onTabSelected,
-                onModelSelect = viewModel::onModelSelected
+                selectedTab = uiState.selectedTab,
+                onTabSelected = { tab -> viewModel.onIntent(RootIntent.SelectTab(tab)) },
+                onModelSelect = { model -> viewModel.onIntent(RootIntent.SelectModel(model)) }
             )
         }
         StatusBarBackground(modifier = Modifier.align(Alignment.TopCenter))
@@ -56,7 +56,7 @@ fun RootScreen(
 private fun MainScaffold(
     selectedTab: NavigationTab,
     onTabSelected: (NavigationTab) -> Unit,
-    onModelSelect: (AiModelType) -> Unit
+    onModelSelect: (AiService) -> Unit
 ) {
     val dimensions = LocalDimensions.current
 

@@ -2,7 +2,7 @@ package org.example.berva.ai_chat.domain.model
 
 import org.example.berva.ai_chat.domain.policy.WebNavigationPolicy
 
-data class AiModel(
+data class AiServiceConfig(
     val id: String,
     val startUrl: String,
     val scriptPath: String,

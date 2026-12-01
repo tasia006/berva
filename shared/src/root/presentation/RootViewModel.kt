@@ -4,26 +4,35 @@ import androidx.lifecycle.ViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import org.example.berva.core.domain.model.AiModelType
+import kotlinx.coroutines.flow.update
+import org.example.berva.root.presentation.state.RootIntent
+import org.example.berva.root.presentation.state.RootState
 
-class RootViewModel : ViewModel() {
+class RootViewModel() : ViewModel() {
 //    NavigationTab.Home is default
-    private val _selectedTab: MutableStateFlow<NavigationTab> = MutableStateFlow(NavigationTab.Home)
-    val selectedTab: StateFlow<NavigationTab> = _selectedTab.asStateFlow()
+    private val _uiState = MutableStateFlow(RootState())
+    val uiState: StateFlow<RootState> = _uiState.asStateFlow()
+    fun onIntent(intent: RootIntent) {
+        when (intent) {
+            is RootIntent.SelectTab -> {
+//               updates rootstate by copying its previous state
+//               initializing it with new values being passed
+                _uiState.update { it.copy(selectedTab = intent.tab) }
+            }
 
-    private val _activeAiModel = MutableStateFlow<AiModelType?>(null)
-    val activeAiModel: StateFlow<AiModelType?> = _activeAiModel.asStateFlow()
+            is RootIntent.SelectModel -> {
+                _uiState.update { it.copy(selectedModel = intent.model) }
+            }
 
-    fun onTabSelected(tab: NavigationTab) {
-        _selectedTab.value = tab
-    }
-
-    fun onModelSelected(model: AiModelType) {
-        _activeAiModel.value = model
-    }
-
-    fun onChatClosed() {
-        _activeAiModel.value = null
-        _selectedTab.value = NavigationTab.Home
+//            doesn't require "is" since CloseChat is data object
+            RootIntent.CloseChat -> {
+                _uiState.update {
+                    it.copy(
+                        selectedModel = null,
+                        selectedTab = NavigationTab.Home
+                    )
+                }
+            }
+        }
     }
 }

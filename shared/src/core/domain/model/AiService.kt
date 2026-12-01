@@ -1,11 +1,11 @@
 package org.example.berva.core.domain.model
 
-import org.example.berva.ai_chat.domain.model.AiModel
+import org.example.berva.ai_chat.domain.model.AiServiceConfig
 import org.example.berva.ai_chat.domain.model.AuthProviders
 
-enum class AiModelType(val service: AiModel) {
+enum class AiService(val service: AiServiceConfig) {
     CHATGPT(
-        AiModel(
+        AiServiceConfig(
             id = "chatgpt",
             startUrl = "https://chatgpt.com",
             scriptPath = "files/chatgpt.bundle.js",
@@ -15,7 +15,7 @@ enum class AiModelType(val service: AiModel) {
         )
     ),
     DEEPSEEK(
-        AiModel(
+        AiServiceConfig(
             id = "deepseek",
             startUrl = "https://chat.deepseek.com",
             scriptPath = "files/deepseek.bundle.js",
@@ -25,7 +25,7 @@ enum class AiModelType(val service: AiModel) {
         )
     ),
     GEMINI(
-        AiModel(
+        AiServiceConfig(
             id = "gemini",
             startUrl = "https://gemini.google.com",
             scriptPath = "files/gemini.bundle.js",

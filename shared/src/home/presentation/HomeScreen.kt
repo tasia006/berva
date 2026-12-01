@@ -26,7 +26,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.window.core.layout.WindowSizeClass
-import org.example.berva.core.domain.model.AiModelType
+import org.example.berva.core.domain.model.AiService
 import org.example.berva.core.presentation.components.PrimaryButton
 import org.example.berva.core.presentation.theme.LocalDimensions
 import org.example.berva.home.presentation.components.AnimatedVolumeProgressBar
@@ -40,7 +40,7 @@ import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun HomeScreen(
-    onModelSelect: (AiModelType) -> Unit,
+    onModelSelect: (AiService) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val dimensions = LocalDimensions.current
@@ -65,7 +65,7 @@ fun HomeScreen(
     // val isTabletop = windowPosture.isTabletop()
 
     BoxWithConstraints(
-        modifier = Modifier.fillMaxSize()
+        modifier = modifier.fillMaxSize()
     ){
         WaveBackground(
             isEntered = isScreenLoaded,
@@ -162,12 +162,12 @@ private fun TopZone(
 }
 @Composable
 private fun BottomZone(
-    onModelSelect: (AiModelType) -> Unit,
+    onModelSelect: (AiService) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val dimensions = LocalDimensions.current
 
-    val uiModels = remember { AiModelType.entries.map { it.toUiModel() } }
+    val uiModels = remember { AiService.entries.map { it.toUiModel() } }
 
     Column(
         modifier = modifier.widthIn(max = 480.dp),
