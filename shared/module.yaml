@@ -12,11 +12,10 @@ dependencies:
   - $compose.hotReload.runtimeApi
   - $libs.androidx.lifecycle.viewmodel.compose
   - $libs.androidx.lifecycle.runtime.compose
-
   - $libs.adaptive.layout
-  - $libs.adaptive.navigation
+  - $libs.room.runtime
+  - $libs.sqlite.bundled
 
-  - $libs.navigation.compose
 dependencies@android:
   - $compose.uiTooling
   - $libs.androidx.webkit
