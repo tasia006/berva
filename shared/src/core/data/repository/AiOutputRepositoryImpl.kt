@@ -29,7 +29,7 @@ class AiOutputRepositoryImpl(
             val providerId = providerDao.getProviderIdByName(providerName)
                 ?: providerDao.insertProvider(AiProvider(name = providerName))
 
-            val modelName = (payload.model ?: providerName).lowercase()
+            val modelName = payload.model.lowercase()
             val modelId = modelDao.getModelIdByName(modelName)
                 ?: modelDao.insertModel(AiModel(providerId = providerId, name = modelName))
 
@@ -40,7 +40,7 @@ class AiOutputRepositoryImpl(
                 latencyMs = 0,
                 minWaterVol = water.min,
                 maxWaterVol = water.max,
-                midWaterVol = water.avg,
+                midWaterVol = water.mean,
                 timestamp = payload.timestamp
             )
 

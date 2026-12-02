@@ -19,7 +19,9 @@ import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.example.berva.ai_chat.presentation.AiChatScreen
+import org.example.berva.ai_chat.presentation.AiChatViewModel
 import org.example.berva.analytics.presentation.AnalyticsScreen
+import org.example.berva.core.di.AppContainer
 import org.example.berva.core.domain.model.AiService
 import org.example.berva.core.presentation.theme.LocalDimensions
 import org.example.berva.home.presentation.HomeScreen
@@ -28,17 +30,27 @@ import org.example.berva.root.presentation.state.RootIntent
 import org.example.berva.settings.presentation.SettingsScreen
 
 @Composable
-fun RootScreen(
-    modifier: Modifier = Modifier,
-    viewModel: RootViewModel = viewModel { RootViewModel() }
+fun RootScreen(container: AppContainer?,
+               modifier: Modifier = Modifier,
+               viewModel: RootViewModel = viewModel { RootViewModel() }
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
     Box(modifier = modifier.fillMaxSize()) {
         val aiModel = uiState.selectedModel
-        if (aiModel != null) {
+        if (aiModel != null && container != null) {
+//            we create aichatviewmodel component through factory
+//            because if we access constructor directly aichatviewmodel will be recreated
+//            with every recomposition;
+//            while viewModel() accesses ViewModelStore and stores viewmodel in its cache
+            val chatViewModel: AiChatViewModel = viewModel(
+                key = aiModel.name,
+                factory = AiChatViewModel.factory(container, aiModel)
+            )
+
             AiChatScreen(
                 modelType = aiModel,
+                viewModel = chatViewModel,
                 onBackClick = { viewModel.onIntent(RootIntent.CloseChat) }
             )
         } else {

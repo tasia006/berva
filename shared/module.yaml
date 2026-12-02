@@ -21,6 +21,7 @@ dependencies:
 dependencies@android:
   - $compose.uiTooling
   - $libs.androidx.webkit
+  - $libs.androidx.activity.compose
 
 settings:
   compose:
@@ -29,3 +30,10 @@ settings:
       packageName: org.example.berva.resources
       # Generate public accessors so other modules (and previews) can use Res.*
       exposedAccessors: true
+  kotlin:
+    serialization:
+      format: json
+      version: 1.13.0
+    ksp:
+      processors:
+        - $libs.room.compiler

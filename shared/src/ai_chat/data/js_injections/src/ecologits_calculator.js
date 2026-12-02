@@ -10,7 +10,7 @@ import { llmImpacts, isRangeValue } from "@ecologits/ecologits.js";
  * @param {number} params.requestLatency - время ответа в СЕКУНДАХ
  * @param {string} [params.electricityMixZone] - (опционально) ISO 3166-1 alpha-3 код зоны электросети (например, "USA", "FRA", "SWE")
  *
- * @returns {{ value: number, min: number, max: number, unit: string } | null}
+ * @returns {{ mean: number, min: number, max: number, unit: string } | null}
  */
 export function calculateWaterConsumption({
   provider,
@@ -59,22 +59,22 @@ export function calculateWaterConsumption({
     }
 
     const wcf = impacts.wcf;
-    let value = 0;
+    let mean = 0;
     let min = 0;
     let max = 0;
 
     if (isRangeValue(wcf.value)) {
       min = wcf.value.min;
       max = wcf.value.max;
-      value = wcf.value.mean;
+      mean = wcf.value.mean;
     } else {
-      value = Number(wcf.value);
-      min = value;
-      max = value;
+      mean = Number(wcf.value);
+      min = mean;
+      max = mean;
     }
 
     return {
-      value,
+      mean,
       min,
       max,
       unit: wcf.unit

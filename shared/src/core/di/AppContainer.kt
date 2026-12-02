@@ -1,0 +1,26 @@
+package org.example.berva.core.di
+
+import androidx.room.RoomDatabase
+import org.example.berva.ai_chat.data.repository.ScriptRepositoryImpl
+import org.example.berva.ai_chat.domain.repository.ScriptRepository
+import org.example.berva.core.data.database.BervaDB
+import org.example.berva.core.data.database.createBervaDatabase
+import org.example.berva.core.data.repository.AiOutputRepositoryImpl
+import org.example.berva.core.domain.repository.AiOutputRepository
+
+// AppContainer is a DI class for the whole app, which keeps
+// all the repositories (but initializes each only as it is being called)
+class AppContainer(private val databaseBuilder: RoomDatabase.Builder<BervaDB>) {
+
+    private val database: BervaDB by lazy { createBervaDatabase(databaseBuilder) }
+
+    val aiOutputRepository: AiOutputRepository by lazy {
+        AiOutputRepositoryImpl(
+            providerDao = database.aiProviderDao(),
+            modelDao = database.aiModelDao(),
+            outputInfoDao = database.outputInfoDao(),
+        )
+    }
+
+    val scriptRepository: ScriptRepository by lazy { ScriptRepositoryImpl() }
+}

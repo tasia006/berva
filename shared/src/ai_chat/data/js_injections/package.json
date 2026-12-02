@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "esbuild src/pipelines/chatgpt_pipeline.js --bundle --minify --outfile=../shared/composeResources/files/chatgpt.bundle.js",
+    "build": "esbuild src/pipelines/chatgpt_pipeline.js --bundle --minify --outfile=../../../../composeResources/files/chatgpt.bundle.js",
     "test": "node --test tests"
   },
   "devDependencies": {

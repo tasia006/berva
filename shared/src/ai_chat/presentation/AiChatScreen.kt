@@ -12,8 +12,6 @@ import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
-import org.example.berva.ai_chat.data.repository.ScriptRepositoryImpl
 import org.example.berva.ai_chat.presentation.state.AiChatIntent
 import org.example.berva.ai_chat.presentation.state.AiChatState
 import org.example.berva.ai_chat.presentation.webview.NativeWebView
@@ -22,18 +20,9 @@ import org.example.berva.core.domain.model.AiService
 @Composable
 fun AiChatScreen(
     modelType: AiService,
-    modifier: Modifier = Modifier,
+    viewModel: AiChatViewModel,
     onBackClick: () -> Unit,
-//    if there's a viewmodel in memory viewModel() pulls it,
-//    if not - creates a new one using instructions in curly braces
-//    key allows to have one viewmodel per model
-    viewModel: AiChatViewModel = viewModel(key = modelType.name) {
-
-            AiChatViewModel(
-                service = modelType.service,
-                scriptRepository = ScriptRepositoryImpl()
-            )
-    }
+    modifier: Modifier = Modifier
 ) {
 //    collectAsStateWithLifecycle allows to subscribe on a StateFlow
 //    and pauses the subscription when ui runs background.

@@ -15,5 +15,5 @@ data class AiResponsePayloadDto(
 data class WaterConsumptionDto(
     val min: Double = 0.0,
     val max: Double = 0.0,
-    val avg: Double = 0.0
+    val mean: Double = 0.0
 )
