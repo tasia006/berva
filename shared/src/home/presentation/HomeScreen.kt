@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
@@ -25,12 +26,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.window.core.layout.WindowSizeClass
 import org.example.berva.core.domain.model.AiService
 import org.example.berva.core.presentation.components.PrimaryButton
 import org.example.berva.core.presentation.theme.LocalDimensions
 import org.example.berva.home.presentation.components.AnimatedVolumeProgressBar
 import org.example.berva.home.presentation.components.WaveBackground
+import org.example.berva.home.presentation.state.HomeState
 import org.example.berva.resources.Res
 import org.example.berva.resources.home_bottom_string
 import org.example.berva.resources.home_top_string
@@ -41,8 +44,10 @@ import org.jetbrains.compose.resources.stringResource
 @Composable
 fun HomeScreen(
     onModelSelect: (AiService) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    viewModel: HomeViewModel,
 ) {
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val dimensions = LocalDimensions.current
     val adaptiveInfo = currentWindowAdaptiveInfoV2()
     val windowSizeClass = adaptiveInfo.windowSizeClass
@@ -66,62 +71,77 @@ fun HomeScreen(
 
     BoxWithConstraints(
         modifier = modifier.fillMaxSize()
-    ){
+    ) {
         WaveBackground(
             isEntered = isScreenLoaded,
             modifier = Modifier.fillMaxSize()
         )
 
-        if (isExpandedWidth){
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-//                    we set screen height as minimum for the scroll to work
-//                    properly if there's a lot of content
-                    .heightIn(min = maxHeight)
-//                    rememberScrollable allows to save the state of scroll
-//                    regardless screen rotation
-                    .verticalScroll(rememberScrollState())
-                    .padding(
-                        horizontal = dimensions.paddingLarge,
-                        vertical = dimensions.paddingLarge
-                    ),
-                horizontalArrangement = Arrangement.spacedBy(dimensions.spacingMedium),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                TopZone(
-                    isStarted = isScreenLoaded,
-                    modifier = Modifier.weight(1f)
-                )
-                BottomZone(
-                    onModelSelect = onModelSelect,
-                    modifier = Modifier.weight(1f)
-                )
+        when (val state = uiState) {
+            is HomeState.Loading -> {
+                CircularProgressIndicator(modifier.align(Alignment.Center))
             }
-        } else {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = maxHeight)
-                    .verticalScroll(rememberScrollState())
-                    .padding(horizontal = dimensions.paddingMedium)
-                    .padding(
-                        top = dimensions.paddingLarge * 2,
-                        bottom = dimensions.bottomNavClearance * 1.75f
-                    ),
-                verticalArrangement = Arrangement.SpaceBetween,
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
-                TopZone(
-                    isStarted = isScreenLoaded,
-                    modifier = Modifier.fillMaxWidth()
-                )
-                BottomZone(
-                    onModelSelect = onModelSelect,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(top = dimensions.paddingLarge * 1.5f)
-                )
+
+            is HomeState.Success -> {
+
+                if (isExpandedWidth) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            //                    we set screen height as minimum for the scroll to work
+                            //                    properly if there's a lot of content
+                            .heightIn(min = maxHeight)
+                            //                    rememberScrollable allows to save the state of scroll
+                            //                    regardless screen rotation
+                            .verticalScroll(rememberScrollState())
+                            .padding(
+                                horizontal = dimensions.paddingLarge,
+                                vertical = dimensions.paddingLarge
+                            ),
+                        horizontalArrangement = Arrangement.spacedBy(dimensions.spacingMedium),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        TopZone(
+                            isStarted = isScreenLoaded,
+                            modifier = Modifier.weight(1f),
+                            displayVolumeUnit = state.displayVolumeUnit,
+                            displayPercentage = state.displayPercentage,
+                            displayVolume = state.displayVolume
+                        )
+                        BottomZone(
+                            onModelSelect = onModelSelect,
+                            modifier = Modifier.weight(1f)
+                        )
+                    }
+                } else {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = maxHeight)
+                            .verticalScroll(rememberScrollState())
+                            .padding(horizontal = dimensions.paddingMedium)
+                            .padding(
+                                top = dimensions.paddingLarge * 2,
+                                bottom = dimensions.bottomNavClearance * 1.75f
+                            ),
+                        verticalArrangement = Arrangement.SpaceBetween,
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        TopZone(
+                            isStarted = isScreenLoaded,
+                            modifier = Modifier.fillMaxWidth(),
+                            displayVolumeUnit = state.displayVolumeUnit,
+                            displayPercentage = state.displayPercentage,
+                            displayVolume = state.displayVolume
+                        )
+                        BottomZone(
+                            onModelSelect = onModelSelect,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(top = dimensions.paddingLarge * 1.5f)
+                        )
+                    }
+                }
             }
         }
     }
@@ -130,7 +150,10 @@ fun HomeScreen(
 @Composable
 private fun TopZone(
     isStarted: Boolean,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    displayVolumeUnit: String,
+    displayPercentage: Double,
+    displayVolume: Double
 ) {
     val dimensions = LocalDimensions.current
 
@@ -148,12 +171,12 @@ private fun TopZone(
         )
 
         AnimatedVolumeProgressBar(
-            percentage = 67,
+            percentage = displayPercentage,
             isStarted = isStarted
         )
 
         Text(
-            text = stringResource(Res.string.home_bottom_string),
+            text = stringResource(resource = Res.string.home_bottom_string, displayVolume, displayVolumeUnit),
             color = MaterialTheme.colorScheme.onBackground,
             style = MaterialTheme.typography.titleLarge,
             textAlign = TextAlign.Center
@@ -175,9 +198,11 @@ private fun BottomZone(
         verticalArrangement = Arrangement.spacedBy(dimensions.spacingMedium)
     ) {
         uiModels.forEach { modelUi ->
+            val isAvailable = modelUi.type == AiService.CHATGPT
             PrimaryButton(
                 text = modelUi.displayName,
                 onClick = { onModelSelect(modelUi.type) },
+                enabled = isAvailable,
                 icon = painterResource(modelUi.iconRes),
                 iconTint = MaterialTheme.colorScheme.onPrimary,
                 elevation = dimensions.elevation,

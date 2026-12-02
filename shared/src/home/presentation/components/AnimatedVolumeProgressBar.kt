@@ -23,7 +23,7 @@ import androidx.compose.ui.unit.sp
 
 @Composable
 fun AnimatedVolumeProgressBar(
-    percentage: Int,
+    percentage: Double,
     modifier: Modifier = Modifier,
     indicatorSize: Dp = 200.dp,
     strokeWidth: Dp = 30.dp,
@@ -33,7 +33,7 @@ fun AnimatedVolumeProgressBar(
     val trackColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
     val progressColor = MaterialTheme.colorScheme.primary
 
-    val targetProgress = if (isStarted) (percentage / 100f).coerceIn(0f, 1f) else 0f
+    val targetProgress = if (isStarted) (percentage / 100.0).coerceIn(0.0, 1.0).toFloat() else 0f
 
     val animatedProgress by animateFloatAsState(
         targetValue = targetProgress,
@@ -95,9 +95,15 @@ fun AnimatedVolumeProgressBar(
             }
         }
 
-        val animatedPercentageInt = (animatedProgress * 100).toInt()
+        val animatedValue = animatedProgress * 100.0
+        val formattedText = if (percentage < 10.0) {
+            val rounded = (animatedValue * 10).toInt() / 10.0
+            "$rounded%"
+        } else {
+            "${animatedValue.toInt()}%"
+        }
         Text(
-            text = "$animatedPercentageInt%",
+            text = formattedText,
             color = MaterialTheme.colorScheme.primary,
             style = MaterialTheme.typography.displayLarge.copy(
                 fontSize = dynamicFontSize

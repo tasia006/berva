@@ -29,6 +29,7 @@ import org.example.berva.core.presentation.theme.LocalDimensions
 fun PrimaryButton(
     text: String,
     onClick: () -> Unit,
+    enabled: Boolean,
     modifier: Modifier = Modifier,
     textStyle: TextStyle = MaterialTheme.typography.titleLarge,
     icon: Painter? = null,
@@ -40,6 +41,7 @@ fun PrimaryButton(
     elevation: Dp = LocalDimensions.current.elevation
 ) {
     val dimensions = LocalDimensions.current
+    val disabledAlpha = 0.65f
 
     // if we have width passed we leave it, otherwise calculate from container size
     val sizeModifier = if (width != null) {
@@ -50,12 +52,16 @@ fun PrimaryButton(
 
     Button(
         onClick = onClick,
+        enabled = enabled,
         modifier = sizeModifier,
         shape = RoundedCornerShape(dimensions.cornerRadiusLarge),
         colors = ButtonDefaults.buttonColors(
 
             containerColor = containerColor,
-            contentColor = contentColor
+            contentColor = contentColor,
+
+            disabledContainerColor = containerColor.copy(alpha = disabledAlpha),
+            disabledContentColor = contentColor.copy(alpha = disabledAlpha)
         ),
         elevation = ButtonDefaults.buttonElevation(
             defaultElevation = elevation
@@ -69,7 +75,7 @@ fun PrimaryButton(
                 Icon(
                     painter = icon,
                     contentDescription = null,
-                    tint = iconTint ?: LocalContentColor.current,
+                    tint = if (enabled) (iconTint ?: LocalContentColor.current) else contentColor.copy(alpha = disabledAlpha),
                     modifier = Modifier
                         .size(dimensions.iconSizeLarge)
                         .align(Alignment.CenterStart)

@@ -1,4 +1,4 @@
-package org.example.berva.core.data.util
+package org.example.berva.core.util
 
 import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.TimeZone

@@ -6,9 +6,9 @@ import kotlinx.coroutines.flow.map
 import org.example.berva.core.data.dao.OutputInfoDAO
 import org.example.berva.core.data.dao.WaterVolumeGoalDAO
 import org.example.berva.core.data.entity.WaterVolumeGoal
-import org.example.berva.core.data.util.TimestampUtils.startOfDay
-import org.example.berva.core.data.util.TimestampUtils.endOfDay
 import org.example.berva.core.domain.repository.ConsumptionAnalyticsRepository
+import org.example.berva.core.util.TimestampUtils.endOfDay
+import org.example.berva.core.util.TimestampUtils.startOfDay
 import kotlin.time.Clock
 
 class ConsumptionAnalyticsRepositoryImpl(
@@ -26,12 +26,11 @@ class ConsumptionAnalyticsRepositoryImpl(
 
     override fun getWaterGoalForToday(): Flow<Double?> {
         val now = Clock.System.now().toEpochMilliseconds()
-        val endOfDay = endOfDay(now)
-        return getWaterGoalForDay(endOfDay)
+        return getWaterGoalForDay(endOfDay(now))
     }
 
-    override fun getWaterGoalForDay(endOfDayTimestamp: Long): Flow<Double?> {
-        return waterGoalDao.getActiveGoalForDay(endOfDayTimestamp).map { it ?: 2.0 }
+    override fun getWaterGoalForDay(timestamp: Long): Flow<Double?> {
+        return waterGoalDao.getActiveGoalForDay(endOfDay(timestamp)).map { it ?: 2.0 }
     }
 
     override fun getTodayProgressPercentage(): Flow<Double?> {
@@ -51,22 +50,22 @@ class ConsumptionAnalyticsRepositoryImpl(
         }
     }
 
-    override fun getWaterSumForDay(endOfDayTimestamp: Long): Flow<Double?> {
-        return getWaterSumForPeriod(startOfDay(endOfDayTimestamp), endOfDayTimestamp)
+    override fun getWaterSumForDay(timestamp: Long): Flow<Double?> {
+        return getWaterSumForPeriod(startOfDay(timestamp), endOfDay(timestamp)).map { it ?: 0.0 }
     }
 
     override fun getWaterSumForPeriod(
         startTimestamp: Long,
         endTimestamp: Long
     ): Flow<Double?> {
-        return outputInfoDao.getWaterSumForPeriod(startTimestamp, endTimestamp)
+        return outputInfoDao.getWaterSumForPeriod(startTimestamp, endTimestamp).map { it ?: 0.0 }
     }
 
     override fun getWaterSumForModelAndDay(
         modelName: String,
-        endOfDayTimestamp: Long
+        timestamp: Long
     ): Flow<Double?> {
-        return getWaterSumForModelAndPeriod(modelName, startOfDay(endOfDayTimestamp), endOfDayTimestamp)
+        return getWaterSumForModelAndPeriod(modelName, startOfDay(timestamp), endOfDay(timestamp))
     }
 
     override fun getWaterSumForModelAndPeriod(
@@ -74,7 +73,7 @@ class ConsumptionAnalyticsRepositoryImpl(
         startTimestamp: Long,
         endTimestamp: Long
     ): Flow<Double?> {
-        return outputInfoDao.getWaterSumForModelAndPeriod(modelName, startTimestamp, endTimestamp)
+        return outputInfoDao.getWaterSumForModelAndPeriod(modelName, startTimestamp, endTimestamp).map { it ?: 0.0 }
     }
 
 }

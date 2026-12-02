@@ -39,7 +39,7 @@ fun AiChatScreen(
 
             is AiChatState.Loading -> {
                 CircularProgressIndicator(
-                    modifier = Modifier.align(Alignment.Center)
+                    modifier = modifier.align(Alignment.Center)
                 )
             }
 

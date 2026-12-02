@@ -22,13 +22,14 @@ import org.example.berva.ai_chat.presentation.AiChatScreen
 import org.example.berva.ai_chat.presentation.AiChatViewModel
 import org.example.berva.analytics.presentation.AnalyticsScreen
 import org.example.berva.core.di.AppContainer
-import org.example.berva.core.domain.model.AiService
 import org.example.berva.core.presentation.theme.LocalDimensions
 import org.example.berva.home.presentation.HomeScreen
+import org.example.berva.home.presentation.HomeViewModel
 import org.example.berva.root.presentation.components.BottomNavigationBar
 import org.example.berva.root.presentation.state.RootIntent
 import org.example.berva.settings.presentation.SettingsScreen
 
+// TODO: implement navigation-compose one day...
 @Composable
 fun RootScreen(container: AppContainer?,
                modifier: Modifier = Modifier,
@@ -57,7 +58,30 @@ fun RootScreen(container: AppContainer?,
             MainScaffold(
                 selectedTab = uiState.selectedTab,
                 onTabSelected = { tab -> viewModel.onIntent(RootIntent.SelectTab(tab)) },
-                onModelSelect = { model -> viewModel.onIntent(RootIntent.SelectModel(model)) }
+                {
+                    when (uiState.selectedTab) {
+                        NavigationTab.Home -> {
+                            if (container != null) {
+                                val homeViewModel: HomeViewModel = viewModel(
+                                    factory = HomeViewModel.factory(container)
+                                )
+                                HomeScreen(
+                                    onModelSelect = { model ->
+                                        viewModel.onIntent(
+                                            RootIntent.SelectModel(
+                                                model
+                                            )
+                                        )
+                                    },
+                                    viewModel = homeViewModel
+                                )
+                            }
+                        }
+
+                        NavigationTab.Analytics -> AnalyticsScreen()
+                        NavigationTab.Settings -> SettingsScreen()
+                    }
+                }
             )
         }
         StatusBarBackground(modifier = Modifier.align(Alignment.TopCenter))
@@ -68,7 +92,7 @@ fun RootScreen(container: AppContainer?,
 private fun MainScaffold(
     selectedTab: NavigationTab,
     onTabSelected: (NavigationTab) -> Unit,
-    onModelSelect: (AiService) -> Unit
+    content: @Composable () -> Unit
 ) {
     val dimensions = LocalDimensions.current
 
@@ -96,11 +120,7 @@ private fun MainScaffold(
                 .fillMaxSize()
                 .padding(top = innerPadding.calculateTopPadding())
         ) {
-            when (selectedTab) {
-                NavigationTab.Home -> HomeScreen(onModelSelect = onModelSelect)
-                NavigationTab.Analytics -> AnalyticsScreen()
-                NavigationTab.Settings -> SettingsScreen()
-            }
+            content()
         }
     }
 }
