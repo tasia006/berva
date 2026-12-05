@@ -17,6 +17,7 @@ dependencies:
   - $libs.sqlite.bundled
   - $libs.kotlinx.serialization.json
   - $libs.kotlinx.datetime
+  - $compose.material
 
 dependencies@android:
   - $compose.uiTooling

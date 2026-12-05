@@ -76,4 +76,8 @@ class ConsumptionAnalyticsRepositoryImpl(
         return outputInfoDao.getWaterSumForModelAndPeriod(modelName, startTimestamp, endTimestamp).map { it ?: 0.0 }
     }
 
+    override fun getEarliestWaterRecordTimestamp(): Flow<Long?> {
+        return outputInfoDao.getEarliestRecordTimestamp()
+    }
+
 }

@@ -35,4 +35,7 @@ interface OutputInfoDAO {
         endOfPeriodTimestamp: Long
     ): Flow<Double?>
 
+    @Query("SELECT MIN(timestamp) FROM outputs_info")
+    fun getEarliestRecordTimestamp(): Flow<Long?>
+
 }

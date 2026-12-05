@@ -14,6 +14,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -21,6 +22,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import org.example.berva.ai_chat.presentation.AiChatScreen
 import org.example.berva.ai_chat.presentation.AiChatViewModel
 import org.example.berva.analytics.presentation.AnalyticsScreen
+import org.example.berva.analytics.presentation.AnalyticsViewModel
 import org.example.berva.core.di.AppContainer
 import org.example.berva.core.presentation.theme.LocalDimensions
 import org.example.berva.home.presentation.HomeScreen
@@ -36,6 +38,7 @@ fun RootScreen(container: AppContainer?,
                viewModel: RootViewModel = viewModel { RootViewModel() }
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val saveableStateHolder = rememberSaveableStateHolder()
 
     Box(modifier = modifier.fillMaxSize()) {
         val aiModel = uiState.selectedModel
@@ -59,27 +62,37 @@ fun RootScreen(container: AppContainer?,
                 selectedTab = uiState.selectedTab,
                 onTabSelected = { tab -> viewModel.onIntent(RootIntent.SelectTab(tab)) },
                 {
-                    when (uiState.selectedTab) {
-                        NavigationTab.Home -> {
-                            if (container != null) {
-                                val homeViewModel: HomeViewModel = viewModel(
-                                    factory = HomeViewModel.factory(container)
-                                )
-                                HomeScreen(
-                                    onModelSelect = { model ->
-                                        viewModel.onIntent(
-                                            RootIntent.SelectModel(
-                                                model
+                    saveableStateHolder.SaveableStateProvider(key = uiState.selectedTab) {
+                        when (uiState.selectedTab) {
+                            NavigationTab.Home -> {
+                                if (container != null) {
+                                    val homeViewModel: HomeViewModel = viewModel(
+                                        factory = HomeViewModel.factory(container)
+                                    )
+                                    HomeScreen(
+                                        onModelSelect = { model ->
+                                            viewModel.onIntent(
+                                                RootIntent.SelectModel(
+                                                    model
+                                                )
                                             )
-                                        )
-                                    },
-                                    viewModel = homeViewModel
-                                )
+                                        },
+                                        viewModel = homeViewModel
+                                    )
+                                }
                             }
-                        }
 
-                        NavigationTab.Analytics -> AnalyticsScreen()
-                        NavigationTab.Settings -> SettingsScreen()
+                            NavigationTab.Analytics -> {
+                                if (container != null) {
+                                    val analyticsViewModel: AnalyticsViewModel = viewModel(
+                                        factory = AnalyticsViewModel.factory(container)
+                                    )
+                                    AnalyticsScreen(viewModel = analyticsViewModel)
+                                }
+                            }
+
+                            NavigationTab.Settings -> SettingsScreen()
+                        }
                     }
                 }
             )

@@ -10,15 +10,15 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import org.example.berva.core.di.AppContainer
 import org.example.berva.core.domain.repository.ConsumptionAnalyticsRepository
+import org.example.berva.core.util.TimestampUtils.startOfDay
 import org.example.berva.home.presentation.state.HomeState
 import kotlin.math.round
-import kotlin.time.Clock
 
 class HomeViewModel (
     private val analyticsRepository: ConsumptionAnalyticsRepository
 ) : ViewModel() {
-    
-    val now = Clock.System.now().toEpochMilliseconds()
+
+    val now = startOfDay()
 
     val uiState: StateFlow<HomeState> = combine(
         analyticsRepository.getWaterSumForDay(now),

@@ -17,4 +17,6 @@ interface ConsumptionAnalyticsRepository {
     fun getWaterSumForModelAndPeriod(modelName: String,
                                      startTimestamp: Long,
                                      endTimestamp: Long): Flow<Double?>
+
+    fun getEarliestWaterRecordTimestamp(): Flow<Long?>
 }
