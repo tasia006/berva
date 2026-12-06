@@ -10,7 +10,10 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import org.example.berva.core.di.AppContainer
 import org.example.berva.core.domain.repository.ConsumptionAnalyticsRepository
+import org.example.berva.core.util.TimestampUtils.endOfDay
+import org.example.berva.core.util.TimestampUtils.now
 import org.example.berva.core.util.TimestampUtils.startOfDay
+import org.example.berva.core.util.VolumeFormatter.formatVolume
 import org.example.berva.home.presentation.state.HomeState
 import kotlin.math.round
 
@@ -18,11 +21,13 @@ class HomeViewModel (
     private val analyticsRepository: ConsumptionAnalyticsRepository
 ) : ViewModel() {
 
-    val now = startOfDay()
+    val now = now()
+    val todayStart = startOfDay(now)
+    val todayEnd = endOfDay(now)
 
     val uiState: StateFlow<HomeState> = combine(
-        analyticsRepository.getWaterSumForDay(now),
-        analyticsRepository.getWaterGoalForToday()
+        analyticsRepository.getWaterSumForPeriod(todayStart, todayEnd),
+        analyticsRepository.getWaterGoalForDay(todayEnd)
     ) { consumedVolume, goalVolume ->
 
         if (consumedVolume == null || goalVolume == null){
@@ -32,12 +37,10 @@ class HomeViewModel (
                 ((consumedVolume / goalVolume) * 100)
             } else 0.0
             HomeState.Success(
-                displayVolumeUnit = if (consumedVolume < 0.1) "mL" else "L",
+                displayWaterVolume = formatVolume(consumedVolume),
 
                 displayPercentage = if (percentage < 10.0) (round(percentage * 10.0) / 10.0)
                                     else (round(percentage)),
-
-                displayVolume = if (consumedVolume < 0.1) (round(consumedVolume * 1000.0 * 10.0) / 10.0) else (round(consumedVolume * 100.0) / 100.0)
             )
         }
 

@@ -13,23 +13,18 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.window.core.layout.WindowSizeClass
 import org.example.berva.core.domain.model.AiService
 import org.example.berva.core.presentation.components.PrimaryButton
 import org.example.berva.core.presentation.theme.LocalDimensions
+import org.example.berva.core.util.isExpandedWidth
 import org.example.berva.home.presentation.components.AnimatedVolumeProgressBar
 import org.example.berva.home.presentation.components.WaveBackground
 import org.example.berva.home.presentation.state.HomeState
@@ -48,31 +43,29 @@ fun HomeScreen(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val dimensions = LocalDimensions.current
-    val adaptiveInfo = currentWindowAdaptiveInfoV2()
-    val windowSizeClass = adaptiveInfo.windowSizeClass
-//    val windowPosture = adaptiveInfo.windowPosture
-
-    val isExpandedWidth = windowSizeClass.isWidthAtLeastBreakpoint(WindowSizeClass.WIDTH_DP_EXPANDED_LOWER_BOUND)
+    val isExpandedWidth = isExpandedWidth
 
 // saving value to bundle so that animation doesn't restart with screen rotation
 // mutableStateOf allows to redraw elements which use isScreenLoaded with the new value
-    var isScreenLoaded by rememberSaveable { mutableStateOf(false) }
+//    var isScreenLoaded by rememberSaveable { mutableStateOf(false) }
 
 // launchedEffect starts as the component appears on the screen
 // change of the "key" argument is one more trigger for the function execution,
 // since we only need it to run once the app is launched we pass Unit
-    LaunchedEffect(Unit) {
-        isScreenLoaded = true
-    }
+//    LaunchedEffect(Unit) {
+//        isScreenLoaded = true
+//    }
 
     // for future tabletop adaptivity
     // val isTabletop = windowPosture.isTabletop()
+
+    val isSuccess = uiState is HomeState.Success
 
     BoxWithConstraints(
         modifier = modifier.fillMaxSize()
     ) {
         WaveBackground(
-            isEntered = isScreenLoaded,
+            isEntered = isSuccess,
             modifier = Modifier.fillMaxSize()
         )
 
@@ -92,18 +85,16 @@ fun HomeScreen(
 //                    regardless screen rotation
                             .verticalScroll(rememberScrollState())
                             .padding(
-                                horizontal = dimensions.paddingLarge,
-                                vertical = dimensions.paddingLarge
+                                horizontal = dimensions.padding.large,
+                                vertical = dimensions.padding.large
                             ),
-                        horizontalArrangement = Arrangement.spacedBy(dimensions.spacingMedium),
+                        horizontalArrangement = Arrangement.spacedBy(dimensions.spacing.medium),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         TopZone(
-                            isStarted = isScreenLoaded,
                             modifier = Modifier.weight(1f),
-                            displayVolumeUnit = state.displayVolumeUnit,
-                            displayPercentage = state.displayPercentage,
-                            displayVolume = state.displayVolume
+                            displayWaterVolume = state.displayWaterVolume,
+                            displayPercentage = state.displayPercentage
                         )
                         BottomZone(
                             onModelSelect = onModelSelect,
@@ -116,26 +107,22 @@ fun HomeScreen(
                             .fillMaxWidth()
                             .heightIn(min = maxHeight)
                             .verticalScroll(rememberScrollState())
-                            .padding(horizontal = dimensions.paddingMedium)
+                            .padding(horizontal = dimensions.padding.medium)
                             .padding(
-                                top = dimensions.paddingLarge * 2,
-                                bottom = dimensions.bottomNavClearance * 1.75f
+//                                top = dimensions.padding.small,
+                                bottom = dimensions.navBar.clearance
                             ),
-                        verticalArrangement = Arrangement.SpaceBetween,
+                        verticalArrangement = Arrangement.SpaceAround,
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
                         TopZone(
-                            isStarted = isScreenLoaded,
                             modifier = Modifier.fillMaxWidth(),
-                            displayVolumeUnit = state.displayVolumeUnit,
-                            displayPercentage = state.displayPercentage,
-                            displayVolume = state.displayVolume
+                            displayWaterVolume = state.displayWaterVolume,
+                            displayPercentage = state.displayPercentage
                         )
                         BottomZone(
                             onModelSelect = onModelSelect,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(top = dimensions.paddingLarge * 1.5f)
+                            modifier = Modifier.fillMaxWidth()
                         )
                     }
                 }
@@ -146,18 +133,16 @@ fun HomeScreen(
 
 @Composable
 private fun TopZone(
-    isStarted: Boolean,
     modifier: Modifier = Modifier,
-    displayVolumeUnit: String,
-    displayPercentage: Double,
-    displayVolume: Double
+    displayWaterVolume: String,
+    displayPercentage: Double
 ) {
     val dimensions = LocalDimensions.current
 
     Column(
         modifier = modifier,
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(dimensions.spacingLarge)
+        verticalArrangement = Arrangement.spacedBy(dimensions.spacing.large)
     ) {
 
         Text(
@@ -168,12 +153,11 @@ private fun TopZone(
         )
 
         AnimatedVolumeProgressBar(
-            percentage = displayPercentage,
-            isStarted = isStarted
+            percentage = displayPercentage
         )
 
         Text(
-            text = stringResource(resource = Res.string.home_bottom_string, displayVolume, displayVolumeUnit),
+            text = stringResource(resource = Res.string.home_bottom_string, displayWaterVolume),
             color = MaterialTheme.colorScheme.onBackground,
             style = MaterialTheme.typography.titleLarge,
             textAlign = TextAlign.Center
@@ -192,7 +176,7 @@ private fun BottomZone(
     Column(
         modifier = modifier.widthIn(max = 480.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(dimensions.spacingMedium)
+        verticalArrangement = Arrangement.spacedBy(dimensions.spacing.medium)
     ) {
         uiModels.forEach { modelUi ->
             val isAvailable = modelUi.type == AiService.CHATGPT

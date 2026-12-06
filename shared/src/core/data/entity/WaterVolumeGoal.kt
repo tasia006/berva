@@ -15,7 +15,7 @@ data class WaterVolumeGoal (
     val id: Long = 0,
 
     @ColumnInfo(name = "goal_liters")
-    val goalLiters: Double = 2.0,
+    val goalLiters: Double,
 
     val timestamp: Long
 )

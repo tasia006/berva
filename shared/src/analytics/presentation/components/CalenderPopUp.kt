@@ -9,7 +9,9 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.text.font.FontWeight
+import org.example.berva.core.util.TimestampUtils.localStartOfDayFromUtc
 import org.example.berva.core.util.TimestampUtils.startOfDay
+import org.example.berva.core.util.TimestampUtils.utcMidnightFromLocal
 
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -20,14 +22,15 @@ fun CalendarPopUp(
     onDateSelected: (Long) -> Unit,
     onDismiss: () -> Unit
 ) {
-    val todayTimestamp = startOfDay()
+
+    val todayUtc = utcMidnightFromLocal(startOfDay())
+    val minUtc = utcMidnightFromLocal(minDateTimestamp)
 
     val datePickerState = rememberDatePickerState(
-        initialSelectedDateMillis = initialSelectedDateMillis,
+        initialSelectedDateMillis = utcMidnightFromLocal(initialSelectedDateMillis),
         selectableDates = object : SelectableDates {
             override fun isSelectableDate(utcTimeMillis: Long): Boolean {
-                val cleanUtc = startOfDay(utcTimeMillis)
-                return cleanUtc in minDateTimestamp..todayTimestamp
+                return utcTimeMillis in minUtc..todayUtc
             }
         }
     )
@@ -36,8 +39,8 @@ fun CalendarPopUp(
         confirmButton = {
             TextButton(
                 onClick = {
-                    datePickerState.selectedDateMillis?.let { selectedMillis ->
-                        onDateSelected(selectedMillis)
+                    datePickerState.selectedDateMillis?.let { utcMillis ->
+                        onDateSelected(localStartOfDayFromUtc(utcMillis))
                     }
                     onDismiss()
                 }

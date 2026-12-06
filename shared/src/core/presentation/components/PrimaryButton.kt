@@ -54,7 +54,7 @@ fun PrimaryButton(
         onClick = onClick,
         enabled = enabled,
         modifier = sizeModifier,
-        shape = RoundedCornerShape(dimensions.cornerRadiusLarge),
+        shape = RoundedCornerShape(dimensions.cornerRadius.large),
         colors = ButtonDefaults.buttonColors(
 
             containerColor = containerColor,
@@ -77,13 +77,13 @@ fun PrimaryButton(
                     contentDescription = null,
                     tint = if (enabled) (iconTint ?: LocalContentColor.current) else contentColor.copy(alpha = disabledAlpha),
                     modifier = Modifier
-                        .size(dimensions.iconSizeLarge)
+                        .size(dimensions.iconSizing.large)
                         .align(Alignment.CenterStart)
                 )
             }
 
-//            val startEndPadding = if (icon != null) dimensions.iconSizeMedium + 8.dp else 0.dp
-            val startEndPadding = if (icon != null) dimensions.iconSizeMedium else 0.dp
+//            val startEndPadding = if (icon != null) dimensions.iconSizing.medium + 8.dp else 0.dp
+            val startEndPadding = if (icon != null) dimensions.iconSizing.medium else 0.dp
             Text(
                 text = text,
                 style = textStyle,

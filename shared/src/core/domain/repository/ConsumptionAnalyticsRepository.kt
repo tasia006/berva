@@ -4,19 +4,14 @@ import kotlinx.coroutines.flow.Flow
 
 interface ConsumptionAnalyticsRepository {
 
-    suspend fun setWaterGoalForToday(goalLiters: Double)
-    fun getWaterGoalForToday(): Flow<Double?>
-    fun getWaterGoalForDay(timestamp: Long): Flow<Double?>
+    suspend fun setWaterGoal(goalLiters: Double, currentTimestamp: Long)
+    fun getWaterGoalForDay(endOfDayTimestamp: Long): Flow<Double?>
 
-    fun getTodayProgressPercentage(): Flow<Double?>
-
-    fun getWaterSumForDay(timestamp: Long): Flow<Double?>
     fun getWaterSumForPeriod(startTimestamp: Long, endTimestamp: Long): Flow<Double?>
 
-    fun getWaterSumForModelAndDay(modelName: String, timestamp: Long): Flow<Double?>
-    fun getWaterSumForModelAndPeriod(modelName: String,
-                                     startTimestamp: Long,
-                                     endTimestamp: Long): Flow<Double?>
-
     fun getEarliestWaterRecordTimestamp(): Flow<Long?>
+
+    fun getWaterSumPerModelForPeriod(startTimestamp: Long, endTimestamp: Long): Flow<Map<String, Double>>
+
+    fun getWeeklyWaterSumPerDay(weekStart: Long, weekEnd: Long): Flow<Map<Long,Double>>
 }

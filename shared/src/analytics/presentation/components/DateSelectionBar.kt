@@ -54,16 +54,16 @@ fun DateSelectionBar (
         Row(
             modifier = Modifier
                 .weight(1f, fill = false)
-                .padding(horizontal = dimensions.spacingLarge)
-                .clip(RoundedCornerShape(dimensions.cornerRadiusMedium))
+                .padding(horizontal = dimensions.spacing.large)
+                .clip(RoundedCornerShape(dimensions.cornerRadius.medium))
                 .clickable(
                     interactionSource = remember { MutableInteractionSource() },
                     indication = null,
                     onClick = onDateClick
                 )
-                .padding(horizontal = dimensions.paddingSmall, vertical = dimensions.paddingSmall),
+                .padding(horizontal = dimensions.padding.small, vertical = dimensions.padding.small),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(dimensions.spacingSmall)
+            horizontalArrangement = Arrangement.spacedBy(dimensions.spacing.small)
         ) {
             Text(
                 text = formattedDate,

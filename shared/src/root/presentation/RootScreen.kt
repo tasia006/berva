@@ -116,14 +116,14 @@ private fun MainScaffold(
                 modifier = Modifier
                     .fillMaxWidth()
                     .navigationBarsPadding()
-                    .padding(bottom = dimensions.bottomNavBottomPadding),
+                    .padding(bottom = dimensions.navBar.bottomPadding),
                 contentAlignment = Alignment.Center
             ) {
                 BottomNavigationBar(
                     selectedTab = selectedTab,
                     onTabSelected = onTabSelected,
                     contentColor = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.padding(horizontal = dimensions.paddingMedium)
+                    modifier = Modifier.padding(horizontal = dimensions.padding.medium)
                 )
             }
         }

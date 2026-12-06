@@ -1,8 +1,6 @@
 package org.example.berva.root.presentation.components
 
-import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -27,6 +25,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.IntOffset
+import org.example.berva.core.presentation.theme.AppAnimation
 import org.example.berva.core.presentation.theme.LocalDimensions
 import org.example.berva.root.presentation.NavigationTab
 import org.jetbrains.compose.resources.painterResource
@@ -46,13 +45,13 @@ fun BottomNavigationBar(
 //    animation of the rectangle; default value - previous screen index, target value - chosen screen index
     val animatedIndex by animateFloatAsState(
         targetValue = selectedIndex.toFloat(),
-        animationSpec = tween(durationMillis = 300, easing = FastOutSlowInEasing)
+        animationSpec = AppAnimation.Navigation
     )
 
 //    the island itself
     Surface(
         modifier = modifier,
-        shape = RoundedCornerShape(dimensions.cornerRadiusExtraLarge),
+        shape = RoundedCornerShape(dimensions.cornerRadius.extraLarge),
         color = MaterialTheme.colorScheme.background,
         shadowElevation = dimensions.elevation
     ) {
@@ -60,9 +59,9 @@ fun BottomNavigationBar(
 //        invisible space inside which defines the surface's size
         BoxWithConstraints(
             modifier = Modifier
-                .padding(horizontal = dimensions.paddingSmall, vertical = dimensions.paddingSmall)
-                .width(dimensions.bottomNavTabWidth * tabs.size)
-                .height(dimensions.bottomNavHeight)
+                .padding(horizontal = dimensions.padding.small, vertical = dimensions.padding.small)
+                .width(dimensions.navBar.tabWidth * tabs.size)
+                .height(dimensions.navBar.height)
         ) {
 //            maxWidth is a width of available space in BoxWithConstraints
 //            calculating width needed for each icon
@@ -83,7 +82,7 @@ fun BottomNavigationBar(
                     .width(tabWidth)
 //                    maxHeight of the boxWithConstraints of course
                     .fillMaxHeight()
-                    .clip(RoundedCornerShape(dimensions.cornerRadiusLarge))
+                    .clip(RoundedCornerShape(dimensions.cornerRadius.large))
                     .background(activeIndicatorColor)
             )
 //            row of icons specifically
@@ -100,7 +99,7 @@ fun BottomNavigationBar(
 //                            space is being distributed equally among all the icons
                             .weight(1f)
                             .fillMaxHeight()
-                            .clip(RoundedCornerShape(dimensions.cornerRadiusLarge))
+                            .clip(RoundedCornerShape(dimensions.cornerRadius.large))
 //                            making each icon clickable
                             .clickable(
 //                                memorizing the MutableInteractionSource to prevent its recreation while redrawing
@@ -114,7 +113,7 @@ fun BottomNavigationBar(
                             contentDescription = tab.title,
                             tint = contentColor,
 //                            compressing each icon a bit
-                            modifier = Modifier.padding(dimensions.paddingSmall)
+                            modifier = Modifier.padding(dimensions.padding.small)
                         )
                     }
                 }

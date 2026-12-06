@@ -1,7 +1,6 @@
 package org.example.berva.home.presentation.components
 
 import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
@@ -16,6 +15,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.unit.dp
+import org.example.berva.core.presentation.theme.AppAnimation
 import kotlin.math.PI
 import kotlin.math.sin
 
@@ -32,7 +32,7 @@ fun WaveBackground(
         initialValue = 0f,
         targetValue = (2 * PI).toFloat(),
         animationSpec = infiniteRepeatable(
-            animation = tween(durationMillis = 3000, easing = LinearEasing),
+            animation = AppAnimation.BackgroundWave,
             repeatMode = RepeatMode.Restart
         )
     )

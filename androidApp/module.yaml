@@ -5,6 +5,7 @@ dependencies:
   - $libs.androidx.activity.compose
   - $compose.preview
   - $compose.uiTooling
+  - $libs.androidx.core.splashscreen
 
 settings:
   compose: enabled

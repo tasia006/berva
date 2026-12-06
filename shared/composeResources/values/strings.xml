@@ -2,5 +2,5 @@
     <!--    Home Screen    -->
     <string name="home_top_string">You have consumed</string>
 <!--   hardcoded, will fix later -->
-    <string name="home_bottom_string">of your daily water norm\nfor AI today (~%1$s %2$s of water)</string>
+    <string name="home_bottom_string">of your daily water norm\nfor AI today (~%1$s of water)</string>
 </resources>

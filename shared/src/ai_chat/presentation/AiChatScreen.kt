@@ -4,18 +4,17 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.example.berva.ai_chat.presentation.state.AiChatIntent
 import org.example.berva.ai_chat.presentation.state.AiChatState
 import org.example.berva.ai_chat.presentation.webview.NativeWebView
 import org.example.berva.core.domain.model.AiService
+import org.example.berva.core.presentation.components.ScreenLoadingIndicator
 
 @Composable
 fun AiChatScreen(
@@ -37,11 +36,7 @@ fun AiChatScreen(
     ) {
         when (val state = uiState) {
 
-            is AiChatState.Loading -> {
-                CircularProgressIndicator(
-                    modifier = modifier.align(Alignment.Center)
-                )
-            }
+            is AiChatState.Loading -> { ScreenLoadingIndicator() }
 
             is AiChatState.Success -> {
 //          when the key changes compose deletes old instance of NativeWebView (calling onRelease from AndroidView)
