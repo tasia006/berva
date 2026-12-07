@@ -37,7 +37,7 @@ class AiOutputRepositoryImpl(
             val outputInfo = OutputInfo(
                 modelId = modelId,
                 outputTokens = payload.tokens,
-                latencyMs = 0,
+                latencyMs = payload.latencyMs,
                 minWaterVol = water.min,
                 maxWaterVol = water.max,
                 midWaterVol = water.mean,
