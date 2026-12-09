@@ -30,6 +30,8 @@ import org.example.berva.home.presentation.HomeViewModel
 import org.example.berva.root.presentation.components.BottomNavigationBar
 import org.example.berva.root.presentation.state.RootIntent
 import org.example.berva.settings.presentation.SettingsScreen
+import org.example.berva.settings.presentation.SettingsViewModel
+import org.example.berva.settings.presentation.state.SettingsIntent
 
 // TODO: implement navigation-compose one day...
 @Composable
@@ -91,7 +93,22 @@ fun RootScreen(container: AppContainer?,
                                 }
                             }
 
-                            NavigationTab.Settings -> SettingsScreen()
+                            NavigationTab.Settings -> {
+                                val settingsViewModel: SettingsViewModel = viewModel()
+                                val settingsState by settingsViewModel.uiState.collectAsStateWithLifecycle()
+
+                                SettingsScreen(
+                                    state = settingsState.copy(currentTheme = uiState.currentTheme),
+                                    onIntent = { intent ->
+                                        settingsViewModel.onIntent(intent)
+                                        when (intent) {
+                                            is SettingsIntent.SelectTheme -> {
+                                                viewModel.onIntent(RootIntent.SelectTheme(intent.theme))
+                                            }
+                                        }
+                                    }
+                                )
+                            }
                         }
                     }
                 }
@@ -146,6 +163,6 @@ private fun StatusBarBackground(
         modifier = modifier
             .fillMaxWidth()
             .windowInsetsTopHeight(WindowInsets.statusBars)
-            .background(MaterialTheme.colorScheme.primary)
+            .background(MaterialTheme.colorScheme.secondary)
     )
 }

@@ -47,7 +47,7 @@ fun DateSelectionBar (
                 painter = painterResource(Res.drawable.ic_arrow_left),
                 contentDescription = "previous day",
                 tint = if (isPreviousDayEnabled) MaterialTheme.colorScheme.onBackground else
-                    MaterialTheme.colorScheme.onBackground.copy(alpha = 0.65f),
+                    MaterialTheme.colorScheme.onBackground.copy(alpha = dimensions.alpha.disabled),
             )
         }
 
@@ -80,7 +80,7 @@ fun DateSelectionBar (
                 painter = painterResource(Res.drawable.ic_arrow_left),
                 contentDescription = "next day",
                 tint = if (isNextDayEnabled) MaterialTheme.colorScheme.onBackground else
-                    MaterialTheme.colorScheme.onBackground.copy(alpha = 0.65f),
+                    MaterialTheme.colorScheme.onBackground.copy(alpha = dimensions.alpha.disabled),
                 modifier = Modifier.graphicsLayer { scaleX = -1f }
             )
         }

@@ -37,11 +37,11 @@ fun PrimaryButton(
     containerColor: Color = MaterialTheme.colorScheme.primary,
     contentColor: Color = MaterialTheme.colorScheme.onPrimary,
     width: Dp? = null,
-    height: Dp = 56.dp,
+    height: Dp = LocalDimensions.current.button.height,
     elevation: Dp = LocalDimensions.current.elevation
 ) {
     val dimensions = LocalDimensions.current
-    val disabledAlpha = 0.65f
+    val disabledAlpha = dimensions.alpha.disabled
 
     // if we have width passed we leave it, otherwise calculate from container size
     val sizeModifier = if (width != null) {
@@ -53,7 +53,10 @@ fun PrimaryButton(
     Button(
         onClick = onClick,
         enabled = enabled,
-        modifier = sizeModifier,
+        modifier = sizeModifier.appShadow(
+            shape = RoundedCornerShape(dimensions.cornerRadius.large),
+            elevation = if (enabled) elevation else 0.dp
+        ),
         shape = RoundedCornerShape(dimensions.cornerRadius.large),
         colors = ButtonDefaults.buttonColors(
 
@@ -62,9 +65,6 @@ fun PrimaryButton(
 
             disabledContainerColor = containerColor.copy(alpha = disabledAlpha),
             disabledContentColor = contentColor.copy(alpha = disabledAlpha)
-        ),
-        elevation = ButtonDefaults.buttonElevation(
-            defaultElevation = elevation
         )
     ) {
         Box(

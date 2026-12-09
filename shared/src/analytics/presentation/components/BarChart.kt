@@ -58,7 +58,7 @@ fun BarChart(
                 if (title != null) {
                     Text(
                         text = title,
-                        style = MaterialTheme.typography.titleSmall,
+                        style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.onBackground,
                         maxLines = 1,
@@ -106,7 +106,7 @@ fun BarChart(
                     if (emptyOverlayMessage != null) {
                         Text(
                             text = emptyOverlayMessage,
-                            style = MaterialTheme.typography.titleMedium,
+                            style = MaterialTheme.typography.titleSmall,
                             fontWeight = FontWeight.SemiBold,
                             color = MaterialTheme.colorScheme.onBackground,
                             textAlign = TextAlign.Center,

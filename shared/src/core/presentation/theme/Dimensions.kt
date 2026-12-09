@@ -13,12 +13,39 @@ data class Dimensions(
     val chart: ChartDimensions = ChartDimensions(),
     val navBar: NavBarDimensions = NavBarDimensions(),
     val iconSizing: IconSizingDimensions = IconSizingDimensions(),
+    val button: ButtonDimensions = ButtonDimensions(),
+    val list: ListDimensions = ListDimensions(),
+    val dropdown: DropdownDimensions = DropdownDimensions(),
+    val progressBar: ProgressBarDimensions = ProgressBarDimensions(),
+    val alpha: AlphaDimensions = AlphaDimensions(),
     val elevation: Dp = 8.dp,
     val maxContentWidth: Dp = 680.dp
 )
 
 @Immutable
+data class ButtonDimensions(
+    val height: Dp = 56.dp
+)
+
+@Immutable
+data class ListDimensions(
+    val itemHeight: Dp = 48.dp
+)
+
+@Immutable
+data class DropdownDimensions(
+    val width: Dp = 140.dp
+)
+
+@Immutable
+data class ProgressBarDimensions(
+    val indicatorSize: Dp = 200.dp,
+    val strokeWidth: Dp = 30.dp
+)
+
+@Immutable
 data class IconSizingDimensions(
+    val extraSmall: Dp = 12.dp,
     val small: Dp = 20.dp,
     val medium: Dp = 24.dp,
     val large: Dp = 32.dp,
@@ -64,6 +91,15 @@ data class NavBarDimensions(
     val tabWidth: Dp = 68.dp,
     val bottomPadding: Dp = 32.dp,
     val clearance: Dp = height + bottomPadding + 16.dp
+)
+
+
+@Immutable
+data class AlphaDimensions(
+    val disabled: Float = 0.65f,
+    val divider: Float = 0.12f,
+    val track: Float = 0.5f,
+    val indicator: Float = 0.7f
 )
 
 val LocalDimensions = staticCompositionLocalOf { Dimensions() }

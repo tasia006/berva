@@ -25,6 +25,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.dp
+import org.example.berva.core.presentation.components.appShadow
 import org.example.berva.core.presentation.theme.AppAnimation
 import org.example.berva.core.presentation.theme.LocalDimensions
 import org.example.berva.root.presentation.NavigationTab
@@ -50,10 +52,13 @@ fun BottomNavigationBar(
 
 //    the island itself
     Surface(
-        modifier = modifier,
+        modifier = modifier.appShadow(
+            shape = RoundedCornerShape(dimensions.cornerRadius.extraLarge),
+            elevation = dimensions.elevation
+        ),
         shape = RoundedCornerShape(dimensions.cornerRadius.extraLarge),
         color = MaterialTheme.colorScheme.background,
-        shadowElevation = dimensions.elevation
+        shadowElevation = 0.dp
     ) {
 
 //        invisible space inside which defines the surface's size
@@ -68,7 +73,7 @@ fun BottomNavigationBar(
             val tabWidth = maxWidth / tabs.size
 
 //            the color of rectangle pointing at icon of the chosen screen
-            val activeIndicatorColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.7f)
+            val activeIndicatorColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = dimensions.alpha.indicator)
 
             Box(
                 modifier = Modifier

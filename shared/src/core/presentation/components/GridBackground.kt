@@ -8,11 +8,13 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import org.example.berva.core.presentation.theme.LocalDimensions
+
 @Composable
 fun GridBackground(
     modifier: Modifier = Modifier,
     cellSize: Dp = 18.dp,
-    lineColor: Color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.12f)
+    lineColor: Color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = LocalDimensions.current.alpha.divider)
 ) {
     Canvas(modifier = modifier) {
         val cellSizePx = cellSize.toPx()

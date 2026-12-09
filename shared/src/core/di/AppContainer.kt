@@ -9,10 +9,14 @@ import org.example.berva.core.data.repository.AiOutputRepositoryImpl
 import org.example.berva.core.data.repository.ConsumptionAnalyticsRepositoryImpl
 import org.example.berva.core.domain.repository.AiOutputRepository
 import org.example.berva.core.domain.repository.ConsumptionAnalyticsRepository
+import org.example.berva.settings.domain.repository.UserPreferencesRepository
 
 // AppContainer is a DI class for the whole app, which keeps
 // all the repositories (but initializes each only as it is being called)
-class AppContainer(private val databaseBuilder: RoomDatabase.Builder<BervaDB>) {
+class AppContainer(
+    private val databaseBuilder: RoomDatabase.Builder<BervaDB>,
+    val userPreferencesRepository: UserPreferencesRepository
+) {
 
     private val database: BervaDB by lazy { createBervaDatabase(databaseBuilder) }
 

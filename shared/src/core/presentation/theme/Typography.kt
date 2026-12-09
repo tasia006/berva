@@ -79,7 +79,7 @@ val AppTypography: Typography
             ),
             titleSmall = TextStyle(
                 fontFamily = fontFamily,
-                fontWeight = FontWeight.Medium,
+                fontWeight = FontWeight.Bold,
                 fontSize = 14.sp
             ),
             bodyLarge = TextStyle(

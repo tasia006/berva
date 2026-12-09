@@ -23,7 +23,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
 import org.example.berva.analytics.model.BarModel
 import org.example.berva.core.presentation.theme.AppAnimation
 import org.example.berva.core.presentation.theme.LocalDimensions
@@ -32,7 +31,7 @@ import org.example.berva.core.presentation.theme.LocalDimensions
 fun BarItem(
     barModel: BarModel,
     maxVal: Double,
-    barWidth: Dp = 56.dp,
+    barWidth: Dp = LocalDimensions.current.chart.barWidthDefault,
     modifier: Modifier = Modifier
 ) {
     val dimensions = LocalDimensions.current
@@ -44,7 +43,7 @@ fun BarItem(
         else -> MaterialTheme.colorScheme.surfaceVariant
     }
 
-    var target by rememberSaveable { mutableFloatStateOf(ratio)}
+    var target by rememberSaveable { mutableFloatStateOf(0f) }
 
     LaunchedEffect(ratio) {
         target = ratio
@@ -58,7 +57,7 @@ fun BarItem(
     Column(
         modifier = modifier
             .fillMaxHeight()
-            .widthIn(min = 56.dp),
+            .widthIn(min = barWidth),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(
             space = dimensions.spacing.extraSmall,

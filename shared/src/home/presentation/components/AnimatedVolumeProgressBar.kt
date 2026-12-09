@@ -20,20 +20,20 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.example.berva.core.presentation.theme.AppAnimation
+import org.example.berva.core.presentation.theme.LocalDimensions
 
 @Composable
 fun AnimatedVolumeProgressBar(
     percentage: Double,
     modifier: Modifier = Modifier,
-    indicatorSize: Dp = 200.dp,
-    strokeWidth: Dp = 30.dp,
+    indicatorSize: Dp = LocalDimensions.current.progressBar.indicatorSize,
+    strokeWidth: Dp = LocalDimensions.current.progressBar.strokeWidth,
     isStarted: Boolean = true
 ) {
     val backgroundColor = MaterialTheme.colorScheme.background
-    val trackColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
+    val trackColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = LocalDimensions.current.alpha.track)
     val progressColor = MaterialTheme.colorScheme.primary
 
     var target by rememberSaveable { mutableFloatStateOf(0f) }
