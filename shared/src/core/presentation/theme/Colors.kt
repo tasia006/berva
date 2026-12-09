@@ -11,4 +11,4 @@ val PaleVioletRed = Color(0xFFdb7093)
 
 // for button shadows
 val Tsunami = Color(0xFF13445E)
-val PinkTsunami = Color(0xFF5E1349)
+val PinkTsunami = Color(0xFF792463)

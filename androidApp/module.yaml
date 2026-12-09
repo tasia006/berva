@@ -6,6 +6,8 @@ dependencies:
   - $compose.preview
   - $compose.uiTooling
   - $libs.androidx.core.splashscreen
+  - $libs.koin.core
+  - $libs.koin.android
 
 settings:
   compose: enabled

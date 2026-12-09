@@ -1,8 +1,8 @@
 package org.example.berva
 
 import androidx.compose.ui.window.ComposeUIViewController
-import org.example.berva.core.di.createAppContainer
+import org.example.berva.core.di.initKoin
 
-private val container = createAppContainer()
+private val koinInitialized = initKoin()
 
-fun ViewController() = ComposeUIViewController { App(container) }
+fun ViewController() = ComposeUIViewController { App() }

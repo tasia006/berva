@@ -2,13 +2,10 @@ package org.example.berva.home.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import androidx.lifecycle.viewmodel.initializer
-import androidx.lifecycle.viewmodel.viewModelFactory
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
-import org.example.berva.core.di.AppContainer
 import org.example.berva.core.domain.repository.ConsumptionAnalyticsRepository
 import org.example.berva.core.util.TimestampUtils.endOfDay
 import org.example.berva.core.util.TimestampUtils.now
@@ -50,13 +47,4 @@ class HomeViewModel (
             initialValue = HomeState.Loading
         )
 
-    companion object {
-        fun factory(container: AppContainer) = viewModelFactory {
-            initializer {
-                HomeViewModel(
-                    analyticsRepository = container.consumptionAnalyticsRepository
-                )
-            }
-        }
-    }
 }

@@ -18,6 +18,9 @@ dependencies:
   - $libs.kotlinx.serialization.json
   - $libs.kotlinx.datetime
   - $compose.material
+  - $libs.koin.core
+  - $libs.koin.compose
+  - $libs.koin.compose.viewmodel
 
 dependencies@android:
   - $compose.uiTooling

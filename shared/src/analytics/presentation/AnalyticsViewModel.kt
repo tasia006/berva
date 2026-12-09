@@ -2,8 +2,6 @@ package org.example.berva.analytics.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import androidx.lifecycle.viewmodel.initializer
-import androidx.lifecycle.viewmodel.viewModelFactory
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -17,7 +15,6 @@ import org.example.berva.analytics.presentation.state.AnalyticsState
 import org.example.berva.analytics.presentation.state.DailyChartState
 import org.example.berva.analytics.presentation.state.DateBarState
 import org.example.berva.analytics.presentation.state.WeeklyChartState
-import org.example.berva.core.di.AppContainer
 import org.example.berva.core.domain.repository.ConsumptionAnalyticsRepository
 import org.example.berva.core.util.TimestampUtils.currentDayOfWeekIndex
 import org.example.berva.core.util.TimestampUtils.endOfDay
@@ -147,16 +144,6 @@ class AnalyticsViewModel(
         if (totalWater > 0.0) return null
         return if (isToday) "no water was spent on ai today!!\ngood job ;)"
         else "no water was spent on ai that day!!\ngood job ;)"
-    }
-
-    companion object {
-        fun factory(container: AppContainer) = viewModelFactory {
-            initializer {
-                AnalyticsViewModel(
-                    analyticsRepository = container.consumptionAnalyticsRepository
-                )
-            }
-        }
     }
 
 }

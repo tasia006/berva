@@ -2,8 +2,6 @@ package org.example.berva.ai_chat.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import androidx.lifecycle.viewmodel.initializer
-import androidx.lifecycle.viewmodel.viewModelFactory
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -12,8 +10,6 @@ import org.example.berva.ai_chat.domain.model.AiServiceConfig
 import org.example.berva.ai_chat.domain.repository.ScriptRepository
 import org.example.berva.ai_chat.presentation.state.AiChatIntent
 import org.example.berva.ai_chat.presentation.state.AiChatState
-import org.example.berva.core.di.AppContainer
-import org.example.berva.core.domain.model.AiService
 import org.example.berva.core.domain.repository.AiOutputRepository
 
 class AiChatViewModel(
@@ -63,17 +59,4 @@ class AiChatViewModel(
         println(json)
     }
 
-//    creating a factory pass to viewModel() and safely create AiChatViewModel object
-//    in RootScreen
-    companion object {
-        fun factory(container: AppContainer, modelType: AiService) = viewModelFactory {
-            initializer {
-                AiChatViewModel(
-                    service = modelType.service,
-                    scriptRepository = container.scriptRepository,
-                    aiOutputRepository = container.aiOutputRepository,
-                )
-            }
-        }
-    }
 }

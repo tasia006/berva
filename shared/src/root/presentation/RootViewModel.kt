@@ -1,13 +1,10 @@
 package org.example.berva.root.presentation
 
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.viewmodel.initializer
-import androidx.lifecycle.viewmodel.viewModelFactory
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
-import org.example.berva.core.di.AppContainer
 import org.example.berva.core.presentation.theme.AppTheme
 import org.example.berva.root.presentation.state.RootIntent
 import org.example.berva.root.presentation.state.RootState
@@ -44,13 +41,6 @@ class RootViewModel(
                         selectedTab = NavigationTab.Home
                     )
                 }
-            }
-        }
-    }
-    companion object {
-        fun factory(container: AppContainer) = viewModelFactory {
-            initializer {
-                RootViewModel(container.userPreferencesRepository)
             }
         }
     }

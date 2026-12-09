@@ -23,7 +23,6 @@ import org.example.berva.ai_chat.presentation.AiChatScreen
 import org.example.berva.ai_chat.presentation.AiChatViewModel
 import org.example.berva.analytics.presentation.AnalyticsScreen
 import org.example.berva.analytics.presentation.AnalyticsViewModel
-import org.example.berva.core.di.AppContainer
 import org.example.berva.core.presentation.theme.LocalDimensions
 import org.example.berva.home.presentation.HomeScreen
 import org.example.berva.home.presentation.HomeViewModel
@@ -32,11 +31,12 @@ import org.example.berva.root.presentation.state.RootIntent
 import org.example.berva.settings.presentation.SettingsScreen
 import org.example.berva.settings.presentation.SettingsViewModel
 import org.example.berva.settings.presentation.state.SettingsIntent
+import org.koin.compose.viewmodel.koinViewModel
+import org.koin.core.parameter.parametersOf
 
 // TODO: implement navigation-compose one day...
 @Composable
-fun RootScreen(container: AppContainer?,
-               modifier: Modifier = Modifier,
+fun RootScreen(modifier: Modifier = Modifier,
                viewModel: RootViewModel = viewModel { RootViewModel() }
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -44,16 +44,11 @@ fun RootScreen(container: AppContainer?,
 
     Box(modifier = modifier.fillMaxSize()) {
         val aiModel = uiState.selectedModel
-        if (aiModel != null && container != null) {
-//            we create aichatviewmodel component through factory
-//            because if we access constructor directly aichatviewmodel will be recreated
-//            with every recomposition;
-//            while viewModel() accesses ViewModelStore and stores viewmodel in its cache
-            val chatViewModel: AiChatViewModel = viewModel(
+        if (aiModel != null) {
+            val chatViewModel: AiChatViewModel = koinViewModel(
                 key = aiModel.name,
-                factory = AiChatViewModel.factory(container, aiModel)
+                parameters = { parametersOf(aiModel) }
             )
-
             AiChatScreen(
                 modelType = aiModel,
                 viewModel = chatViewModel,
@@ -67,34 +62,25 @@ fun RootScreen(container: AppContainer?,
                     saveableStateHolder.SaveableStateProvider(key = uiState.selectedTab) {
                         when (uiState.selectedTab) {
                             NavigationTab.Home -> {
-                                if (container != null) {
-                                    val homeViewModel: HomeViewModel = viewModel(
-                                        factory = HomeViewModel.factory(container)
-                                    )
-                                    HomeScreen(
-                                        onModelSelect = { model ->
-                                            viewModel.onIntent(
-                                                RootIntent.SelectModel(
-                                                    model
-                                                )
-                                            )
-                                        },
-                                        viewModel = homeViewModel
-                                    )
-                                }
+                                val homeViewModel: HomeViewModel = koinViewModel()
+                                HomeScreen(
+                                    onModelSelect = { model ->
+                                        viewModel.onIntent(
+                                            RootIntent.SelectModel(model)
+                                        )
+                                    },
+                                    viewModel = homeViewModel
+                                )
                             }
 
+
                             NavigationTab.Analytics -> {
-                                if (container != null) {
-                                    val analyticsViewModel: AnalyticsViewModel = viewModel(
-                                        factory = AnalyticsViewModel.factory(container)
-                                    )
-                                    AnalyticsScreen(viewModel = analyticsViewModel)
-                                }
+                                val analyticsViewModel: AnalyticsViewModel = koinViewModel()
+                                AnalyticsScreen(viewModel = analyticsViewModel)
                             }
 
                             NavigationTab.Settings -> {
-                                val settingsViewModel: SettingsViewModel = viewModel()
+                                val settingsViewModel: SettingsViewModel = koinViewModel()
                                 val settingsState by settingsViewModel.uiState.collectAsStateWithLifecycle()
 
                                 SettingsScreen(
