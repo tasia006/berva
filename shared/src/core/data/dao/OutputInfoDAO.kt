@@ -42,10 +42,18 @@ interface OutputInfoDAO {
 
     @Query("""
     SELECT 
-        (o.timestamp - :weekStart) / 86400000 AS dayIndex,
-        SUM(o.mid_water_vol) AS totalWater
-    FROM outputs_info o
-    WHERE o.timestamp >= :weekStart AND o.timestamp <= :weekEnd
+        CASE strftime('%w', timestamp / 1000, 'unixepoch', 'localtime')
+            WHEN '1' THEN 0
+            WHEN '2' THEN 1
+            WHEN '3' THEN 2
+            WHEN '4' THEN 3
+            WHEN '5' THEN 4
+            WHEN '6' THEN 5
+            WHEN '0' THEN 6
+        END AS dayIndex,
+        SUM(mid_water_vol) AS totalWater
+    FROM outputs_info
+    WHERE timestamp >= :weekStart AND timestamp <= :weekEnd
     GROUP BY dayIndex
 """)
     fun getWeeklyWaterSumPerDay(

@@ -2,7 +2,7 @@ package org.example.berva.analytics.presentation.state
 
 import androidx.compose.runtime.Immutable
 import org.example.berva.analytics.model.BarModel
-
+import org.jetbrains.compose.resources.StringResource
 
 @Immutable
 sealed interface AnalyticsState {
@@ -21,7 +21,6 @@ sealed interface AnalyticsState {
 @Immutable
 data class DateBarState(
     val currentDate: Long,
-    val formattedDate: String,
     val minDateTimestamp: Long,
     val isNextAvailable: Boolean,
     val isPreviousAvailable: Boolean
@@ -30,7 +29,7 @@ data class DateBarState(
 @Immutable
 data class DailyChartState(
     val bars: List<BarModel> = emptyList(),
-    val overlayMessage: String? = null
+    val overlayMessageRes: StringResource? = null
 )
 
 @Immutable

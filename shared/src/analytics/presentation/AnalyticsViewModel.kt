@@ -23,16 +23,20 @@ import org.example.berva.core.util.TimestampUtils.isCurrentWeek
 import org.example.berva.core.util.TimestampUtils.isToday
 import org.example.berva.core.util.TimestampUtils.nextDay
 import org.example.berva.core.util.TimestampUtils.previousDay
+import org.example.berva.core.util.TimestampUtils.shortDayOfWeekNames
 import org.example.berva.core.util.TimestampUtils.startOfDay
 import org.example.berva.core.util.TimestampUtils.startOfWeek
-import org.example.berva.core.util.TimestampUtils.timestampToString
-import org.example.berva.core.util.VolumeFormatter
+import org.example.berva.resources.Res
+import org.example.berva.resources.analytics_no_water_that_day
+import org.example.berva.resources.analytics_no_water_today
+import org.jetbrains.compose.resources.StringResource
 
 class AnalyticsViewModel(
     private val analyticsRepository: ConsumptionAnalyticsRepository
-) : ViewModel( ){
+) : ViewModel() {
 
     private val selectedDateTimestamp: MutableStateFlow<Long> = MutableStateFlow(startOfDay())
+
     @OptIn(ExperimentalCoroutinesApi::class)
 //  .flatMapLatest allows to immediately cancel previous objects transformation (if it's not over yet)
 //    and start a new one
@@ -47,7 +51,7 @@ class AnalyticsViewModel(
             analyticsRepository.getWaterSumPerModelForPeriod(dayStart, dayEnd),
             analyticsRepository.getWaterGoalForDay(dayEnd),
             analyticsRepository.getWeeklyWaterSumPerDay(weekStart, weekEnd)
-        ) { earliestRecordDate, modelWaterMap, activeGoal, weeklyWaterMap  ->
+        ) { earliestRecordDate, modelWaterMap, activeGoal, weeklyWaterMap ->
             AnalyticsState.Success(
                 dateBarState = buildDateBarState(selectedDate, earliestRecordDate),
                 dailyChartState = buildDailyChartState(modelWaterMap, selectedDate),
@@ -82,14 +86,13 @@ class AnalyticsViewModel(
         return map { (modelName, volume) ->
             BarModel(
                 value = volume,
-                displayValue = VolumeFormatter.formatVolume(volume),
                 label = modelName
             )
         }
     }
 
     private fun Map<Long, Double>.toWeeklyBarModels(selectedDate: Long): List<BarModel> {
-        val daysOfWeek = listOf("M", "T", "W", "T", "F", "S", "S")
+        val daysOfWeek = shortDayOfWeekNames()
         val isCurrentWeek = isCurrentWeek(selectedDate)
         val todayDayIndex = currentDayOfWeekIndex()
 
@@ -98,7 +101,6 @@ class AnalyticsViewModel(
             val isToday = isCurrentWeek && (index == todayDayIndex)
             BarModel(
                 value = volume,
-                displayValue = VolumeFormatter.formatVolume(volume),
                 label = dayLabel,
                 isHighlighted = isToday
             )
@@ -113,7 +115,6 @@ class AnalyticsViewModel(
         val minDateTimestamp = earliestRecordDate?.let { startOfDay(it) } ?: todayTimestamp
         return DateBarState(
             currentDate = selectedDate,
-            formattedDate = timestampToString(selectedDate),
             minDateTimestamp = minDateTimestamp,
             isNextAvailable = selectedDate < todayTimestamp,
             isPreviousAvailable = selectedDate > minDateTimestamp
@@ -127,7 +128,7 @@ class AnalyticsViewModel(
         val totalWater = modelWaterMap.values.sum()
         return DailyChartState(
             bars = modelWaterMap.toDailyBarModels(),
-            overlayMessage = buildOverlayMessage(totalWater, isToday(selectedDate))
+            overlayMessageRes = buildOverlayMessage(totalWater, isToday(selectedDate))
         )
     }
 
@@ -140,10 +141,10 @@ class AnalyticsViewModel(
         )
     }
 
-    private fun buildOverlayMessage(totalWater: Double, isToday: Boolean): String? {
+    private fun buildOverlayMessage(totalWater: Double, isToday: Boolean): StringResource? {
         if (totalWater > 0.0) return null
-        return if (isToday) "no water was spent on ai today!!\ngood job ;)"
-        else "no water was spent on ai that day!!\ngood job ;)"
+        return if (isToday) Res.string.analytics_no_water_today
+        else Res.string.analytics_no_water_that_day
     }
 
 }

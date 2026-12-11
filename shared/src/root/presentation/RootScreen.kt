@@ -18,7 +18,6 @@ import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
 import org.example.berva.ai_chat.presentation.AiChatScreen
 import org.example.berva.ai_chat.presentation.AiChatViewModel
 import org.example.berva.analytics.presentation.AnalyticsScreen
@@ -30,14 +29,14 @@ import org.example.berva.root.presentation.components.BottomNavigationBar
 import org.example.berva.root.presentation.state.RootIntent
 import org.example.berva.settings.presentation.SettingsScreen
 import org.example.berva.settings.presentation.SettingsViewModel
-import org.example.berva.settings.presentation.state.SettingsIntent
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.parametersOf
 
 // TODO: implement navigation-compose one day...
 @Composable
-fun RootScreen(modifier: Modifier = Modifier,
-               viewModel: RootViewModel = viewModel { RootViewModel() }
+fun RootScreen(
+    modifier: Modifier = Modifier,
+    viewModel: RootViewModel = koinViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val saveableStateHolder = rememberSaveableStateHolder()
@@ -49,6 +48,7 @@ fun RootScreen(modifier: Modifier = Modifier,
                 key = aiModel.name,
                 parameters = { parametersOf(aiModel) }
             )
+
             AiChatScreen(
                 modelType = aiModel,
                 viewModel = chatViewModel,
@@ -73,7 +73,6 @@ fun RootScreen(modifier: Modifier = Modifier,
                                 )
                             }
 
-
                             NavigationTab.Analytics -> {
                                 val analyticsViewModel: AnalyticsViewModel = koinViewModel()
                                 AnalyticsScreen(viewModel = analyticsViewModel)
@@ -84,15 +83,8 @@ fun RootScreen(modifier: Modifier = Modifier,
                                 val settingsState by settingsViewModel.uiState.collectAsStateWithLifecycle()
 
                                 SettingsScreen(
-                                    state = settingsState.copy(currentTheme = uiState.currentTheme),
-                                    onIntent = { intent ->
-                                        settingsViewModel.onIntent(intent)
-                                        when (intent) {
-                                            is SettingsIntent.SelectTheme -> {
-                                                viewModel.onIntent(RootIntent.SelectTheme(intent.theme))
-                                            }
-                                        }
-                                    }
+                                    state = settingsState,
+                                    onIntent = settingsViewModel::onIntent
                                 )
                             }
                         }

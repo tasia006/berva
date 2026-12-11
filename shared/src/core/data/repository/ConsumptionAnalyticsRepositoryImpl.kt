@@ -36,7 +36,7 @@ class ConsumptionAnalyticsRepositoryImpl(
         return outputInfoDao.getWaterSumPerModelForPeriod(startTimestamp, endTimestamp)
     }
 
-    override fun getWeeklyWaterSumPerDay(weekStart: Long, weekEnd: Long): Flow<Map<Long,Double>>{
+    override fun getWeeklyWaterSumPerDay(weekStart: Long, weekEnd: Long): Flow<Map<Long, Double>> {
         return outputInfoDao.getWeeklyWaterSumPerDay(weekStart, weekEnd)
     }
 

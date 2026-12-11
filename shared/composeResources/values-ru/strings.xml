@@ -1,0 +1,29 @@
+<resources>
+    <!--    Home Screen    -->
+    <string name="home_top_string">Вы потратили</string>
+    <string name="home_bottom_string">вашей дневной нормы\nдля ИИ сегодня (~%1$s воды)</string>
+
+    <!-- Analytics Screen -->
+    <string name="analytics_daily_chart_title">Потрачено воды сегодня</string>
+    <string name="analytics_weekly_chart_title">Потрачено воды на этой неделе</string>
+    <string name="analytics_no_water_today">на ИИ сегодня не было потрачено воды!!\nхорошая работа ;)</string>
+    <string name="analytics_no_water_that_day">на ИИ в этот день не было потрачено воды!!\nхорошая работа ;)</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_section_appearance">Внешний вид</string>
+    <string name="settings_language_title">Язык</string>
+
+    <!-- Languages -->
+    <string name="language_english">English</string>
+    <string name="language_belarusian">Беларуская</string>
+    <string name="language_russian">Русский</string>
+
+    <string name="mililiters">мл</string>
+    <string name="liters">Л</string>
+
+    <!-- Actions -->
+    <string name="action_ok">ОК</string>
+    <string name="action_cancel">Отмена</string>
+    <string name="select_date">Выберите дату</string>
+
+</resources>

@@ -26,6 +26,7 @@ import androidx.compose.ui.unit.Dp
 import org.example.berva.analytics.model.BarModel
 import org.example.berva.core.presentation.theme.AppAnimation
 import org.example.berva.core.presentation.theme.LocalDimensions
+import org.example.berva.core.util.VolumeFormatter
 
 @Composable
 fun BarItem(
@@ -65,7 +66,7 @@ fun BarItem(
         )
     ) {
         Text(
-            text = barModel.displayValue,
+            text = VolumeFormatter.formatVolume(barModel.value),
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onBackground,
             maxLines = 1,
