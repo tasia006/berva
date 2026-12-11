@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.App.Starting" parent="Theme.SplashScreen">
+        <!-- Background for androidx.core.splashscreen compatibility library -->
+        <item name="windowSplashScreenBackground">@color/evergreen_pearl</item>
+        <item name="windowSplashScreenIconBackgroundColor">@color/evergreen_pearl</item>
+
+        <!-- Window background to prevent white flash during process start -->
+        <item name="android:windowBackground">@color/evergreen_pearl</item>
+
+        <!-- Vector Splash screen icon for Classic (Blue) theme -->
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_classic</item>
+
+        <!-- Theme to switch to after splash screen finishes -->
+        <item name="postSplashScreenTheme">@style/Theme.App.Main</item>
+    </style>
+
+<!--    <style name="Theme.App.Starting.Pink">-->
+<!--        &lt;!&ndash; Vector Splash screen icon for Pink theme &ndash;&gt;-->
+<!--        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_pink</item>-->
+<!--    </style>-->
+
+    <style name="Theme.App.Main" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/evergreen_pearl</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+    </style>
+</resources>

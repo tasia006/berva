@@ -41,16 +41,14 @@ interface OutputInfoDAO {
     ): Flow<Map<@MapColumn(columnName = "modelName") String, @MapColumn(columnName = "totalWater") Double>>
 
     @Query("""
-    SELECT 
-        (o.timestamp - :weekStart) / 86400000 AS dayIndex,
-        SUM(o.mid_water_vol) AS totalWater
-    FROM outputs_info o
-    WHERE o.timestamp >= :weekStart AND o.timestamp <= :weekEnd
-    GROUP BY dayIndex
+    SELECT timestamp, SUM(mid_water_vol) AS totalWater
+    FROM outputs_info
+    WHERE timestamp >= :weekStart AND timestamp <= :weekEnd
+    GROUP BY timestamp
 """)
     fun getWeeklyWaterSumPerDay(
         weekStart: Long,
         weekEnd: Long
-    ): Flow<Map<@MapColumn(columnName = "dayIndex") Long, @MapColumn(columnName = "totalWater") Double>>
+    ): Flow<Map<@MapColumn(columnName = "timestamp") Long, @MapColumn(columnName = "totalWater") Double>>
 
 }

@@ -25,7 +25,12 @@ import org.example.berva.analytics.presentation.state.AnalyticsIntent
 import org.example.berva.analytics.presentation.state.AnalyticsState
 import org.example.berva.core.presentation.components.ScreenLoadingIndicator
 import org.example.berva.core.presentation.theme.LocalDimensions
+import org.example.berva.core.util.TimestampUtils.timestampToString
 import org.example.berva.core.util.isExpandedWidth
+import org.example.berva.resources.Res
+import org.example.berva.resources.analytics_daily_chart_title
+import org.example.berva.resources.analytics_weekly_chart_title
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun AnalyticsScreen(
@@ -33,6 +38,7 @@ fun AnalyticsScreen(
     modifier: Modifier = Modifier
 ){
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
     val dimensions = LocalDimensions.current
     var showDatePicker by rememberSaveable { mutableStateOf(false) }
 
@@ -62,7 +68,7 @@ fun AnalyticsScreen(
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 DateSelectionBar(
-                    formattedDate = state.dateBarState.formattedDate,
+                    formattedDate = timestampToString(state.dateBarState.currentDate),
                     onPreviousDayClick = { viewModel.onIntent(AnalyticsIntent.SelectPreviousDate) },
                     onNextDayClick = { viewModel.onIntent(AnalyticsIntent.SelectNextDate) },
                     onDateClick = { showDatePicker = true },
@@ -88,18 +94,18 @@ fun AnalyticsScreen(
                         verticalArrangement = Arrangement.SpaceEvenly
                     ) {
                         BarChart(
-                            title = "Water consumed on this day",
+                            title = stringResource(Res.string.analytics_daily_chart_title),
                             bars = state.dailyChartState.bars,
                             maxValue = state.activeGoalLiters,
                             barWidth = dimensions.chart.barWidthDefault,
-                            emptyOverlayMessage = state.dailyChartState.overlayMessage,
+                            emptyOverlayMessage = state.dailyChartState.overlayMessageRes?.let { stringResource(it) },
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .height(chartHeight)
                         )
 
                         BarChart(
-                            title = "Water consumed through this week",
+                            title = stringResource(Res.string.analytics_weekly_chart_title),
                             bars = state.weeklyChartState.bars,
                             maxValue = state.activeGoalLiters,
                             barWidth = dimensions.chart.barWidthCompact,

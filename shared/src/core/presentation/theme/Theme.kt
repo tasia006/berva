@@ -4,6 +4,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import org.example.berva.core.domain.model.AppTheme
 
 private val ClassicColorScheme = lightColorScheme(
     primary = Blumine,
@@ -20,20 +21,20 @@ private val ClassicColorScheme = lightColorScheme(
     scrim = Tsunami
 )
 
-private val PinkColorScheme = lightColorScheme(
-    primary = PaleVioletRed,
-    onPrimary = EvergreenPearl,
-    secondary = PaleVioletRed,
-    background = EvergreenPearl,
-    onBackground = PaleVioletRed,
-    surfaceVariant = PastelTurquoise,
-    onSurfaceVariant = PaleVioletRed,
-    surfaceContainer = EvergreenPearl,
-    surfaceContainerHigh = EvergreenPearl,
-    surface = EvergreenPearl,
-    onSurface = PaleVioletRed,
-    scrim = PinkTsunami
-)
+//private val PinkColorScheme = lightColorScheme(
+//    primary = PaleVioletRed,
+//    onPrimary = EvergreenPearl,
+//    secondary = PaleVioletRed,
+//    background = EvergreenPearl,
+//    onBackground = PaleVioletRed,
+//    surfaceVariant = PastelTurquoise,
+//    onSurfaceVariant = PaleVioletRed,
+//    surfaceContainer = EvergreenPearl,
+//    surfaceContainerHigh = EvergreenPearl,
+//    surface = EvergreenPearl,
+//    onSurface = PaleVioletRed,
+//    scrim = PinkTsunami
+//)
 
 @Composable
 fun AppTheme(
@@ -41,10 +42,13 @@ fun AppTheme(
     dimensions: Dimensions = Dimensions(),
     content: @Composable () -> Unit
 ) {
-    val colors = when (themeMode) {
-        AppTheme.CLASSIC -> ClassicColorScheme
-        AppTheme.PINK -> PinkColorScheme
-    }
+//    val colors = when (themeMode) {
+//        AppTheme.CLASSIC -> ClassicColorScheme
+//        AppTheme.PINK -> PinkColorScheme
+//    }
+
+    val colors = ClassicColorScheme
+
     CompositionLocalProvider(
         LocalDimensions provides dimensions
     ) {

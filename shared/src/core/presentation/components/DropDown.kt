@@ -42,7 +42,7 @@ import org.jetbrains.compose.resources.painterResource
 fun <T> DropDown(
     selectedOption: T,
     options: List<T>,
-    optionToText: (T) -> String,
+    optionToText: @Composable (T) -> String,
     onOptionSelected: (T) -> Unit,
     modifier: Modifier = Modifier
 ) {

@@ -6,6 +6,7 @@ dependencies:
   - $compose.preview
   - $compose.uiTooling
   - $libs.androidx.core.splashscreen
+  - $libs.androidx.lifecycle.process
   - $libs.koin.core
   - $libs.koin.android
 

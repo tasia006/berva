@@ -8,6 +8,6 @@ sealed interface HomeState {
 
     data class Success(
         val displayPercentage: Double,
-        val displayWaterVolume: String
+        val consumedVolume: Double
     ) : HomeState
 }

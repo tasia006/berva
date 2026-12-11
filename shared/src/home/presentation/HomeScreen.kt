@@ -24,6 +24,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.example.berva.core.domain.model.AiService
 import org.example.berva.core.presentation.components.PrimaryButton
 import org.example.berva.core.presentation.theme.LocalDimensions
+import org.example.berva.core.util.VolumeFormatter
 import org.example.berva.core.util.isExpandedWidth
 import org.example.berva.home.presentation.components.AnimatedVolumeProgressBar
 import org.example.berva.home.presentation.components.WaveBackground
@@ -34,7 +35,6 @@ import org.example.berva.resources.home_top_string
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
-
 @Composable
 fun HomeScreen(
     onModelSelect: (AiService) -> Unit,
@@ -44,17 +44,6 @@ fun HomeScreen(
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val dimensions = LocalDimensions.current
     val isExpandedWidth = isExpandedWidth
-
-// saving value to bundle so that animation doesn't restart with screen rotation
-// mutableStateOf allows to redraw elements which use isScreenLoaded with the new value
-//    var isScreenLoaded by rememberSaveable { mutableStateOf(false) }
-
-// launchedEffect starts as the component appears on the screen
-// change of the "key" argument is one more trigger for the function execution,
-// since we only need it to run once the app is launched we pass Unit
-//    LaunchedEffect(Unit) {
-//        isScreenLoaded = true
-//    }
 
     // for future tabletop adaptivity
     // val isTabletop = windowPosture.isTabletop()
@@ -93,7 +82,7 @@ fun HomeScreen(
                     ) {
                         TopZone(
                             modifier = Modifier.weight(1f),
-                            displayWaterVolume = state.displayWaterVolume,
+                            consumedVolume = state.consumedVolume,
                             displayPercentage = state.displayPercentage
                         )
                         BottomZone(
@@ -109,7 +98,6 @@ fun HomeScreen(
                             .verticalScroll(rememberScrollState())
                             .padding(horizontal = dimensions.padding.medium)
                             .padding(
-//                                top = dimensions.padding.small,
                                 bottom = dimensions.navBar.clearance
                             ),
                         verticalArrangement = Arrangement.SpaceAround,
@@ -117,7 +105,7 @@ fun HomeScreen(
                     ) {
                         TopZone(
                             modifier = Modifier.fillMaxWidth(),
-                            displayWaterVolume = state.displayWaterVolume,
+                            consumedVolume = state.consumedVolume,
                             displayPercentage = state.displayPercentage
                         )
                         BottomZone(
@@ -134,7 +122,7 @@ fun HomeScreen(
 @Composable
 private fun TopZone(
     modifier: Modifier = Modifier,
-    displayWaterVolume: String,
+    consumedVolume: Double,
     displayPercentage: Double
 ) {
     val dimensions = LocalDimensions.current
@@ -157,13 +145,17 @@ private fun TopZone(
         )
 
         Text(
-            text = stringResource(resource = Res.string.home_bottom_string, displayWaterVolume),
+            text = stringResource(
+                resource = Res.string.home_bottom_string,
+                VolumeFormatter.formatVolume(consumedVolume)
+            ),
             color = MaterialTheme.colorScheme.onBackground,
             style = MaterialTheme.typography.titleLarge,
             textAlign = TextAlign.Center
         )
     }
 }
+
 @Composable
 private fun BottomZone(
     onModelSelect: (AiService) -> Unit,

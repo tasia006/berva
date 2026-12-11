@@ -1,6 +1,32 @@
 <resources>
     <!--    Home Screen    -->
     <string name="home_top_string">You have consumed</string>
-<!--   hardcoded, will fix later -->
     <string name="home_bottom_string">of your daily water norm\nfor AI today (~%1$s of water)</string>
+
+    <!-- Analytics Screen -->
+    <string name="analytics_daily_chart_title">Water consumed on this day</string>
+    <string name="analytics_weekly_chart_title">Water consumed through this week</string>
+    <string name="analytics_no_water_today">no water was spent on ai today!!\ngood job ;)</string>
+    <string name="analytics_no_water_that_day">no water was spent on ai that day!!\ngood job ;)</string>
+
+    <!-- Settings Screen -->
+<!--    <string name="settings_section_appearance">Appearance</string>-->
+<!--    <string name="settings_theme_title">App Theme</string>-->
+<!--    <string name="settings_theme_classic">Blue</string>-->
+<!--    <string name="settings_theme_pink">Pink</string>-->
+    <string name="settings_language_title">Language</string>
+
+    <!-- Languages -->
+    <string name="language_english">English</string>
+    <string name="language_belarusian">Беларуская</string>
+    <string name="language_russian">Русский</string>
+
+    <string name="mililiters">mL</string>
+    <string name="liters">L</string>
+
+    <!-- Actions -->
+    <string name="action_ok">OK</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="select_date">Select date</string>
+
 </resources>

@@ -1,0 +1,39 @@
+package org.example.berva.settings.domain.repository
+
+import android.content.Context
+import androidx.core.content.edit
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import org.example.berva.core.domain.model.AppLanguage
+
+class AndroidUserPreferencesRepository(context: Context) : UserPreferencesRepository {
+    private val prefs = context.getSharedPreferences("berva_settings", Context.MODE_PRIVATE)
+
+//    private val _themeFlow = MutableStateFlow(getTheme())
+//    override val themeFlow: StateFlow<AppTheme> = _themeFlow.asStateFlow()
+
+
+//    override fun getTheme(): AppTheme {
+//        val themeOrdinal = prefs.getInt("app_theme", AppTheme.CLASSIC.ordinal)
+//        return AppTheme.entries.getOrElse(themeOrdinal) { AppTheme.CLASSIC }
+//    }
+//
+//    override fun saveTheme(theme: AppTheme) {
+//        prefs.edit { putInt("app_theme", theme.ordinal) }
+//        _themeFlow.value = theme
+//    }
+
+    private val _languageFlow = MutableStateFlow(getLanguage())
+    override val languageFlow: StateFlow<AppLanguage> = _languageFlow.asStateFlow()
+
+    override fun getLanguage(): AppLanguage {
+        val langOrdinal = prefs.getInt("app_language", AppLanguage.ENGLISH.ordinal)
+        return AppLanguage.entries.getOrElse(langOrdinal) { AppLanguage.ENGLISH }
+    }
+
+    override fun saveLanguage(language: AppLanguage) {
+        prefs.edit { putInt("app_language", language.ordinal) }
+        _languageFlow.value = language
+    }
+}

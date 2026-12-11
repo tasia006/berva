@@ -10,12 +10,11 @@ import org.example.berva.core.domain.repository.ConsumptionAnalyticsRepository
 import org.example.berva.core.util.TimestampUtils.endOfDay
 import org.example.berva.core.util.TimestampUtils.now
 import org.example.berva.core.util.TimestampUtils.startOfDay
-import org.example.berva.core.util.VolumeFormatter.formatVolume
 import org.example.berva.home.presentation.state.HomeState
 import kotlin.math.round
 
 class HomeViewModel (
-    private val analyticsRepository: ConsumptionAnalyticsRepository
+    analyticsRepository: ConsumptionAnalyticsRepository
 ) : ViewModel() {
 
     val now = now()
@@ -34,17 +33,16 @@ class HomeViewModel (
                 ((consumedVolume / goalVolume) * 100)
             } else 0.0
             HomeState.Success(
-                displayWaterVolume = formatVolume(consumedVolume),
-
+                consumedVolume = consumedVolume,
                 displayPercentage = if (percentage < 10.0) (round(percentage * 10.0) / 10.0)
-                                    else (round(percentage)),
+                else (round(percentage)),
             )
         }
 
-        }.stateIn(
-            scope = viewModelScope,
-            started = SharingStarted.WhileSubscribed(5000),
-            initialValue = HomeState.Loading
-        )
+    }.stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.WhileSubscribed(5000),
+        initialValue = HomeState.Loading
+    )
 
 }

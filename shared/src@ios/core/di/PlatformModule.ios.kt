@@ -10,4 +10,5 @@ import org.koin.dsl.module
 actual val platformModule = module {
     single { getDatabaseBuilder() }
     singleOf(::IosUserPreferencesRepository) bind UserPreferencesRepository::class
+//    singleOf(::IosAppIconController) bind AppIconController::class
 }
