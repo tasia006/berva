@@ -6,23 +6,24 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import org.example.berva.core.domain.model.AppLanguage
+import org.example.berva.core.domain.model.AppTheme
 
 class AndroidUserPreferencesRepository(context: Context) : UserPreferencesRepository {
     private val prefs = context.getSharedPreferences("berva_settings", Context.MODE_PRIVATE)
 
-//    private val _themeFlow = MutableStateFlow(getTheme())
-//    override val themeFlow: StateFlow<AppTheme> = _themeFlow.asStateFlow()
+    private val _themeFlow = MutableStateFlow(getTheme())
+    override val themeFlow: StateFlow<AppTheme> = _themeFlow.asStateFlow()
 
 
-//    override fun getTheme(): AppTheme {
-//        val themeOrdinal = prefs.getInt("app_theme", AppTheme.CLASSIC.ordinal)
-//        return AppTheme.entries.getOrElse(themeOrdinal) { AppTheme.CLASSIC }
-//    }
-//
-//    override fun saveTheme(theme: AppTheme) {
-//        prefs.edit { putInt("app_theme", theme.ordinal) }
-//        _themeFlow.value = theme
-//    }
+    override fun getTheme(): AppTheme {
+        val themeOrdinal = prefs.getInt("app_theme", AppTheme.CLASSIC.ordinal)
+        return AppTheme.entries.getOrElse(themeOrdinal) { AppTheme.CLASSIC }
+    }
+
+    override fun saveTheme(theme: AppTheme) {
+        prefs.edit { putInt("app_theme", theme.ordinal) }
+        _themeFlow.value = theme
+    }
 
     private val _languageFlow = MutableStateFlow(getLanguage())
     override val languageFlow: StateFlow<AppLanguage> = _languageFlow.asStateFlow()

@@ -11,6 +11,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import org.example.berva.core.domain.model.AppLanguage
+import org.example.berva.core.domain.model.AppTheme
 import org.example.berva.core.presentation.components.DropDown
 import org.example.berva.core.presentation.components.SettingItem
 import org.example.berva.core.presentation.theme.LocalDimensions
@@ -18,6 +19,9 @@ import org.example.berva.core.util.isExpandedWidth
 import org.example.berva.resources.Res
 import org.example.berva.resources.settings_language_title
 import org.example.berva.resources.settings_section_appearance
+import org.example.berva.resources.settings_theme_classic
+import org.example.berva.resources.settings_theme_pink
+import org.example.berva.resources.settings_theme_title
 import org.example.berva.settings.presentation.components.SettingTitle
 import org.example.berva.settings.presentation.state.SettingsIntent
 import org.example.berva.settings.presentation.state.SettingsState
@@ -48,24 +52,24 @@ fun SettingsScreen(
         ) {
             SettingTitle(stringResource(Res.string.settings_section_appearance))
 
-//            SettingItem(
-//                title = stringResource(Res.string.settings_theme_title),
-//                trailingContent = {
-//                    DropDown(
-//                        selectedOption = state.currentTheme,
-//                        options = AppTheme.entries,
-//                        optionToText = { theme ->
-//                            when (theme) {
-//                                AppTheme.CLASSIC -> stringResource(Res.string.settings_theme_classic)
-//                                AppTheme.PINK -> stringResource(Res.string.settings_theme_pink)
-//                            }
-//                        },
-//                        onOptionSelected = { theme ->
-//                            onIntent(SettingsIntent.SelectTheme(theme))
-//                        }
-//                    )
-//                }
-//            )
+            SettingItem(
+                title = stringResource(Res.string.settings_theme_title),
+                trailingContent = {
+                    DropDown(
+                        selectedOption = state.currentTheme,
+                        options = AppTheme.entries,
+                        optionToText = { theme ->
+                            when (theme) {
+                                AppTheme.CLASSIC -> stringResource(Res.string.settings_theme_classic)
+                                AppTheme.PINK -> stringResource(Res.string.settings_theme_pink)
+                            }
+                        },
+                        onOptionSelected = { theme ->
+                            onIntent(SettingsIntent.SelectTheme(theme))
+                        }
+                    )
+                }
+            )
             SettingItem(
                 title = stringResource(Res.string.settings_language_title),
                 trailingContent = {

@@ -11,9 +11,9 @@
 
     <!-- Settings Screen -->
     <string name="settings_section_appearance">Выгляд</string>
-<!--    <string name="settings_theme_title">Тэма колеру</string>-->
-<!--    <string name="settings_theme_classic">Блакітная</string>-->
-<!--    <string name="settings_theme_pink">Ружовая</string>-->
+    <string name="settings_theme_title">Тэма колеру</string>
+    <string name="settings_theme_classic">Блакітная</string>
+    <string name="settings_theme_pink">Ружовая</string>
     <string name="settings_language_title">Мова</string>
 
     <!-- Languages -->

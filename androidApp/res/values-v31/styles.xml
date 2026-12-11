@@ -20,11 +20,11 @@
         <item name="postSplashScreenTheme">@style/Theme.App.Main</item>
     </style>
 
-<!--    <style name="Theme.App.Starting.Pink">-->
-<!--        &lt;!&ndash; Vector Splash screen icon for Pink theme &ndash;&gt;-->
-<!--        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_splash_pink</item>-->
-<!--        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_pink</item>-->
-<!--    </style>-->
+    <style name="Theme.App.Starting.Pink">
+        <!-- Vector Splash screen icon for Pink theme -->
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_splash_pink</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_pink</item>
+    </style>
 
     <style name="Theme.App.Main" parent="@android:style/Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">@color/evergreen_pearl</item>

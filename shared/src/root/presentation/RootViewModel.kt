@@ -18,18 +18,18 @@ class RootViewModel(
 //    NavigationTab.Home is default
     private val _uiState = MutableStateFlow(
         RootState(
-//            currentTheme = userPreferencesRepository.getTheme(),
+            currentTheme = userPreferencesRepository.getTheme(),
             currentLanguage = userPreferencesRepository.getLanguage()
         )
     )
     val uiState: StateFlow<RootState> = _uiState.asStateFlow()
 
     init {
-//        userPreferencesRepository.themeFlow
-//            .onEach { theme ->
-//                _uiState.update { it.copy(currentTheme = theme) }
-//            }
-//            .launchIn(viewModelScope)
+        userPreferencesRepository.themeFlow
+            .onEach { theme ->
+                _uiState.update { it.copy(currentTheme = theme) }
+            }
+            .launchIn(viewModelScope)
 
         userPreferencesRepository.languageFlow
             .onEach { language ->

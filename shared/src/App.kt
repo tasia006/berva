@@ -20,8 +20,7 @@ fun App() {
 
     setAppLocale(rootState.currentLanguage.code)
 
-//    AppTheme(themeMode = rootState.currentTheme) {
-    AppTheme {
+    AppTheme(themeMode = rootState.currentTheme) {
         RootScreen(
             viewModel = rootViewModel
         )

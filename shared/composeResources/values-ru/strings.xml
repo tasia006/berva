@@ -11,9 +11,9 @@
 
     <!-- Settings Screen -->
     <string name="settings_section_appearance">Внешний вид</string>
-<!--    <string name="settings_theme_title">Цветовая тема</string>-->
-<!--    <string name="settings_theme_classic">Синяя</string>-->
-<!--    <string name="settings_theme_pink">Розовая</string>-->
+    <string name="settings_theme_title">Цветовая тема</string>
+    <string name="settings_theme_classic">Синяя</string>
+    <string name="settings_theme_pink">Розовая</string>
     <string name="settings_language_title">Язык</string>
 
     <!-- Languages -->

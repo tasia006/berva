@@ -10,10 +10,10 @@
     <string name="analytics_no_water_that_day">no water was spent on ai that day!!\ngood job ;)</string>
 
     <!-- Settings Screen -->
-<!--    <string name="settings_section_appearance">Appearance</string>-->
-<!--    <string name="settings_theme_title">App Theme</string>-->
-<!--    <string name="settings_theme_classic">Blue</string>-->
-<!--    <string name="settings_theme_pink">Pink</string>-->
+    <string name="settings_section_appearance">Appearance</string>
+    <string name="settings_theme_title">App Theme</string>
+    <string name="settings_theme_classic">Blue</string>
+    <string name="settings_theme_pink">Pink</string>
     <string name="settings_language_title">Language</string>
 
     <!-- Languages -->

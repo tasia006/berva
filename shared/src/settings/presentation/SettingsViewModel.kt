@@ -18,18 +18,18 @@ class SettingsViewModel(
 
     private val _uiState = MutableStateFlow(
         SettingsState(
-//            currentTheme = userPreferencesRepository.getTheme(),
+            currentTheme = userPreferencesRepository.getTheme(),
             currentLanguage = userPreferencesRepository.getLanguage()
         )
     )
     val uiState: StateFlow<SettingsState> = _uiState.asStateFlow()
 
     init {
-//        userPreferencesRepository.themeFlow
-//            .onEach { theme ->
-//                _uiState.update { it.copy(currentTheme = theme) }
-//            }
-//            .launchIn(viewModelScope)
+        userPreferencesRepository.themeFlow
+            .onEach { theme ->
+                _uiState.update { it.copy(currentTheme = theme) }
+            }
+            .launchIn(viewModelScope)
 
         userPreferencesRepository.languageFlow
             .onEach { language ->
@@ -40,9 +40,9 @@ class SettingsViewModel(
 
     fun onIntent(intent: SettingsIntent) {
         when (intent) {
-//            is SettingsIntent.SelectTheme -> {
-//                userPreferencesRepository.saveTheme(intent.theme)
-//            }
+            is SettingsIntent.SelectTheme -> {
+                userPreferencesRepository.saveTheme(intent.theme)
+            }
             is SettingsIntent.SelectLanguage -> {
                 userPreferencesRepository.saveLanguage(intent.language)
             }

@@ -16,13 +16,9 @@
         <activity
             android:name=".MainActivity"
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|uiMode|density"
-            android:exported="true"
+            android:exported="false"
             android:theme="@style/Theme.App.Starting"
             android:windowSoftInputMode="adjustResize">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
         </activity>
 
         <!-- blue theme icon (enabled by default) -->
@@ -40,20 +36,20 @@
             </intent-filter>
         </activity-alias>
 
-<!--        &lt;!&ndash; pink theme icon &ndash;&gt;-->
-<!--        <activity-alias-->
-<!--            android:name=".MainActivityPink"-->
-<!--            android:targetActivity=".MainActivity"-->
-<!--            android:enabled="false"-->
-<!--            android:exported="true"-->
-<!--            android:icon="@mipmap/ic_launcher_pink"-->
-<!--            android:roundIcon="@mipmap/ic_launcher_pink_round"-->
-<!--            android:label="@string/app_name">-->
-<!--            <intent-filter>-->
-<!--                <action android:name="android.intent.action.MAIN" />-->
-<!--                <category android:name="android.intent.category.LAUNCHER" />-->
-<!--            </intent-filter>-->
-<!--        </activity-alias>-->
+        <!-- pink theme icon -->
+        <activity-alias
+            android:name=".MainActivityPink"
+            android:targetActivity=".MainActivity"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_pink"
+            android:roundIcon="@mipmap/ic_launcher_pink_round"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
 
         <provider
             android:name="androidx.core.content.FileProvider"

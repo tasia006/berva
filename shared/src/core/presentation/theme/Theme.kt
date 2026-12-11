@@ -21,20 +21,20 @@ private val ClassicColorScheme = lightColorScheme(
     scrim = Tsunami
 )
 
-//private val PinkColorScheme = lightColorScheme(
-//    primary = PaleVioletRed,
-//    onPrimary = EvergreenPearl,
-//    secondary = PaleVioletRed,
-//    background = EvergreenPearl,
-//    onBackground = PaleVioletRed,
-//    surfaceVariant = PastelTurquoise,
-//    onSurfaceVariant = PaleVioletRed,
-//    surfaceContainer = EvergreenPearl,
-//    surfaceContainerHigh = EvergreenPearl,
-//    surface = EvergreenPearl,
-//    onSurface = PaleVioletRed,
-//    scrim = PinkTsunami
-//)
+private val PinkColorScheme = lightColorScheme(
+    primary = PaleVioletRed,
+    onPrimary = EvergreenPearl,
+    secondary = PaleVioletRed,
+    background = EvergreenPearl,
+    onBackground = PaleVioletRed,
+    surfaceVariant = PastelTurquoise,
+    onSurfaceVariant = PaleVioletRed,
+    surfaceContainer = EvergreenPearl,
+    surfaceContainerHigh = EvergreenPearl,
+    surface = EvergreenPearl,
+    onSurface = PaleVioletRed,
+    scrim = PinkTsunami
+)
 
 @Composable
 fun AppTheme(
@@ -42,12 +42,10 @@ fun AppTheme(
     dimensions: Dimensions = Dimensions(),
     content: @Composable () -> Unit
 ) {
-//    val colors = when (themeMode) {
-//        AppTheme.CLASSIC -> ClassicColorScheme
-//        AppTheme.PINK -> PinkColorScheme
-//    }
-
-    val colors = ClassicColorScheme
+    val colors = when (themeMode) {
+        AppTheme.CLASSIC -> ClassicColorScheme
+        AppTheme.PINK -> PinkColorScheme
+    }
 
     CompositionLocalProvider(
         LocalDimensions provides dimensions
