@@ -10,7 +10,7 @@ function reportError(code, message, error = null) {
 export function initGPTInterceptor(options = {}) {
 //  "use strict";
   const SCRIPT_VERSION = 1;
-  const DEBUG = true;
+  const DEBUG = Boolean(window.__BERVA_DEBUG__);
 
   const onResponseComplete = options.onResponseComplete;
   const onRequestStart = options.onRequestStart;

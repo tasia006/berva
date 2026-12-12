@@ -3,16 +3,46 @@
 build/
 .DS_Store
 captures
+
+# Xcode / iOS
 **/module.xcodeproj/*
 !**/module.xcodeproj/project.pbxproj
 !**/module.xcodeproj/xcshareddata/
 !**/module.xcodeproj/project.xcworkspace/
 **/xcshareddata/WorkspaceSettings.xcsettings
 xcuserdata
+DerivedData/
+*.xcworkspace/xcuserdata
+.swiftpm/
+
+# Notes & IDE
 ideas.md
 /notes.txt
 /.idea/
 .idea/
 /for_record
+
+# JS & Node
 node_modules/
 dist/
+
+# Local environment & SDK configs
+local.properties
+.env
+.env.*
+
+# Signing keys & Credentials
+*.keystore
+*.jks
+*.p12
+*.pem
+*.key
+keystore.properties
+
+# Google Services credentials
+google-services.json
+GoogleService-Info.plist
+
+# Gradle & Build cache
+.gradle/
+*.hprof

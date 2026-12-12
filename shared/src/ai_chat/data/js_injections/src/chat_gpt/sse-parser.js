@@ -104,11 +104,9 @@ function finishCapture(capture, reason, onCapture) {
   // Сохраняем последний результат глобально.
   window.__GPTCaptureLatest = result;
 
-  console.log("[GPT Capture] Ответ получен!");
-  console.log("Текст:", result.text);
-  console.log("Длина текста:", result.text.length);
-  console.log("Время генерации:", result.latencyMs, "мс");
-  console.log("Результат целиком:", result);
+  if (options.debug || window.__BERVA_DEBUG__) {
+    console.log("[GPT Capture] Ответ получен!");
+  }
 
   if (typeof onCapture === "function") {
     try {
@@ -170,10 +168,10 @@ export function createEventHandler(startedAt, options = {}) {
       ) {
         capture = createCapture(message, startedAt);
 
-        console.log(
-          "[GPT Capture] Найден финальный ответ:",
-          message.id
-        );
+        if (options.debug || window.__BERVA_DEBUG__) {
+          console.log("[GPT Capture] Ответ получен!");
+        }
+
         continue;
       }
 

@@ -9,6 +9,7 @@ import org.example.berva.core.data.entity.AiModel
 import org.example.berva.core.data.entity.AiProvider
 import org.example.berva.core.data.entity.OutputInfo
 import org.example.berva.core.domain.repository.AiOutputRepository
+import kotlin.coroutines.cancellation.CancellationException
 
 class AiOutputRepositoryImpl(
     private val providerDao: AiProviderDAO,
@@ -47,7 +48,7 @@ class AiOutputRepositoryImpl(
             outputInfoDao.insertOutput(outputInfo)
 
         }.onFailure { error ->
-            println("[AiOutputRepository Error]: ${error.message}")
+            if (error is CancellationException) throw error
         }
 
     }
