@@ -5,6 +5,7 @@ import androidx.compose.runtime.Immutable
 @Immutable
 data class BarModel (
     val value: Double,
+    val maxVal: Double,
     val label: String,
     val isHighlighted: Boolean = false
 )

@@ -31,7 +31,6 @@ fun BarChart(
     modifier: Modifier = Modifier,
     title: String? = null,
     bars: List<BarModel>,
-    maxValue: Double,
     barWidth: Dp,
     horizontalArrangement: Arrangement.Horizontal? = null,
     emptyOverlayMessage: String? = null
@@ -96,7 +95,6 @@ fun BarChart(
                         bars.forEach { barModel ->
                             BarItem(
                                 barModel = barModel,
-                                maxVal = maxValue,
                                 barWidth = barWidth,
                                 modifier = if (fitsOnScreen && horizontalArrangement == null) Modifier.weight(1f) else Modifier.width(minItemWidth)
                             )

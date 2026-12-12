@@ -27,8 +27,11 @@ import org.example.berva.core.util.TimestampUtils.shortDayOfWeekNames
 import org.example.berva.core.util.TimestampUtils.startOfDay
 import org.example.berva.core.util.TimestampUtils.startOfWeek
 import org.example.berva.resources.Res
+import org.example.berva.resources.analytics_daily_chart_title
+import org.example.berva.resources.analytics_daily_chart_title_today
 import org.example.berva.resources.analytics_no_water_that_day
 import org.example.berva.resources.analytics_no_water_today
+import org.example.berva.resources.analytics_no_water_weekly
 import org.jetbrains.compose.resources.StringResource
 
 class AnalyticsViewModel(
@@ -38,8 +41,6 @@ class AnalyticsViewModel(
     private val selectedDateTimestamp: MutableStateFlow<Long> = MutableStateFlow(startOfDay())
 
     @OptIn(ExperimentalCoroutinesApi::class)
-//  .flatMapLatest allows to immediately cancel previous objects transformation (if it's not over yet)
-//    and start a new one
     val uiState: StateFlow<AnalyticsState> = selectedDateTimestamp.flatMapLatest { selectedDate ->
         val dayStart = startOfDay(selectedDate)
         val dayEnd = endOfDay(selectedDate)
@@ -54,12 +55,11 @@ class AnalyticsViewModel(
         ) { earliestRecordDate, modelWaterMap, activeGoal, weeklyWaterMap ->
             AnalyticsState.Success(
                 dateBarState = buildDateBarState(selectedDate, earliestRecordDate),
-                dailyChartState = buildDailyChartState(modelWaterMap, selectedDate),
-                weeklyChartState = buildWeeklyChartState(weeklyWaterMap, selectedDate),
-                activeGoalLiters = activeGoal ?: 2.0
+                dailyChartState = buildDailyChartState(modelWaterMap, selectedDate, activeGoal),
+                weeklyChartState = buildWeeklyChartState(weeklyWaterMap, selectedDate, activeGoal),
+                activeGoalLiters = activeGoal
             )
         }
-//        stateIn converts Flow created by "flatMapLatest" to StetFlow which is valid for composable elements
     }.stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5000),
@@ -80,18 +80,20 @@ class AnalyticsViewModel(
         }
     }
 
-    private fun Map<String, Double>.toDailyBarModels(): List<BarModel> {
-//        (values of the map)
+    private fun Map<String, Double>.toDailyBarModels(goal: Double): List<BarModel> {
         if (values.sum() == 0.0) return emptyList()
         return map { (modelName, volume) ->
             BarModel(
                 value = volume,
+                maxVal = goal,
                 label = modelName
             )
         }
     }
 
-    private fun Map<Long, Double>.toWeeklyBarModels(selectedDate: Long): List<BarModel> {
+    private fun Map<Long, Double>.toWeeklyBarModels(selectedDate: Long, goal: Double): List<BarModel> {
+        if (values.sum() == 0.0) return emptyList()
+
         val daysOfWeek = shortDayOfWeekNames()
         val isCurrentWeek = isCurrentWeek(selectedDate)
         val todayDayIndex = currentDayOfWeekIndex()
@@ -101,6 +103,7 @@ class AnalyticsViewModel(
             val isToday = isCurrentWeek && (index == todayDayIndex)
             BarModel(
                 value = volume,
+                maxVal = goal,
                 label = dayLabel,
                 isHighlighted = isToday
             )
@@ -123,21 +126,32 @@ class AnalyticsViewModel(
 
     private fun buildDailyChartState(
         modelWaterMap: Map<String, Double>,
-        selectedDate: Long
+        selectedDate: Long,
+        goal: Double
     ): DailyChartState {
         val totalWater = modelWaterMap.values.sum()
+        val isTodayDate = isToday(selectedDate)
+        val titleRes = if (isTodayDate) Res.string.analytics_daily_chart_title_today
+                       else Res.string.analytics_daily_chart_title
+
         return DailyChartState(
-            bars = modelWaterMap.toDailyBarModels(),
-            overlayMessageRes = buildOverlayMessage(totalWater, isToday(selectedDate))
+            titleRes = titleRes,
+            bars = modelWaterMap.toDailyBarModels(goal),
+            overlayMessageRes = buildOverlayMessage(totalWater, isTodayDate)
         )
     }
 
     private fun buildWeeklyChartState(
         weeklyWaterMap: Map<Long, Double>,
-        selectedDate: Long
+        selectedDate: Long,
+        goal: Double
     ): WeeklyChartState {
+        val totalWeeklyWater = weeklyWaterMap.values.sum()
+        val overlayMessageRes = if (totalWeeklyWater == 0.0) Res.string.analytics_no_water_weekly else null
+
         return WeeklyChartState(
-            bars = weeklyWaterMap.toWeeklyBarModels(selectedDate)
+            bars = weeklyWaterMap.toWeeklyBarModels(selectedDate, goal),
+            overlayMessageRes = overlayMessageRes
         )
     }
 

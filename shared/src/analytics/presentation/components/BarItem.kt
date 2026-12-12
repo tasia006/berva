@@ -31,13 +31,13 @@ import org.example.berva.core.util.VolumeFormatter
 @Composable
 fun BarItem(
     barModel: BarModel,
-    maxVal: Double,
     barWidth: Dp = LocalDimensions.current.chart.barWidthDefault,
     modifier: Modifier = Modifier
 ) {
     val dimensions = LocalDimensions.current
 
-    val ratio = (if (maxVal > 0) (barModel.value / maxVal).toFloat() else 0f).coerceIn(0.04f, 1.0f)
+    val goal = if (barModel.maxVal > 0) barModel.maxVal else VolumeFormatter.DEFAULT_WATER_LIMIT_LITERS
+    val ratio = (barModel.value / goal).toFloat().coerceIn(0.04f, 1.0f)
 
     val activeColor = when {
         barModel.isHighlighted -> MaterialTheme.colorScheme.primary
@@ -79,7 +79,6 @@ fun BarItem(
                 .width(barWidth),
             contentAlignment = Alignment.BottomCenter
         ) {
-
             Box(
                 modifier = Modifier
                     .fillMaxWidth()

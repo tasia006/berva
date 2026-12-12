@@ -4,14 +4,20 @@
     <string name="home_bottom_string">вашай дзённай нормы\nна ШІ сёння (~%1$s вады)</string>
 
     <!-- Analytics Screen -->
-    <string name="analytics_daily_chart_title">Вытрачана вады сёння</string>
+    <string name="analytics_daily_chart_title">Вытрачана вады ў гэты дзень</string>
+    <string name="analytics_daily_chart_title_today">Вытрачана вады сёння</string>
     <string name="analytics_weekly_chart_title">Вытрачана вады ў гэтым тыдні</string>
     <string name="analytics_no_water_today">сёння вады на ШІ вытрачана не было!!\nвыдатна ;)</string>
     <string name="analytics_no_water_that_day">у гэты дзень вады на ШІ вытрачана не было!!\nвыдатна ;)</string>
+    <string name="analytics_no_water_weekly">на гэтым тыдні вады на ШІ вытрачана не было!!\nвыдатна ;)</string>
 
     <!-- Settings Screen -->
+    <string name="settings_section_general">Агульнае</string>
+    <string name="settings_section_water_limit">Дзённы ліміт вады</string>
     <string name="settings_section_appearance">Выгляд</string>
     <string name="settings_language_title">Мова</string>
+    <string name="water_limit_min_hint">Не менш за %1$s</string>
+    <string name="water_limit_max_hint">Не больш за %1$s</string>
 
     <!-- Languages -->
     <string name="language_english">English</string>

@@ -1,12 +1,10 @@
 package org.example.berva.home.presentation.components
 
-import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
@@ -40,7 +38,7 @@ fun WaveBackground(
     val targetYFactor = if (isVisible && isEntered) 0.52f else 1.05f
     val animatedYFactorState = animateFloatAsState(
         targetValue = targetYFactor,
-        animationSpec = tween(durationMillis = 1000, easing = FastOutSlowInEasing)
+        animationSpec = AppAnimation.WaveEnter
     )
 
     val wavePath = remember { Path() }

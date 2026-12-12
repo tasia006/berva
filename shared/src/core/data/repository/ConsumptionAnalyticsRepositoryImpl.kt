@@ -1,6 +1,7 @@
 package org.example.berva.core.data.repository
 
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.map
 import org.example.berva.core.data.dao.OutputInfoDAO
 import org.example.berva.core.data.dao.WaterVolumeGoalDAO
@@ -13,14 +14,17 @@ class ConsumptionAnalyticsRepositoryImpl(
 ) : ConsumptionAnalyticsRepository {
 
     override suspend fun setWaterGoal(goalLiters: Double, currentTimestamp: Long) {
-        val newGoal = WaterVolumeGoal(
-            goalLiters = goalLiters,
-            timestamp = currentTimestamp
-        )
-        waterGoalDao.insertGoal(newGoal)
+        val currentGoal = waterGoalDao.getActiveGoalForDay(currentTimestamp).firstOrNull()
+        if (currentGoal != goalLiters) {
+            val newGoal = WaterVolumeGoal(
+                goalLiters = goalLiters,
+                timestamp = currentTimestamp
+            )
+            waterGoalDao.insertGoal(newGoal)
+        }
     }
 
-    override fun getWaterGoalForDay(endOfDayTimestamp: Long): Flow<Double?> {
+    override fun getWaterGoalForDay(endOfDayTimestamp: Long): Flow<Double> {
         return waterGoalDao.getActiveGoalForDay(endOfDayTimestamp)
     }
 

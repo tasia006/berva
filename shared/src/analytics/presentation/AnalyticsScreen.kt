@@ -28,7 +28,6 @@ import org.example.berva.core.presentation.theme.LocalDimensions
 import org.example.berva.core.util.TimestampUtils.timestampToString
 import org.example.berva.core.util.isExpandedWidth
 import org.example.berva.resources.Res
-import org.example.berva.resources.analytics_daily_chart_title
 import org.example.berva.resources.analytics_weekly_chart_title
 import org.jetbrains.compose.resources.stringResource
 
@@ -94,9 +93,8 @@ fun AnalyticsScreen(
                         verticalArrangement = Arrangement.SpaceEvenly
                     ) {
                         BarChart(
-                            title = stringResource(Res.string.analytics_daily_chart_title),
+                            title = stringResource(state.dailyChartState.titleRes),
                             bars = state.dailyChartState.bars,
-                            maxValue = state.activeGoalLiters,
                             barWidth = dimensions.chart.barWidthDefault,
                             emptyOverlayMessage = state.dailyChartState.overlayMessageRes?.let { stringResource(it) },
                             modifier = Modifier
@@ -107,8 +105,8 @@ fun AnalyticsScreen(
                         BarChart(
                             title = stringResource(Res.string.analytics_weekly_chart_title),
                             bars = state.weeklyChartState.bars,
-                            maxValue = state.activeGoalLiters,
                             barWidth = dimensions.chart.barWidthCompact,
+                            emptyOverlayMessage = state.weeklyChartState.overlayMessageRes?.let { stringResource(it) },
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .height(chartHeight)

@@ -5,13 +5,19 @@
 
     <!-- Analytics Screen -->
     <string name="analytics_daily_chart_title">Water consumed on this day</string>
+    <string name="analytics_daily_chart_title_today">Water consumed today</string>
     <string name="analytics_weekly_chart_title">Water consumed through this week</string>
     <string name="analytics_no_water_today">no water was spent on ai today!!\ngood job ;)</string>
     <string name="analytics_no_water_that_day">no water was spent on ai that day!!\ngood job ;)</string>
+    <string name="analytics_no_water_weekly">no water was spent on ai this week!!\ngood job ;)</string>
 
     <!-- Settings Screen -->
+    <string name="settings_section_general">General</string>
+    <string name="settings_section_water_limit">Daily water limit</string>
     <string name="settings_section_appearance">Appearance</string>
     <string name="settings_language_title">Language</string>
+    <string name="water_limit_min_hint">No less than %1$s</string>
+    <string name="water_limit_max_hint">No more than %1$s</string>
 
     <!-- Languages -->
     <string name="language_english">English</string>

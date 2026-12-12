@@ -12,7 +12,7 @@ sealed interface AnalyticsState {
         val dateBarState: DateBarState,
         val dailyChartState: DailyChartState,
         val weeklyChartState: WeeklyChartState,
-        val activeGoalLiters: Double = 2.0
+        val activeGoalLiters: Double
     ) : AnalyticsState
 
     data object Loading : AnalyticsState
@@ -28,11 +28,13 @@ data class DateBarState(
 
 @Immutable
 data class DailyChartState(
+    val titleRes: StringResource,
     val bars: List<BarModel> = emptyList(),
     val overlayMessageRes: StringResource? = null
 )
 
 @Immutable
 data class WeeklyChartState(
-    val bars: List<BarModel> = emptyList()
+    val bars: List<BarModel> = emptyList(),
+    val overlayMessageRes: StringResource? = null
 )

@@ -1,7 +1,14 @@
 package org.example.berva.settings.presentation.state
 
 import org.example.berva.core.domain.model.AppLanguage
+import org.example.berva.core.domain.model.VolumeUnit
 
-data class SettingsState(
-    val currentLanguage: AppLanguage = AppLanguage.ENGLISH
-)
+sealed interface SettingsState {
+    data object Loading : SettingsState
+
+    data class Success(
+        val waterLimitText: String,
+        val selectedUnit: VolumeUnit = VolumeUnit.LITERS,
+        val currentLanguage: AppLanguage = AppLanguage.ENGLISH
+    ) : SettingsState
+}

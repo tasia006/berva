@@ -1,6 +1,7 @@
 package org.example.berva.core.presentation.components
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -28,9 +29,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import org.example.berva.core.presentation.theme.AppAnimation
 import org.example.berva.core.presentation.theme.LocalDimensions
@@ -44,7 +46,9 @@ fun <T> DropDown(
     options: List<T>,
     optionToText: @Composable (T) -> String,
     onOptionSelected: (T) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier.width(LocalDimensions.current.dropdown.width),
+    shape: Shape = RoundedCornerShape(LocalDimensions.current.cornerRadius.large),
+    collapsedElevation: Dp = LocalDimensions.current.elevation
 ) {
     val dimensions = LocalDimensions.current
     var expanded by remember { mutableStateOf(false) }
@@ -53,15 +57,16 @@ fun <T> DropDown(
         options.filter { it != selectedOption }
     }
 
-    val shape = RoundedCornerShape(dimensions.cornerRadius.large)
+    val elevation by animateDpAsState(
+        targetValue = if (expanded) dimensions.elevation else collapsedElevation,
+        animationSpec = AppAnimation.DropDownElevation
+    )
 
     Surface(
-        modifier = modifier
-            .width(dimensions.dropdown.width)
-            .appShadow(
-                shape = shape,
-                elevation = dimensions.elevation
-            ),
+        modifier = modifier.appShadow(
+            shape = shape,
+            elevation = elevation
+        ),
         shape = shape,
         color = MaterialTheme.colorScheme.background,
         contentColor = MaterialTheme.colorScheme.onBackground,
@@ -71,7 +76,6 @@ fun <T> DropDown(
             DropDownRow(
                 text = optionToText(selectedOption),
                 onClick = { expanded = !expanded },
-                modifier = Modifier.clip(shape),
                 trailing = {
                     Icon(
                         painter = painterResource(Res.drawable.ic_arrow_left),
@@ -91,7 +95,7 @@ fun <T> DropDown(
             ) {
                 Column {
                     HorizontalDivider(
-                        modifier = Modifier.padding(horizontal = dimensions.padding.medium),
+                        modifier = Modifier.padding(horizontal = dimensions.padding.small),
                         thickness = 1.dp,
                         color = MaterialTheme.colorScheme.onBackground.copy(alpha = dimensions.alpha.divider)
                     )
@@ -128,7 +132,7 @@ private fun DropDownRow(
             .fillMaxWidth()
             .height(dimensions.list.itemHeight)
             .clickable(onClick = onClick)
-            .padding(horizontal = dimensions.padding.large),
+            .padding(horizontal = dimensions.padding.small),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
@@ -140,7 +144,7 @@ private fun DropDownRow(
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier
                 .weight(1f)
-                .padding(end = dimensions.spacing.small)
+                .padding(end = dimensions.spacing.extraSmall)
         )
         trailing()
     }
