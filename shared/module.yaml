@@ -21,6 +21,7 @@ dependencies:
   - $libs.koin.core
   - $libs.koin.compose
   - $libs.koin.compose.viewmodel
+  - $libs.navigation.compose
 
 dependencies@android:
   - $compose.uiTooling
@@ -36,7 +37,7 @@ settings:
       exposedAccessors: true
   kotlin:
     serialization:
-      format: json
+      enabled: true
       version: 1.13.0
     ksp:
       processors:

@@ -66,7 +66,6 @@ fun HomeScreen(
             is HomeState.Loading -> { }
 
             is HomeState.Success -> {
-
                 if (isExpandedWidth) {
                     Row(
                         modifier = Modifier
@@ -119,6 +118,7 @@ fun HomeScreen(
                     }
                 }
             }
+
             is HomeState.Error -> {
                 var showDialog by rememberSaveable { mutableStateOf(true) }
                 if (showDialog) {
@@ -145,7 +145,6 @@ private fun TopZone(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(dimensions.spacing.large)
     ) {
-
         Text(
             text = stringResource(Res.string.home_top_string),
             color = MaterialTheme.colorScheme.onBackground,
