@@ -14,8 +14,11 @@ class AndroidUserPreferencesRepository(context: Context) : UserPreferencesReposi
     override val languageFlow: StateFlow<AppLanguage> = _languageFlow.asStateFlow()
 
     override fun getLanguage(): AppLanguage {
+        if (!prefs.contains("app_language")) {
+            return AppLanguage.fromSystemLocale()
+        }
         val langOrdinal = prefs.getInt("app_language", AppLanguage.ENGLISH.ordinal)
-        return AppLanguage.entries.getOrElse(langOrdinal) { AppLanguage.ENGLISH }
+        return AppLanguage.entries.getOrElse(langOrdinal) { AppLanguage.fromSystemLocale() }
     }
 
     override fun saveLanguage(language: AppLanguage) {

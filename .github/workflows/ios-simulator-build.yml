@@ -1,6 +1,6 @@
 name: Berva iOS Simulator Build
 
-# поправила чтобы не создавался архив в архиве но ещё не тестила
+# Fixed nested archive issue, pending test
 on:
   workflow_dispatch:
 

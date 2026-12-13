@@ -19,4 +19,9 @@ interface WaterVolumeGoalDAO {
         )
     """)
     fun getActiveGoalForDay(endOfDayTimestamp: Long): Flow<Double>
+
+    @Query("""
+        SELECT goal_liters FROM water_goals WHERE timestamp <= :endOfDayTimestamp ORDER BY timestamp DESC LIMIT 1
+    """)
+    suspend fun getActiveGoalForDaySync(endOfDayTimestamp: Long): Double?
 }

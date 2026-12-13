@@ -18,7 +18,8 @@ data class Dimensions(
     val dropdown: DropdownDimensions = DropdownDimensions(),
     val alpha: AlphaDimensions = AlphaDimensions(),
     val elevation: Dp = 8.dp,
-    val maxContentWidth: Dp = 680.dp
+    val maxContentWidth: Dp = 680.dp,
+    val maxFormWidth: Dp = 480.dp
 )
 
 @Immutable

@@ -11,13 +11,13 @@ export function sendToNative(data) {
 
     const jsonString = JSON.stringify(payload);
 
-    // проверка моста в андроид
+    // check android webview bridge
     if (window.WebViewBridge && typeof window.WebViewBridge.postMessage === "function") {
       window.WebViewBridge.postMessage(jsonString);
       return;
     }
 
-    // проверяем мост в айос
+    // check ios bridge
     if (
       window.webkit &&
       window.webkit.messageHandlers &&

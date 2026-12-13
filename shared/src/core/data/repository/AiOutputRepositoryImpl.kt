@@ -5,8 +5,6 @@ import org.example.berva.core.data.dao.AiModelDAO
 import org.example.berva.core.data.dao.AiProviderDAO
 import org.example.berva.core.data.dao.OutputInfoDAO
 import org.example.berva.core.data.dto.AiResponsePayloadDto
-import org.example.berva.core.data.entity.AiModel
-import org.example.berva.core.data.entity.AiProvider
 import org.example.berva.core.data.entity.OutputInfo
 import org.example.berva.core.domain.repository.AiOutputRepository
 import kotlin.coroutines.cancellation.CancellationException
@@ -20,28 +18,23 @@ class AiOutputRepositoryImpl(
 
     override suspend fun processAndSaveOutput(json: String) {
 
-//        kotlin-way to write try-catch
-//        if code was completed with no mistakes returns Result.success;
-//        if an error occurred returns Result.failure
         runCatching{
             val payload = jsonParser.decodeFromString<AiResponsePayloadDto>(json)
 
             val providerName = payload.provider.lowercase()
-            val providerId = providerDao.getProviderIdByName(providerName)
-                ?: providerDao.insertProvider(AiProvider(name = providerName))
+            val providerId = providerDao.getOrInsertProvider(providerName)
 
             val modelName = payload.model.lowercase()
-            val modelId = modelDao.getModelIdByName(modelName)
-                ?: modelDao.insertModel(AiModel(providerId = providerId, name = modelName))
+            val modelId = modelDao.getOrInsertModel(providerId, modelName)
 
             val water = payload.waterConsumption
             val outputInfo = OutputInfo(
                 modelId = modelId,
                 outputTokens = payload.tokens,
                 latencyMs = payload.latencyMs,
-                minWaterVol = water.min,
-                maxWaterVol = water.max,
-                midWaterVol = water.mean,
+                minWaterVol = water?.min ?: 0.0,
+                maxWaterVol = water?.max ?: 0.0,
+                midWaterVol = water?.mean ?: 0.0,
                 timestamp = payload.timestamp
             )
 

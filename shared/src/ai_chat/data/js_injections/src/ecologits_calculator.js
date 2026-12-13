@@ -1,14 +1,14 @@
 import { llmImpacts, isRangeValue } from "@ecologits/ecologits.js";
 
 /**
- * Рассчитывает водный след (Water Consumption Footprint) для LLM запроса.
+ * calculates Water Consumption Footprint for LLM request.
  *
  * @param {Object} params
- * @param {string} params.provider - провайдер модели
- * @param {string} params.modelName - название модели
- * @param {number} params.outputTokenCount - количество выходных токенов
- * @param {number} params.requestLatency - время ответа в СЕКУНДАХ
- * @param {string} [params.electricityMixZone] - (опционально) ISO 3166-1 alpha-3 код зоны электросети (например, "USA", "FRA", "SWE")
+ * @param {string} params.provider - model provider
+ * @param {string} params.modelName - model name
+ * @param {number} params.outputTokenCount - output tokens amount
+ * @param {number} params.requestLatency - output latency (seconds)
+ * @param {string} [params.electricityMixZone] - (ptional) ISO 3166-1 alpha-3 electricity zone code (like, "USA", "FRA", "SWE")
  *
  * @returns {{ mean: number, min: number, max: number, unit: string } | null}
  */
@@ -49,7 +49,7 @@ export function calculateWaterConsumption({
       ...(electricityMixZone ? { electricityMixZone } : {})
     });
 
-    // обработка ошибок
+    // error handling
     if (impacts.hasErrors || !impacts.wcf) {
       console.warn(
         `[EcoLogits Calculator] Could not calculate impacts for ${provider}/${modelName}:`,

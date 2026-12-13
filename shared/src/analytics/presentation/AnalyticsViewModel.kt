@@ -41,6 +41,14 @@ class AnalyticsViewModel(
 
     private val selectedDateTimestamp: MutableStateFlow<Long> = MutableStateFlow(startOfDay())
 
+    private val earliestRecordFlow: StateFlow<Long?> = analyticsRepository
+        .getEarliestWaterRecordTimestamp()
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5000),
+            initialValue = null
+        )
+
     @OptIn(ExperimentalCoroutinesApi::class)
     val uiState: StateFlow<AnalyticsState> = selectedDateTimestamp.flatMapLatest { selectedDate ->
         val dayStart = startOfDay(selectedDate)
@@ -49,7 +57,7 @@ class AnalyticsViewModel(
         val weekEnd = endOfWeek(selectedDate)
 
         combine(
-            analyticsRepository.getEarliestWaterRecordTimestamp(),
+            earliestRecordFlow,
             analyticsRepository.getWaterSumPerModelForPeriod(dayStart, dayEnd),
             analyticsRepository.getWaterGoalForDay(dayEnd),
             analyticsRepository.getWeeklyWaterSumPerDay(weekStart, weekEnd)

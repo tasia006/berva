@@ -20,7 +20,6 @@ import kotlin.math.sin
 @Composable
 fun WaveBackground(
     modifier: Modifier = Modifier.fillMaxSize(),
-    isVisible: Boolean = true,
     isEntered: Boolean = true
 ) {
     val waveColor = MaterialTheme.colorScheme.surfaceVariant
@@ -35,7 +34,7 @@ fun WaveBackground(
         )
     )
 
-    val targetYFactor = if (isVisible && isEntered) 0.52f else 1.05f
+    val targetYFactor = if (isEntered) 0.52f else 1.05f
     val animatedYFactorState = animateFloatAsState(
         targetValue = targetYFactor,
         animationSpec = AppAnimation.WaveEnter
@@ -58,14 +57,17 @@ fun WaveBackground(
         wavePath.reset()
         wavePath.moveTo(0f, currentWaveHeight)
 
-        val step = 10f
+        val step = 16f
         var x = 0f
-        while (x <= width) {
+        while (x < width) {
             val relativeX = x / width
             val y = currentWaveHeight + amplitude * sin(relativeX * frequency * 2 * PI + phase).toFloat()
             wavePath.lineTo(x, y)
             x += step
         }
+
+        val endY = currentWaveHeight + amplitude * sin(frequency * 2 * PI + phase).toFloat()
+        wavePath.lineTo(width, endY)
 
         wavePath.lineTo(width, height)
         wavePath.lineTo(0f, height)

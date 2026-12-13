@@ -1,7 +1,7 @@
 const ALLOWED_ORIGINS = new Set(["https://chatgpt.com"]);
 
 const ALLOWED_ENDPOINTS = new Set([
-  //    '/backend-api/conversation',
+      '/backend-api/conversation',
   "/backend-api/f/conversation",
 ]);
 
@@ -20,7 +20,8 @@ export function getRequestInfo(args, options) {
     return null;
   }
 
-// по официальному стандарту HTTP (RFC) любой запрос без указанного метода считается GET-запросом
+// according to the official HTTP standart (RFC) any request which doesn't specify the metod
+// is considered to be a GET method
   const method = String(config.method || "GET").toUpperCase();
 
   if (method !== "POST") {
@@ -31,10 +32,10 @@ export function getRequestInfo(args, options) {
   let parsedUrl;
 
   try {
-//  может быть полным или относительным
+//  can be full or relative
     page = new URL(options.pageUrl);
 
-//    склеиваем так чтобы было наверняка правильно
+//    we stick them together to make sure url is correct
     parsedUrl = new URL(resource, page.href);
   } catch (e){
     return null;

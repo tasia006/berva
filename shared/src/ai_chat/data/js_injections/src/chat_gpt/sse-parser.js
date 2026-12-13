@@ -25,7 +25,7 @@ function deltaDecoder() {
   return decode;
 }
 
-// Создаём объект для хранения сообщения.
+// creating an object to hold the message
 function createCapture(message, startedAt) {
   return {
     messageId: message.id,
@@ -45,7 +45,7 @@ function createCapture(message, startedAt) {
   };
 }
 
-// Применяем изменение к сохранённому сообщению.
+// applying changes to the message saved
 function applyOperation(capture, { path, op, value }) {
   if (!capture) return;
 
@@ -62,30 +62,29 @@ function applyOperation(capture, { path, op, value }) {
     return;
   }
 
-  // Обновляем статус сообщения.
+  // updating message status
   if (path === "/message/status") {
       capture.status = value;
       return;
     }
 
-  // Обновляем признак завершения хода.
+  // updating the indication of the end of a move
   if (path === "/message/end_turn" && value === true) {
     capture.endTurn = true;
   }
 }
 
 
-// Преобразуем собранное сообщение в готовый результат.
+// converting built message to the result
 function finishCapture(capture, reason, onCapture, options = {}) {
   if (!capture || capture.completed) return;
 
-  // Защищаемся от повторной финализации.
   capture.completed = true;
 
   const text = capture.parts.join("");
 
   if (!text.trim()) {
-    console.warn("[GPT Capture] Финальный текст пустой");
+    console.warn("[GPT Capture] Final text is empty");
     return;
   }
 
@@ -101,11 +100,11 @@ function finishCapture(capture, reason, onCapture, options = {}) {
     completionReason: reason,
   };
 
-  // Сохраняем последний результат глобально.
+//  saving the newest result globally
   window.__GPTCaptureLatest = result;
 
   if (options.debug || window.__BERVA_DEBUG__) {
-    console.log("[GPT Capture] Ответ получен!");
+    console.log("[GPT Capture] Response received!");
   }
 
   if (typeof onCapture === "function") {
@@ -113,7 +112,7 @@ function finishCapture(capture, reason, onCapture, options = {}) {
       onCapture(result);
     } catch (error) {
       console.error(
-        "[GPT Capture] Ошибка обработки готового результата:",
+        "[GPT Capture] Error processing capture result:",
         error
       );
     }
@@ -121,7 +120,7 @@ function finishCapture(capture, reason, onCapture, options = {}) {
 }
 
 
-// Создаём обработчик SSE-событий для конкретного запроса.
+// creating an SSE-event processor for the specific request
 export function createEventHandler(startedAt, options = {}) {
   let capture = null;
 
@@ -129,25 +128,24 @@ export function createEventHandler(startedAt, options = {}) {
 
   return function handleEvent(event) {
 
-    // Проверяем, не завершился ли поток.
+//    checking if the flow is over
     if (event.data === "[DONE]") {
       finishCapture(capture, "DONE", options.onCapture, options);
       return;
     }
 
-    // Нас интересуют только delta-события.
+//  we only need delta events
     if (event.type !== "delta") return;
 
-    // Получаем данные события.
+//    we recieve event data
     let data;
 
     try {
           data = JSON.parse(event.data);
         } catch (error) {
-          // Не глотаем молча: потерянное событие = потерянный текст.
           if (options.debug) {
             console.warn(
-              "[GPT Capture] Не удалось разобрать delta-событие:",
+              "[GPT Capture] Failed to parse delta event:",
               event.data
             );
           }
@@ -158,7 +156,7 @@ export function createEventHandler(startedAt, options = {}) {
 
     for (const operation of operations) {
 
-      // Появилось новое сообщение ассистента?
+//       is there any new message from ai?
       const message = operation.value?.message;
 
       if (
@@ -169,7 +167,7 @@ export function createEventHandler(startedAt, options = {}) {
         capture = createCapture(message, startedAt);
 
         if (options.debug || window.__BERVA_DEBUG__) {
-          console.log("[GPT Capture] Ответ получен!");
+          console.log("[GPT Capture] Response received!");
         }
 
         continue;

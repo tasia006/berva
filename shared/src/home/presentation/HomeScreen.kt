@@ -22,11 +22,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.example.berva.core.domain.model.AiService
 import org.example.berva.core.presentation.components.ErrorDialog
 import org.example.berva.core.presentation.components.PrimaryButton
+import org.example.berva.core.presentation.components.ScreenLoadingIndicator
 import org.example.berva.core.presentation.theme.LocalDimensions
 import org.example.berva.core.util.VolumeFormatter
 import org.example.berva.core.util.isExpandedWidth
@@ -63,7 +63,9 @@ fun HomeScreen(
         )
 
         when (val state = uiState) {
-            is HomeState.Loading -> { }
+            is HomeState.Loading -> {
+                ScreenLoadingIndicator()
+            }
 
             is HomeState.Success -> {
                 if (isExpandedWidth) {
@@ -178,7 +180,7 @@ private fun BottomZone(
     val uiModels = remember { AiService.entries.map { it.toUiModel() } }
 
     Column(
-        modifier = modifier.widthIn(max = 480.dp),
+        modifier = modifier.widthIn(max = dimensions.maxFormWidth),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(dimensions.spacing.medium)
     ) {

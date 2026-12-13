@@ -42,7 +42,6 @@ class AiChatViewModel(
 
             _uiState.value = AiChatState.Loading
 
-            scriptRepository.getScript(service.scriptPath)
             _uiState.value = scriptRepository.getScript(service.scriptPath).fold(
                 onSuccess = { text -> AiChatState.Success(text) },
                 onFailure = { error -> AiChatState.Error(error.message ?: "error") }
