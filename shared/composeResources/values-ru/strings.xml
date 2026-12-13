@@ -1,4 +1,11 @@
 <resources>
+
+    <!--    Common   -->
+    <string name="mililiters">мл</string>
+    <string name="liters">Л</string>
+
+    <string name="error">Ошибка</string>
+
     <!--    Home Screen    -->
     <string name="home_top_string">Вы потратили</string>
     <string name="home_bottom_string">вашей дневной нормы\nдля ИИ сегодня (~%1$s воды)</string>
@@ -23,9 +30,6 @@
     <string name="language_english">English</string>
     <string name="language_belarusian">Беларуская</string>
     <string name="language_russian">Русский</string>
-
-    <string name="mililiters">мл</string>
-    <string name="liters">Л</string>
 
     <!-- Actions -->
     <string name="action_ok">ОК</string>

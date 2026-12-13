@@ -18,7 +18,9 @@ internal fun createCameraIntent(context: Context): Pair<Intent, Uri> {
 //    delete all the files in cache/web_uploads in case they didn't clean up before (only if they were created more than 24 hr ago)
     val dir = File(context.cacheDir, "web_uploads").apply { mkdirs() }
     val dayAgo = System.currentTimeMillis() - 24L * 60 * 60 * 1000
-    dir.listFiles()?.filter { it.lastModified() < dayAgo }?.forEach { it.delete() }
+    runCatching {
+        dir.listFiles()?.filter { it.lastModified() < dayAgo }?.forEach { it.delete() }
+    }
 
     val file = File.createTempFile("IMG_", ".jpg", dir)
 //    converting regular file path into safe uri with "content://"

@@ -16,6 +16,8 @@ sealed interface AnalyticsState {
     ) : AnalyticsState
 
     data object Loading : AnalyticsState
+    data class Error(val message: String) : AnalyticsState
+
 }
 
 @Immutable

@@ -76,7 +76,7 @@ function applyOperation(capture, { path, op, value }) {
 
 
 // Преобразуем собранное сообщение в готовый результат.
-function finishCapture(capture, reason, onCapture) {
+function finishCapture(capture, reason, onCapture, options = {}) {
   if (!capture || capture.completed) return;
 
   // Защищаемся от повторной финализации.
@@ -131,7 +131,7 @@ export function createEventHandler(startedAt, options = {}) {
 
     // Проверяем, не завершился ли поток.
     if (event.data === "[DONE]") {
-      finishCapture(capture, "DONE", options.onCapture);
+      finishCapture(capture, "DONE", options.onCapture, options);
       return;
     }
 

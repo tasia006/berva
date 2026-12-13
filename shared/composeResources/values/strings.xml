@@ -1,4 +1,10 @@
 <resources>
+    <!--Common-->
+    <string name="mililiters">mL</string>
+    <string name="liters">L</string>
+
+    <string name ="error">Error</string>
+
     <!--    Home Screen    -->
     <string name="home_top_string">You have consumed</string>
     <string name="home_bottom_string">of your daily water norm\nfor AI today (~%1$s of water)</string>
@@ -24,8 +30,6 @@
     <string name="language_belarusian">Беларуская</string>
     <string name="language_russian">Русский</string>
 
-    <string name="mililiters">mL</string>
-    <string name="liters">L</string>
 
     <!-- Actions -->
     <string name="action_ok">OK</string>

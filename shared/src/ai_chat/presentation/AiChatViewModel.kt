@@ -42,19 +42,21 @@ class AiChatViewModel(
 
             _uiState.value = AiChatState.Loading
 
-            try {
-                val script = scriptRepository.getScript(service.scriptPath)
-                _uiState.value = AiChatState.Success(script)
-            } catch (e: Exception) {
-    //                TODO: create an informational pop-up
-                _uiState.value = AiChatState.Error(e.message ?: "failed to load script")
-            }
+            scriptRepository.getScript(service.scriptPath)
+            _uiState.value = scriptRepository.getScript(service.scriptPath).fold(
+                onSuccess = { text -> AiChatState.Success(text) },
+                onFailure = { error -> AiChatState.Error(error.message ?: "error") }
+            )
         }
     }
 
     private fun handleMessage(json: String) {
         viewModelScope.launch {
-            aiOutputRepository.processAndSaveOutput(json)
+            runCatching {
+                aiOutputRepository.processAndSaveOutput(json)
+            }.onFailure { error ->
+                println("[AiChatViewModel] Failed to parse/save AI output: ${error.message}")
+            }
         }
     }
 }

@@ -23,6 +23,7 @@ import org.example.berva.analytics.presentation.components.CalendarPopUp
 import org.example.berva.analytics.presentation.components.DateSelectionBar
 import org.example.berva.analytics.presentation.state.AnalyticsIntent
 import org.example.berva.analytics.presentation.state.AnalyticsState
+import org.example.berva.core.presentation.components.ErrorDialog
 import org.example.berva.core.presentation.components.ScreenLoadingIndicator
 import org.example.berva.core.presentation.theme.LocalDimensions
 import org.example.berva.core.util.TimestampUtils.timestampToString
@@ -113,6 +114,15 @@ fun AnalyticsScreen(
                         )
                     }
                 }
+            }
+        }
+        is AnalyticsState.Error -> {
+            var showDialog by rememberSaveable { mutableStateOf(true) }
+            if (showDialog) {
+                ErrorDialog(
+                    message = state.message,
+                    onDismiss = { showDialog = false }
+                )
             }
         }
     }
