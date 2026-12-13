@@ -83,7 +83,7 @@ data class ChartDimensions(
 data class NavBarDimensions(
     val height: Dp = 48.dp,
     val tabWidth: Dp = 68.dp,
-    val bottomPadding: Dp = 32.dp,
+    val bottomPadding: Dp = 24.dp,
     val clearance: Dp = height + bottomPadding + SpacingDimensions().medium
 )
 

@@ -39,9 +39,7 @@ initGPTInterceptor({
           model: modelName,
           tokens: outputTokenCount,
           latencyMs: typeof latencyMs === "number" ? Math.round(latencyMs) : 0,
-          waterConsumption: waterConsumption,
-//          if debug mode is on passes text too
-          ...(window.__BERVA_DEBUG__ === true ? { text: text } : {})
+          waterConsumption: waterConsumption
         });
 
   } catch (error) {
