@@ -134,11 +134,11 @@ actual fun NativeWebView(
 
                     webViewClient = createCustomWebViewClient(service, isDebugMode, uriHandler)
                     {
-                        crashCount++
                         if (crashCount < 3) {
+                            crashCount++
                             Log.w(TAG, "[WEBVIEW] webview render process gone! recreating WebView (attempt $crashCount)...")
                         } else {
-                            Log.e(TAG, "[WEBVIEW] webview render process crashed too many times (>$crashCount). stopping retries.")
+                            Log.e(TAG, "[WEBVIEW] webview render process crashed too many times ($crashCount). stopping retries.")
                         }
                     }
 

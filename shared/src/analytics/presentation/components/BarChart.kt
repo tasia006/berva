@@ -94,7 +94,7 @@ fun BarChart(
                         verticalAlignment = Alignment.Bottom
                     ) {
                         bars.forEach { barModel ->
-                            key(barModel.label) {
+                            key(barModel.id) {
                                 BarItem(
                                     barModel = barModel,
                                     barWidth = barWidth,

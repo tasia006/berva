@@ -13,6 +13,7 @@ dependencies:
 settings:
   compose: enabled
   android:
+    minSdk: 24
     namespace: org.example.berva
     applicationId: org.example.berva
     signing:

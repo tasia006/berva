@@ -11,6 +11,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
@@ -28,8 +29,8 @@ fun RootScreen(
     val currentDestination = navBackStackEntry?.destination
 
     val selectedTab = when {
-        currentDestination?.route?.contains("Analytics") == true -> NavigationTab.Analytics
-        currentDestination?.route?.contains("Settings") == true -> NavigationTab.Settings
+        currentDestination?.hasRoute<TabScreen.Analytics>() == true -> NavigationTab.Analytics
+        currentDestination?.hasRoute<TabScreen.Settings>() == true -> NavigationTab.Settings
         else -> NavigationTab.Home
     }
 

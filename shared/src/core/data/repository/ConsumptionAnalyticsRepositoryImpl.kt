@@ -7,7 +7,6 @@ import org.example.berva.core.data.dao.WaterVolumeGoalDAO
 import org.example.berva.core.data.entity.WaterVolumeGoal
 import org.example.berva.core.domain.repository.ConsumptionAnalyticsRepository
 import org.example.berva.core.util.VolumeFormatter
-import kotlin.coroutines.cancellation.CancellationException
 
 class ConsumptionAnalyticsRepositoryImpl(
     private val outputInfoDao: OutputInfoDAO,
@@ -15,18 +14,15 @@ class ConsumptionAnalyticsRepositoryImpl(
 ) : ConsumptionAnalyticsRepository {
 
     override suspend fun setWaterGoal(goalLiters: Double, currentTimestamp: Long) {
-        runCatching {
-            val currentGoal = waterGoalDao.getActiveGoalForDaySync(currentTimestamp)
-                ?: VolumeFormatter.DEFAULT_WATER_LIMIT_LITERS
-            if (currentGoal != goalLiters) {
-                val newGoal = WaterVolumeGoal(
-                    goalLiters = goalLiters,
-                    timestamp = currentTimestamp
-                )
-                waterGoalDao.insertGoal(newGoal)
-            }
-        }.onFailure { error ->
-            if (error is CancellationException) throw error
+
+        val currentGoal = waterGoalDao.getActiveGoalForDaySync(currentTimestamp)
+            ?: VolumeFormatter.DEFAULT_WATER_LIMIT_LITERS
+        if (currentGoal != goalLiters) {
+            val newGoal = WaterVolumeGoal(
+                goalLiters = goalLiters,
+                timestamp = currentTimestamp
+            )
+            waterGoalDao.insertGoal(newGoal)
         }
     }
 

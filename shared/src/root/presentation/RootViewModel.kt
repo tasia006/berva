@@ -9,7 +9,6 @@ import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.update
 import org.example.berva.core.domain.repository.UserPreferencesRepository
-import org.example.berva.root.presentation.state.RootIntent
 import org.example.berva.root.presentation.state.RootState
 
 class RootViewModel(
@@ -28,26 +27,5 @@ class RootViewModel(
                 _uiState.update { it.copy(currentLanguage = language) }
             }
             .launchIn(viewModelScope)
-    }
-
-    fun onIntent(intent: RootIntent) {
-        when (intent) {
-            is RootIntent.SelectTab -> {
-                _uiState.update { it.copy(selectedTab = intent.tab) }
-            }
-
-            is RootIntent.SelectModel -> {
-                _uiState.update { it.copy(selectedModel = intent.model) }
-            }
-
-            RootIntent.CloseChat -> {
-                _uiState.update {
-                    it.copy(
-                        selectedModel = null,
-                        selectedTab = NavigationTab.Home
-                    )
-                }
-            }
-        }
     }
 }

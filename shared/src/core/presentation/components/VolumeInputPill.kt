@@ -136,7 +136,6 @@ fun VolumeInputPill(
                     optionToText = { stringResource(it.symbolRes) },
                     onOptionSelected = { unit ->
                         onUnitSelected(unit)
-                        onValueCommitted(inputText)
                     },
                     modifier = Modifier.weight(1f),
                     shape = unitShape,

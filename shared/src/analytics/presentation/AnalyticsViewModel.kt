@@ -16,7 +16,9 @@ import org.example.berva.analytics.presentation.state.AnalyticsState
 import org.example.berva.analytics.presentation.state.DailyChartState
 import org.example.berva.analytics.presentation.state.DateBarState
 import org.example.berva.analytics.presentation.state.WeeklyChartState
+import org.example.berva.core.domain.model.AppLanguage
 import org.example.berva.core.domain.repository.ConsumptionAnalyticsRepository
+import org.example.berva.core.domain.repository.UserPreferencesRepository
 import org.example.berva.core.util.TimestampUtils.currentDayOfWeekIndex
 import org.example.berva.core.util.TimestampUtils.endOfDay
 import org.example.berva.core.util.TimestampUtils.endOfWeek
@@ -36,7 +38,8 @@ import org.example.berva.resources.analytics_no_water_weekly
 import org.jetbrains.compose.resources.StringResource
 
 class AnalyticsViewModel(
-    private val analyticsRepository: ConsumptionAnalyticsRepository
+    private val analyticsRepository: ConsumptionAnalyticsRepository,
+    private val userPreferencesRepository: UserPreferencesRepository
 ) : ViewModel() {
 
     private val selectedDateTimestamp: MutableStateFlow<Long> = MutableStateFlow(startOfDay())
@@ -60,12 +63,13 @@ class AnalyticsViewModel(
             earliestRecordFlow,
             analyticsRepository.getWaterSumPerModelForPeriod(dayStart, dayEnd),
             analyticsRepository.getWaterGoalForDay(dayEnd),
-            analyticsRepository.getWeeklyWaterSumPerDay(weekStart, weekEnd)
-        ) { earliestRecordDate, modelWaterMap, activeGoal, weeklyWaterMap ->
+            analyticsRepository.getWeeklyWaterSumPerDay(weekStart, weekEnd),
+            userPreferencesRepository.languageFlow
+        ) { earliestRecordDate, modelWaterMap, activeGoal, weeklyWaterMap, language ->
             AnalyticsState.Success(
                 dateBarState = buildDateBarState(selectedDate, earliestRecordDate),
                 dailyChartState = buildDailyChartState(modelWaterMap, selectedDate, activeGoal),
-                weeklyChartState = buildWeeklyChartState(weeklyWaterMap, selectedDate, activeGoal),
+                weeklyChartState = buildWeeklyChartState(weeklyWaterMap, selectedDate, activeGoal, language),
                 activeGoalLiters = activeGoal
             ) as AnalyticsState
         }
@@ -102,10 +106,10 @@ class AnalyticsViewModel(
         }
     }
 
-    private fun Map<Long, Double>.toWeeklyBarModels(selectedDate: Long, goal: Double): List<BarModel> {
+    private fun Map<Long, Double>.toWeeklyBarModels(selectedDate: Long, goal: Double, language: AppLanguage): List<BarModel> {
         if (values.sum() == 0.0) return emptyList()
 
-        val daysOfWeek = shortDayOfWeekNames()
+        val daysOfWeek = shortDayOfWeekNames(language)
         val isCurrentWeek = isCurrentWeek(selectedDate)
         val todayDayIndex = currentDayOfWeekIndex()
 
@@ -116,7 +120,8 @@ class AnalyticsViewModel(
                 value = volume,
                 maxVal = goal,
                 label = dayLabel,
-                isHighlighted = isToday
+                isHighlighted = isToday,
+                id = "day_$index"
             )
         }
     }
@@ -155,13 +160,14 @@ class AnalyticsViewModel(
     private fun buildWeeklyChartState(
         weeklyWaterMap: Map<Long, Double>,
         selectedDate: Long,
-        goal: Double
+        goal: Double,
+        language: AppLanguage
     ): WeeklyChartState {
         val totalWeeklyWater = weeklyWaterMap.values.sum()
         val overlayMessageRes = if (totalWeeklyWater == 0.0) Res.string.analytics_no_water_weekly else null
 
         return WeeklyChartState(
-            bars = weeklyWaterMap.toWeeklyBarModels(selectedDate, goal),
+            bars = weeklyWaterMap.toWeeklyBarModels(selectedDate, goal, language),
             overlayMessageRes = overlayMessageRes
         )
     }

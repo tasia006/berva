@@ -7,5 +7,6 @@ data class BarModel (
     val value: Double,
     val maxVal: Double,
     val label: String,
-    val isHighlighted: Boolean = false
+    val isHighlighted: Boolean = false,
+    val id: String = label
 )

@@ -38,5 +38,5 @@ data class DailyChartState(
 @Immutable
 data class WeeklyChartState(
     val bars: List<BarModel> = emptyList(),
-    val overlayMessageRes: StringResource? = null
+    val overlayMessageRes: StringResource? = null,
 )
