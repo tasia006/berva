@@ -128,36 +128,40 @@ internal fun WebView.setupBridgeAndScripts(
     isDebugMode: Boolean,
     onMessage: (String) -> Unit
 ) {
-    //              checking whether message listener is supported
-    if (WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER)) {
-//                    creating a message listener
-        WebViewCompat.addWebMessageListener(
-//                        passing webView instance, name of the bridge object in JS, allowed domains
-            this, "WebViewBridge", service.bridgeOrigins
+    runCatching {
+        //              checking whether message listener is supported
+        if (WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER)) {
+    //                    creating a message listener
+            WebViewCompat.addWebMessageListener(
+    //                        passing webView instance, name of the bridge object in JS, allowed domains
+                this, "WebViewBridge", service.bridgeOrigins
 
-//                        ---------------------------------------------------------------
-//                      the lambda below is actually the last parameter to pass to WebViewCompat.addWebMessageListener;
-//                      it is called every time JS sends a message to the bridge
-//                      according to the contract it is the "WebMessageListener listener".
-//                      since WebMessageListener interface only has one method, SAM (single abstract method) conversion is used
-//                        ---------------------------------------------------------------
-        ) { _, message, _, isMainFrame, _ ->
-//                        if message is from main frame and there's data in the message we pass it to currentOnMessage
-            if (isMainFrame) message.data?.let(onMessage)
+    //                        ---------------------------------------------------------------
+    //                      the lambda below is actually the last parameter to pass to WebViewCompat.addWebMessageListener;
+    //                      it is called every time JS sends a message to the bridge
+    //                      according to the contract it is the "WebMessageListener listener".
+    //                      since WebMessageListener interface only has one method, SAM (single abstract method) conversion is used
+    //                        ---------------------------------------------------------------
+            ) { _, message, _, isMainFrame, _ ->
+    //                        if message is from main frame and there's data in the message we pass it to currentOnMessage
+                if (isMainFrame) message.data?.let(onMessage)
+            }
         }
-    }
 
-    if (script.isNotEmpty() &&
-        WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)
-    ) {
-//                    addDocumentStartJavaScript injects js script before any other
-        WebViewCompat.addDocumentStartJavaScript(
-//                        passing current webview
-            this,
-//                        passing debug flag and interception + calculators script
-            "window.__BERVA_DEBUG__ = $isDebugMode;\n$script",
-//                        allowed domains to inject script into
-            service.bridgeOrigins
-        )
+        if (script.isNotEmpty() &&
+            WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)
+        ) {
+    //                    addDocumentStartJavaScript injects js script before any other
+            WebViewCompat.addDocumentStartJavaScript(
+    //                        passing current webview
+                this,
+    //                        passing debug flag and interception + calculators script
+                "window.__BERVA_DEBUG__ = $isDebugMode;\n$script",
+    //                        allowed domains to inject script into
+                service.bridgeOrigins
+            )
+        }
+    }.onFailure { error ->
+        Log.e(TAG, "[WEBVIEW] Failed to setup WebView bridge or scripts", error)
     }
 }

@@ -38,7 +38,7 @@ private val PinkColorScheme = lightColorScheme(
 
 @Composable
 fun AppTheme(
-    themeMode: AppTheme = AppTheme.PINK,
+    themeMode: AppTheme = AppTheme.CLASSIC,
     dimensions: Dimensions = Dimensions(),
     content: @Composable () -> Unit
 ) {
@@ -53,7 +53,7 @@ fun AppTheme(
         MaterialTheme(
             colorScheme = colors,
             typography = AppTypography,
-            content = content,
-            )
+            content = content
+        )
     }
 }

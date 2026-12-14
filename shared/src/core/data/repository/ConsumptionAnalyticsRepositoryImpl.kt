@@ -2,13 +2,12 @@ package org.example.berva.core.data.repository
 
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
-import kotlinx.datetime.toLocalDateTime
 import org.example.berva.core.data.dao.OutputInfoDAO
 import org.example.berva.core.data.dao.WaterVolumeGoalDAO
 import org.example.berva.core.data.entity.WaterVolumeGoal
 import org.example.berva.core.domain.repository.ConsumptionAnalyticsRepository
-import org.example.berva.core.util.TimestampUtils.zone
-import kotlin.time.Instant
+import org.example.berva.core.util.VolumeFormatter
+import kotlin.coroutines.cancellation.CancellationException
 
 class ConsumptionAnalyticsRepositoryImpl(
     private val outputInfoDao: OutputInfoDAO,
@@ -16,14 +15,22 @@ class ConsumptionAnalyticsRepositoryImpl(
 ) : ConsumptionAnalyticsRepository {
 
     override suspend fun setWaterGoal(goalLiters: Double, currentTimestamp: Long) {
-        val newGoal = WaterVolumeGoal(
-            goalLiters = goalLiters,
-            timestamp = currentTimestamp
-        )
-        waterGoalDao.insertGoal(newGoal)
+        runCatching {
+            val currentGoal = waterGoalDao.getActiveGoalForDaySync(currentTimestamp)
+                ?: VolumeFormatter.DEFAULT_WATER_LIMIT_LITERS
+            if (currentGoal != goalLiters) {
+                val newGoal = WaterVolumeGoal(
+                    goalLiters = goalLiters,
+                    timestamp = currentTimestamp
+                )
+                waterGoalDao.insertGoal(newGoal)
+            }
+        }.onFailure { error ->
+            if (error is CancellationException) throw error
+        }
     }
 
-    override fun getWaterGoalForDay(endOfDayTimestamp: Long): Flow<Double?> {
+    override fun getWaterGoalForDay(endOfDayTimestamp: Long): Flow<Double> {
         return waterGoalDao.getActiveGoalForDay(endOfDayTimestamp)
     }
 
@@ -40,18 +47,7 @@ class ConsumptionAnalyticsRepositoryImpl(
     }
 
     override fun getWeeklyWaterSumPerDay(weekStart: Long, weekEnd: Long): Flow<Map<Long, Double>> {
-        return outputInfoDao.getWeeklyWaterSumPerDay(weekStart, weekEnd).map { rawMap ->
-            val zone = zone()
-            val resultMap = mutableMapOf<Long, Double>()
-            rawMap.forEach { (timestamp, waterVolume) ->
-                val dayIndex = Instant.fromEpochMilliseconds(timestamp)
-                    .toLocalDateTime(zone)
-                    .date
-                    .dayOfWeek.ordinal.toLong()
-                resultMap[dayIndex] = (resultMap[dayIndex] ?: 0.0) + waterVolume
-            }
-            resultMap
-        }
+        return outputInfoDao.getWeeklyWaterSumPerDay(weekStart, weekEnd)
     }
 
 }

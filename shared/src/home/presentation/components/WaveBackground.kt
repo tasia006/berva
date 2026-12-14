@@ -1,12 +1,10 @@
 package org.example.berva.home.presentation.components
 
-import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
@@ -22,7 +20,6 @@ import kotlin.math.sin
 @Composable
 fun WaveBackground(
     modifier: Modifier = Modifier.fillMaxSize(),
-    isVisible: Boolean = true,
     isEntered: Boolean = true
 ) {
     val waveColor = MaterialTheme.colorScheme.surfaceVariant
@@ -37,10 +34,10 @@ fun WaveBackground(
         )
     )
 
-    val targetYFactor = if (isVisible && isEntered) 0.52f else 1.05f
+    val targetYFactor = if (isEntered) 0.52f else 1.05f
     val animatedYFactorState = animateFloatAsState(
         targetValue = targetYFactor,
-        animationSpec = tween(durationMillis = 1000, easing = FastOutSlowInEasing)
+        animationSpec = AppAnimation.WaveEnter
     )
 
     val wavePath = remember { Path() }
@@ -60,14 +57,17 @@ fun WaveBackground(
         wavePath.reset()
         wavePath.moveTo(0f, currentWaveHeight)
 
-        val step = 10f
+        val step = 16f
         var x = 0f
-        while (x <= width) {
+        while (x < width) {
             val relativeX = x / width
             val y = currentWaveHeight + amplitude * sin(relativeX * frequency * 2 * PI + phase).toFloat()
             wavePath.lineTo(x, y)
             x += step
         }
+
+        val endY = currentWaveHeight + amplitude * sin(frequency * 2 * PI + phase).toFloat()
+        wavePath.lineTo(width, endY)
 
         wavePath.lineTo(width, height)
         wavePath.lineTo(0f, height)

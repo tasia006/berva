@@ -2,7 +2,7 @@ import { getRequestInfo } from "./request-info.js";
 import { parseResponseStream } from "./response-parser.js";
 import { createEventHandler } from "./sse-parser.js";
 
-// для ошибок, чтобы не нарушать работу гпт и потом передавать в котлин
+// to later pass mistakes to kotlin
 function reportError(code, message, error = null) {
   console.error(`[GPTJS] ${code}: ${message}`, error || "");
 }
@@ -10,54 +10,54 @@ function reportError(code, message, error = null) {
 export function initGPTInterceptor(options = {}) {
 //  "use strict";
   const SCRIPT_VERSION = 1;
-  const DEBUG = true;
+  const DEBUG = Boolean(window.__BERVA_DEBUG__);
 
   const onResponseComplete = options.onResponseComplete;
   const onRequestStart = options.onRequestStart;
 
 
-// логирование
+// logging
   function log(...args) {
     if (DEBUG) {
       console.log("[GPTCaptureJS]", ...args);
     }
   }
 
-  log("Скрипт запущен. Версия:", SCRIPT_VERSION);
+  log("script launched. version:", SCRIPT_VERSION);
 
-// если перехватчик уже установлен то ничего не делаем
+// if the interceptor is already installed we do nothing
   if (window.__GPTCaptureFetchInstalled === true) {
-    log("Перехватчик fetch уже установлен");
+    log("fetch interceptor is already installed");
     return;
   }
 
-// сохраняем оригинальный фетч в переменную
+// saving original fetcj to a variable
   const originalFetch = window.fetch;
 
   if (typeof originalFetch !== "function") {
-    reportError("FETCH_NOT_AVAILABLE", "Fetch API не найден");
+    reportError("FETCH_NOT_AVAILABLE", "Fetch API wasn't found");
     return;
   }
 
-// переопределяем фетч
+// overriding fetch
   window.fetch = function (...args) {
     let info = null;
 
     try {
-//    args содержит относительный адрес (типа /backend-api/f/conversation, [0])
-//    и настройки запрсоа типа { method: "POST", body: "...", [1}
+//    args contains relative address (like /backend-api/f/conversation, [0])
+//    and request parameters like { method: "POST", body: "...", [1}
       info = getRequestInfo(args, {
-//      location.href содержит полный адрес текущей страницы
+//      location.href contains the full address of the current page
         pageUrl: location.href,
         now: () => performance.now(),
       });
     } catch (e) {
-      reportError("REQUEST_INFO_FAILED", "Ошибка при разборе информации о запросе", e);
+      reportError("REQUEST_INFO_FAILED", "failed to parse request info", e);
     }
 
     const responsePromise = originalFetch.apply(this, args);
 
-// если запрос не подходит под параметры просто возвращаем responsePromise
+// if request doesn't fit the parameters just return responsePromise
     if (!info) {
       return responsePromise;
     }
@@ -66,22 +66,16 @@ export function initGPTInterceptor(options = {}) {
           try {
             info.meta = onRequestStart();
           } catch (e) {
-            log("Ошибка в onRequestStart:", e);
+            log("error at onRequestStart:", e);
           }
         }
-
-    log("Запрос ChatGPT:", info.url);
-    log("Время начала:", info.startedAt);
-
-    return responsePromise.then((response) => {
-      log("HTTP status:", response.status);
 
       let responseCopy;
 
       try {
         responseCopy = response.clone();
       } catch (error) {
-        reportError("RESPONSE_CLONE_FAILED", "Не удалось создать копию ответа", error);
+        reportError("RESPONSE_CLONE_FAILED", "failed to create answer copy", error);
         return response;
       }
 
@@ -99,7 +93,7 @@ export function initGPTInterceptor(options = {}) {
       parseResponseStream(responseCopy, {
         onEvent: handleEvent,
       }).catch((error) => {
-        reportError("RESPONSE_PARSING_FAILED", "Ошибка при обработке потока ответа", error);
+        reportError("RESPONSE_PARSING_FAILED", "failed at processing the response", error);
       });
 
       return response;
@@ -108,5 +102,5 @@ export function initGPTInterceptor(options = {}) {
 
   window.__GPTCaptureFetchInstalled = true;
 
-  log("Перехватчик fetch успешно установлен");
+  log("fetch interceptor successfully installed");
 }

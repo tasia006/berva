@@ -8,14 +8,13 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.update
+import org.example.berva.core.domain.repository.UserPreferencesRepository
 import org.example.berva.root.presentation.state.RootIntent
 import org.example.berva.root.presentation.state.RootState
-import org.example.berva.settings.domain.repository.UserPreferencesRepository
 
 class RootViewModel(
     userPreferencesRepository: UserPreferencesRepository
 ) : ViewModel() {
-//    NavigationTab.Home is default
     private val _uiState = MutableStateFlow(
         RootState(
             currentTheme = userPreferencesRepository.getTheme(),
@@ -41,8 +40,6 @@ class RootViewModel(
     fun onIntent(intent: RootIntent) {
         when (intent) {
             is RootIntent.SelectTab -> {
-//               updates rootstate by copying its previous state
-//               initializing it with new values being passed
                 _uiState.update { it.copy(selectedTab = intent.tab) }
             }
 
@@ -50,7 +47,6 @@ class RootViewModel(
                 _uiState.update { it.copy(selectedModel = intent.model) }
             }
 
-//            doesn't require "is" since CloseChat is data object
             RootIntent.CloseChat -> {
                 _uiState.update {
                     it.copy(

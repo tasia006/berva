@@ -8,12 +8,16 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.example.berva.ai_chat.presentation.state.AiChatIntent
 import org.example.berva.ai_chat.presentation.state.AiChatState
 import org.example.berva.ai_chat.presentation.webview.NativeWebView
 import org.example.berva.core.domain.model.AiService
+import org.example.berva.core.presentation.components.ErrorDialog
 import org.example.berva.core.presentation.components.ScreenLoadingIndicator
 
 @Composable
@@ -55,7 +59,13 @@ fun AiChatScreen(
             }
 
             is AiChatState.Error -> {
-                onBackClick()
+                var showDialog by rememberSaveable { mutableStateOf(true) }
+                if (showDialog) {
+                    ErrorDialog(
+                        message = state.message,
+                        onDismiss = { showDialog = false }
+                    )
+                }
             }
         }
     }

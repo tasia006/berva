@@ -12,6 +12,7 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
@@ -63,6 +64,13 @@ actual fun NativeWebView(
 //    a picture from camera
     var cameraPhotoUri by rememberSaveable { mutableStateOf<String?>(null) }
     var isCameraShot by rememberSaveable { mutableStateOf(false) }
+
+    DisposableEffect(Unit) {
+        onDispose {
+            fileCallback?.onReceiveValue(null)
+            fileCallback = null
+        }
+    }
 
 //    "rememberLauncherForActivityResult" registers and remembers launcher for external activity
     val filePicker = rememberLauncherForActivityResult(
@@ -129,7 +137,6 @@ actual fun NativeWebView(
                         crashCount++
                         if (crashCount < 3) {
                             Log.w(TAG, "[WEBVIEW] webview render process gone! recreating WebView (attempt $crashCount)...")
-                            crashCount++
                         } else {
                             Log.e(TAG, "[WEBVIEW] webview render process crashed too many times (>$crashCount). stopping retries.")
                         }
@@ -193,8 +200,14 @@ actual fun NativeWebView(
                 fileCallback?.onReceiveValue(null)
                 fileCallback = null
                 if (webViewRef === webView) webViewRef = null
-                webView.stopLoading()
-                webView.destroy()
+                runCatching {
+                    webView.stopLoading()
+                    webView.webChromeClient = null
+                    webView.webViewClient = android.webkit.WebViewClient()
+                    (webView.parent as? ViewGroup)?.removeView(webView)
+                    webView.removeAllViews()
+                    webView.destroy()
+                }
             },
             modifier = modifier
         )

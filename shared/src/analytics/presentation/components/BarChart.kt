@@ -16,6 +16,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
@@ -31,7 +32,6 @@ fun BarChart(
     modifier: Modifier = Modifier,
     title: String? = null,
     bars: List<BarModel>,
-    maxValue: Double,
     barWidth: Dp,
     horizontalArrangement: Arrangement.Horizontal? = null,
     emptyOverlayMessage: String? = null
@@ -94,12 +94,15 @@ fun BarChart(
                         verticalAlignment = Alignment.Bottom
                     ) {
                         bars.forEach { barModel ->
-                            BarItem(
-                                barModel = barModel,
-                                maxVal = maxValue,
-                                barWidth = barWidth,
-                                modifier = if (fitsOnScreen && horizontalArrangement == null) Modifier.weight(1f) else Modifier.width(minItemWidth)
-                            )
+                            key(barModel.label) {
+                                BarItem(
+                                    barModel = barModel,
+                                    barWidth = barWidth,
+                                    modifier = if (fitsOnScreen && horizontalArrangement == null) Modifier.weight(
+                                        1f
+                                    ) else Modifier.width(minItemWidth)
+                                )
+                            }
                         }
                     }
 

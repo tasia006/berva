@@ -1,6 +1,6 @@
 export async function parseResponseStream(response, options) {
   if (!response.body) {
-    throw new Error("Тело ответа отсутствует");
+    throw new Error("Response body is missing");
   }
 
   const reader = response.body.getReader();
@@ -10,28 +10,28 @@ export async function parseResponseStream(response, options) {
 
   try {
     while (true) {
-//    value - кусок данных, done - bool завершен ли поток
+//    value is a piece of datd, done - bool if the flow is over
       const { value, done } = await reader.read();
 
-// если завершён выходим из цикла
+// if done, exit the loop
       if (done) {
         break;
       }
 
-// добавляем в буфер декодированные данные
+// adding decoded data to the buffer
       buffer += decoder.decode(value, {
         stream: true,
       });
 
       let match;
 
-// символы в regex типа \n\n означают конец некоторого куска данных, прим.: buffer = 'data: {"text": "Привет"}\n\ndata: {"text": "мир"}\n\n'
+// regex symbols like \n\n mean the end of some piece of data, e.g.: buffer = 'data: {"text": "hello"}\n\ndata: {"text": "world"}\n\n'
       while ((match = /\r\n\r\n|\n\n|\r\r/.exec(buffer)) !== null) {
 
-//      берём первый кусочек (от 0 до индекса на которм совпадение с regex)
+//      we take the first piece (from 0 to index where it matches the regex)
         const rawEvent = buffer.slice(0, match.index);
 
-//      очищаем буфер от того что уже прочитали
+//      we clean the buffer from what we read
         buffer = buffer.slice(match.index + match[0].length);
 
         const event = parseSSEEvent(rawEvent);
@@ -42,10 +42,10 @@ export async function parseResponseStream(response, options) {
       }
     }
 
-    // Завершаем декодирование оставшихся байтов
+//     finishing decoding of the bytes left
     buffer += decoder.decode();
 
-    // Обрабатываем последнее событие, если оно осталось
+//  processing the last event if there is one
     if (buffer.trim()) {
       const event = parseSSEEvent(buffer);
 
@@ -63,44 +63,44 @@ export async function parseResponseStream(response, options) {
 
 function parseSSEEvent(rawEvent) {
 
-// очищаем от разных возможных переносов
+// cleaning up from possible line break
   const lines = rawEvent
     .replace(/\r\n/g, "\n")
     .replace(/\r/g, "\n")
     .split("\n");
 
-// по спецификации SSE если тип события явно не указан, он по умолчанию равен "message"
+// according to the SSE specification if event type was not specified, it's "message" by the default
   let eventType = "message";
 
-//  сюда будем складывать все куски данных
+//  here we put all the data pieces
   const dataLines = [];
 
   for (const line of lines) {
-//  если строка начинается с ":" это комментарий от сервера, пропускаем, если пустая строка - тоже
+//  if string starts with the ":" it's a comment and should be skipped. same for an empty string
     if (line.startsWith(":") || line === "") {
       continue;
     }
 
-// каждая строчка в SSE устроена по принципу Ключ: Значение
+// every string in SSE is key-value
     const separatorIndex = line.indexOf(":");
 
-//  всё, что до двоеточия - название поля
+//  everything before the colon is a field name
     const field = separatorIndex === -1 ? line : line.slice(0, separatorIndex);
 
-// всё что после - само значение
+// everything after - the value
     let value = separatorIndex === -1 ? "" : line.slice(separatorIndex + 1);
 
-// стандарт SSE требует ставить пробел после двоеточия, пропускаем
+// SSE standart requires to put a space after a colon, so we skip it
     if (value.startsWith(" ")) {
       value = value.slice(1);
     }
 
-// если есть тип события - меняем дефолтный
+// if there's an event type we change the default one
     if (field === "event") {
       eventType = value;
     }
 
-// добавляем строку в массив
+// adding a string to the array
     if (field === "data") {
       dataLines.push(value);
     }

@@ -8,7 +8,7 @@ data class AiResponsePayloadDto(
     val model: String,
     val tokens: Int = 0,
     val latencyMs: Long = 0,
-    val waterConsumption: WaterConsumptionDto,
+    val waterConsumption: WaterConsumptionDto? = null,
     val timestamp: Long
 )
 

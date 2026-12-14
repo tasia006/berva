@@ -1,28 +1,38 @@
 <resources>
+
+    <!--    Common   -->
+    <string name="mililiters">мл</string>
+    <string name="liters">Л</string>
+
+    <string name="error">Ошибка</string>
+
     <!--    Home Screen    -->
     <string name="home_top_string">Вы потратили</string>
     <string name="home_bottom_string">вашей дневной нормы\nдля ИИ сегодня (~%1$s воды)</string>
 
     <!-- Analytics Screen -->
-    <string name="analytics_daily_chart_title">Потрачено воды сегодня</string>
+    <string name="analytics_daily_chart_title">Потрачено воды в этот день</string>
+    <string name="analytics_daily_chart_title_today">Потрачено воды сегодня</string>
     <string name="analytics_weekly_chart_title">Потрачено воды на этой неделе</string>
     <string name="analytics_no_water_today">на ИИ сегодня не было потрачено воды!!\nхорошая работа ;)</string>
     <string name="analytics_no_water_that_day">на ИИ в этот день не было потрачено воды!!\nхорошая работа ;)</string>
+    <string name="analytics_no_water_weekly">на ИИ на этой неделе не было потрачено воды!!\nхорошая работа ;)</string>
 
     <!-- Settings Screen -->
+    <string name="settings_section_general">Общие</string>
+    <string name="settings_section_water_limit">Дневной лимит воды</string>
     <string name="settings_section_appearance">Внешний вид</string>
     <string name="settings_theme_title">Цветовая тема</string>
     <string name="settings_theme_classic">Синяя</string>
     <string name="settings_theme_pink">Розовая</string>
     <string name="settings_language_title">Язык</string>
+    <string name="water_limit_min_hint">Не менее %1$s</string>
+    <string name="water_limit_max_hint">Не более %1$s</string>
 
     <!-- Languages -->
     <string name="language_english">English</string>
     <string name="language_belarusian">Беларуская</string>
     <string name="language_russian">Русский</string>
-
-    <string name="mililiters">мл</string>
-    <string name="liters">Л</string>
 
     <!-- Actions -->
     <string name="action_ok">ОК</string>

@@ -1,4 +1,4 @@
-package org.example.berva.settings.domain.repository
+package org.example.berva.core.domain.repository
 
 import kotlinx.coroutines.flow.Flow
 import org.example.berva.core.domain.model.AppLanguage

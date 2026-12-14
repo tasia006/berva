@@ -10,4 +10,5 @@ sealed interface HomeState {
         val displayPercentage: Double,
         val consumedVolume: Double
     ) : HomeState
+    data class Error(val message: String) : HomeState
 }

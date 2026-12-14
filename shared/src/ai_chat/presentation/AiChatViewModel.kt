@@ -18,19 +18,19 @@ class AiChatViewModel(
     private val aiOutputRepository: AiOutputRepository
 ) : ViewModel() {
 
-//    private variable which keeps the current state and changes whenever state does
-//    MutableStateFlow notifies all the subscribers whenever value changes
+    //    private variable which keeps the current state and changes whenever state does
+    //    MutableStateFlow notifies all the subscribers whenever value changes
     private val _uiState = MutableStateFlow<AiChatState>(AiChatState.Loading)
 
-//    a way to access the state variable
+    //    a way to access the state variable
     val uiState: StateFlow<AiChatState> = _uiState.asStateFlow()
 
-//    loading script first things first when class is being initialized
+    //    loading script first things first when class is being initialized
     init {
         loadScript()
     }
 
-//    how to handle different events
+    //    how to handle different events
     fun onIntent(intent: AiChatIntent) {
         when (intent) {
             is AiChatIntent.MessageReceived -> handleMessage(intent.json)
@@ -42,21 +42,20 @@ class AiChatViewModel(
 
             _uiState.value = AiChatState.Loading
 
-            try {
-                val script = scriptRepository.getScript(service.scriptPath)
-                _uiState.value = AiChatState.Success(script)
-            } catch (e: Exception) {
-//                TODO: create an informational pop-up
-                _uiState.value = AiChatState.Error(e.message ?: "failed to load script")
-            }
+            _uiState.value = scriptRepository.getScript(service.scriptPath).fold(
+                onSuccess = { text -> AiChatState.Success(text) },
+                onFailure = { error -> AiChatState.Error(error.message ?: "error") }
+            )
         }
     }
 
     private fun handleMessage(json: String) {
         viewModelScope.launch {
-            aiOutputRepository.processAndSaveOutput(json)
+            runCatching {
+                aiOutputRepository.processAndSaveOutput(json)
+            }.onFailure { error ->
+                println("[AiChatViewModel] Failed to parse/save AI output: ${error.message}")
+            }
         }
-        println(json)
     }
-
 }

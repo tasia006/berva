@@ -5,6 +5,7 @@ import androidx.room.RoomDatabase
 import kotlinx.cinterop.ExperimentalForeignApi
 import platform.Foundation.NSApplicationSupportDirectory
 import platform.Foundation.NSFileManager
+import platform.Foundation.NSHomeDirectory
 import platform.Foundation.NSUserDomainMask
 
 @OptIn(ExperimentalForeignApi::class)
@@ -13,11 +14,12 @@ fun getDatabaseBuilder(): RoomDatabase.Builder<BervaDB> {
         directory = NSApplicationSupportDirectory,
         inDomain = NSUserDomainMask,
         appropriateForURL = null,
-        create = true, // эту папку система сама не создаёт
+        create = true,
         error = null,
     )
+    val path = dir?.path ?: (NSHomeDirectory() + "/Documents")
     return Room.databaseBuilder<BervaDB>(
-        name = requireNotNull(dir?.path) + "/berva.db",
+        name = "$path/berva.db",
         factory = { BervaDBConstructor.initialize() },
     )
 }

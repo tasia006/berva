@@ -4,22 +4,22 @@ import { calculateWaterConsumption } from "../ecologits_calculator.js";
 import { sendToNative } from "../bridge_to_app.js";
 import { detectGPTModel } from "../chat_gpt/model-detector.js";
 
-/* короче тут мы вызываем перехватчик и даём огромные инструкции что делаеть
-когда перехват только начался и как только он кончился
+/* here we call interceptor and give him a lot of instructions on what to do
+as the interception just started and as it's over
 
-буквально действие сразу после окончания работы это запуск обработки того
-что мы получили при перехвате и его отправка в котлин*/
+immediate action after the job is over is launching the processing of what we got
+during the interception and it's dispatch to kotlin*/
 
 initGPTInterceptor({
 
-// что делать в момент клика "отправить"
+// what to do as the "send" was pressed
   onRequestStart: () => {
     return {
       modelName: detectGPTModel()
     };
   },
 
-// что делать когда ответ нейросети готов
+// what to do when ai response is ready
   onResponseComplete: ({ text, meta, latencyMs }) => {
   try {
 
@@ -39,9 +39,7 @@ initGPTInterceptor({
           model: modelName,
           tokens: outputTokenCount,
           latencyMs: typeof latencyMs === "number" ? Math.round(latencyMs) : 0,
-          waterConsumption: waterConsumption,
-//          if debug mode is on passes text too
-          ...(window.__BERVA_DEBUG__ === true ? { text: text } : {})
+          waterConsumption: waterConsumption
         });
 
   } catch (error) {

@@ -1,4 +1,4 @@
-package org.example.berva.settings.domain.repository
+package org.example.berva.core.domain.repository
 
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -27,8 +27,11 @@ class IosUserPreferencesRepository : UserPreferencesRepository {
     }
 
     override fun getLanguage(): AppLanguage {
+        if (defaults.objectForKey("app_language") == null) {
+            return AppLanguage.fromSystemLocale()
+        }
         val langOrdinal = defaults.integerForKey("app_language").toInt()
-        return AppLanguage.entries.getOrElse(langOrdinal) { AppLanguage.ENGLISH }
+        return AppLanguage.entries.getOrElse(langOrdinal) { AppLanguage.fromSystemLocale() }
     }
 
     override fun saveLanguage(language: AppLanguage) {

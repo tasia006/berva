@@ -1,5 +1,8 @@
 export function sendToNative(data) {
   try {
+
+    if (!data) return;
+
     const payload = {
       type: "AI_RESPONSE",
       timestamp: Date.now(),
@@ -8,14 +11,13 @@ export function sendToNative(data) {
 
     const jsonString = JSON.stringify(payload);
 
-    // проверка моста в андроид
+    // check android webview bridge
     if (window.WebViewBridge && typeof window.WebViewBridge.postMessage === "function") {
       window.WebViewBridge.postMessage(jsonString);
-      console.log("[NativeBridge] Успешно отправлено в Android:", payload);
       return;
     }
 
-    // проверяем мост в айос
+    // check ios bridge
     if (
       window.webkit &&
       window.webkit.messageHandlers &&
@@ -23,12 +25,16 @@ export function sendToNative(data) {
       typeof window.webkit.messageHandlers.WebViewBridge.postMessage === "function"
     ) {
       window.webkit.messageHandlers.WebViewBridge.postMessage(jsonString);
-      console.log("[NativeBridge] Успешно отправлено в iOS:", payload);
       return;
     }
 
-    console.warn("[NativeBridge] Мост WebViewBridge не найден в window", payload);
+    if (window.__BERVA_DEBUG__) {
+          console.warn("[NativeBridge] WebViewBridge not found in window object.");
+        }
+
   } catch (error) {
-    console.error("[NativeBridge Error]:", error);
+    if (window.__BERVA_DEBUG__) {
+          console.error("[NativeBridge] Failed to post message to native code:", error.name || error);
+        }
   }
 }

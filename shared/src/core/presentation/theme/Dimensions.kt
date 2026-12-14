@@ -16,10 +16,10 @@ data class Dimensions(
     val button: ButtonDimensions = ButtonDimensions(),
     val list: ListDimensions = ListDimensions(),
     val dropdown: DropdownDimensions = DropdownDimensions(),
-    val progressBar: ProgressBarDimensions = ProgressBarDimensions(),
     val alpha: AlphaDimensions = AlphaDimensions(),
     val elevation: Dp = 8.dp,
-    val maxContentWidth: Dp = 680.dp
+    val maxContentWidth: Dp = 680.dp,
+    val maxFormWidth: Dp = 480.dp
 )
 
 @Immutable
@@ -35,12 +35,6 @@ data class ListDimensions(
 @Immutable
 data class DropdownDimensions(
     val width: Dp = 140.dp
-)
-
-@Immutable
-data class ProgressBarDimensions(
-    val indicatorSize: Dp = 200.dp,
-    val strokeWidth: Dp = 30.dp
 )
 
 @Immutable
@@ -89,10 +83,9 @@ data class ChartDimensions(
 data class NavBarDimensions(
     val height: Dp = 48.dp,
     val tabWidth: Dp = 68.dp,
-    val bottomPadding: Dp = 32.dp,
-    val clearance: Dp = height + bottomPadding + 16.dp
+    val bottomPadding: Dp = 24.dp,
+    val clearance: Dp = height + bottomPadding + SpacingDimensions().medium
 )
-
 
 @Immutable
 data class AlphaDimensions(
