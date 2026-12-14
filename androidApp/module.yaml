@@ -15,3 +15,6 @@ settings:
   android:
     namespace: org.example.berva
     applicationId: org.example.berva
+    signing:
+      enabled: true
+      propertiesFile: keystore.properties
