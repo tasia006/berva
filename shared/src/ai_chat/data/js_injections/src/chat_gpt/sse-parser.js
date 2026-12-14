@@ -29,6 +29,7 @@ function deltaDecoder() {
 function createCapture(message, startedAt) {
   return {
     messageId: message.id,
+    modelSlug: message.metadata?.model_slug || null,
     startedAt,
 
     channel: message.channel,
@@ -90,6 +91,7 @@ function finishCapture(capture, reason, onCapture, options = {}) {
 
   const result = {
     messageId: capture.messageId,
+    modelSlug: capture.modelSlug,
     channel: capture.channel,
     text,
 

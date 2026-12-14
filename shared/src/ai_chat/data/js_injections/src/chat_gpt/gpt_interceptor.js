@@ -63,13 +63,14 @@ export function initGPTInterceptor(options = {}) {
     }
 
     if (typeof onRequestStart === "function") {
-          try {
-            info.meta = onRequestStart();
-          } catch (e) {
-            log("error at onRequestStart:", e);
-          }
-        }
+      try {
+        info.meta = onRequestStart();
+      } catch (e) {
+        log("error at onRequestStart:", e);
+      }
+    }
 
+    return responsePromise.then((response) => {
       let responseCopy;
 
       try {
@@ -80,14 +81,14 @@ export function initGPTInterceptor(options = {}) {
       }
 
       const handleEvent = createEventHandler(info.startedAt, {
-              onCapture: (result) => {
-                if (typeof onResponseComplete === "function") {
-                  onResponseComplete({
-                    ...result,
-                    meta: info.meta
-                  });
-                }
-              },
+        onCapture: (result) => {
+          if (typeof onResponseComplete === "function") {
+            onResponseComplete({
+              ...result,
+              meta: info.meta
+            });
+          }
+        },
       });
 
       parseResponseStream(responseCopy, {
