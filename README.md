@@ -9,6 +9,10 @@ Berva is a Kotlin Multiplatform mobile application (iOS/Android) that allows to 
 
 
 
+https://github.com/user-attachments/assets/32a06e7d-765c-4f7d-af2e-4aec56e25358
+
+
+
 ## Key Features
 
 - **In-App AI Chat:** Browse and chat with AI directly inside a WebView.
