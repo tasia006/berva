@@ -2,6 +2,7 @@ package org.example.berva.analytics.presentation.state
 
 import androidx.compose.runtime.Immutable
 import org.example.berva.analytics.model.BarModel
+import org.example.berva.core.domain.model.AppLanguage
 import org.jetbrains.compose.resources.StringResource
 
 @Immutable
@@ -12,7 +13,8 @@ sealed interface AnalyticsState {
         val dateBarState: DateBarState,
         val dailyChartState: DailyChartState,
         val weeklyChartState: WeeklyChartState,
-        val activeGoalLiters: Double
+        val activeGoalLiters: Double,
+        val language: AppLanguage
     ) : AnalyticsState
 
     data object Loading : AnalyticsState

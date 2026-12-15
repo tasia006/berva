@@ -70,7 +70,8 @@ class AnalyticsViewModel(
                 dateBarState = buildDateBarState(selectedDate, earliestRecordDate),
                 dailyChartState = buildDailyChartState(modelWaterMap, selectedDate, activeGoal),
                 weeklyChartState = buildWeeklyChartState(weeklyWaterMap, selectedDate, activeGoal, language),
-                activeGoalLiters = activeGoal
+                activeGoalLiters = activeGoal,
+                language = language
             ) as AnalyticsState
         }
     }.catch { throwable ->

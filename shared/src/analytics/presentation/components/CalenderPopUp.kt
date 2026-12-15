@@ -33,13 +33,13 @@ import org.jetbrains.compose.resources.stringResource
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CalendarPopUp(
+    language: AppLanguage,
     minDateTimestamp: Long,
     initialSelectedDateMillis: Long,
     onDateSelected: (Long) -> Unit,
     onDismiss: () -> Unit
 ) {
     val dimensions = LocalDimensions.current
-    val currentLanguage = AppLanguage.fromSystemLocale()
     val todayUtc = utcMidnightFromLocal(startOfDay())
     val minUtc = utcMidnightFromLocal(minDateTimestamp)
 
@@ -103,7 +103,7 @@ fun CalendarPopUp(
                 headline = {
                     val selectedMillis = datePickerState.selectedDateMillis
                     val dateText = if (selectedMillis != null) {
-                        timestampToString(localStartOfDayFromUtc(selectedMillis), currentLanguage)
+                        timestampToString(localStartOfDayFromUtc(selectedMillis), language)
                     } else {
                         stringResource(Res.string.select_date)
                     }

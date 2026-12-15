@@ -50,6 +50,7 @@ fun AnalyticsScreen(
         is AnalyticsState.Success -> {
             if (showDatePicker) {
                 CalendarPopUp(
+                    language = state.language,
                     minDateTimestamp = state.dateBarState.minDateTimestamp,
                     initialSelectedDateMillis = state.dateBarState.currentDate,
                     onDateSelected = { selectedMillis ->
@@ -68,7 +69,7 @@ fun AnalyticsScreen(
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 DateSelectionBar(
-                    formattedDate = timestampToString(state.dateBarState.currentDate),
+                    formattedDate = timestampToString(state.dateBarState.currentDate, state.language),
                     onPreviousDayClick = { viewModel.onIntent(AnalyticsIntent.SelectPreviousDate) },
                     onNextDayClick = { viewModel.onIntent(AnalyticsIntent.SelectNextDate) },
                     onDateClick = { showDatePicker = true },

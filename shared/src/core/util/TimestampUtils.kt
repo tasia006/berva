@@ -82,22 +82,20 @@ object TimestampUtils {
     private val BELARUSIAN_DAYS_OF_WEEK = listOf("ПН", "АЎ", "СР", "ЧЦ", "ПТ", "СБ", "НД")
     private val ENGLISH_DAYS_OF_WEEK = listOf("M", "T", "W", "T", "F", "S", "S")
 
-    fun shortDayOfWeekNames(language: AppLanguage? = null): List<String> {
-        val currentLang = language ?: AppLanguage.fromSystemLocale()
-        return when (currentLang) {
+    fun shortDayOfWeekNames(language: AppLanguage): List<String> {
+        return when (language) {
             AppLanguage.RUSSIAN -> RUSSIAN_DAYS_OF_WEEK
             AppLanguage.BELARUSIAN -> BELARUSIAN_DAYS_OF_WEEK
             AppLanguage.ENGLISH -> ENGLISH_DAYS_OF_WEEK
         }
     }
 
-    fun timestampToString(timestamp: Long, language: AppLanguage? = null): String {
+    fun timestampToString(timestamp: Long, language: AppLanguage): String {
         val zone = zone()
         val localDate = Instant.fromEpochMilliseconds(timestamp)
             .toLocalDateTime(zone)
             .date
-        val currentLang = language ?: AppLanguage.fromSystemLocale()
-        val monthNames = when (currentLang) {
+        val monthNames = when (language) {
             AppLanguage.RUSSIAN -> RUSSIAN_MONTHS
             AppLanguage.BELARUSIAN -> BELARUSIAN_MONTHS
             AppLanguage.ENGLISH -> MonthNames.ENGLISH_ABBREVIATED

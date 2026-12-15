@@ -1,12 +1,9 @@
 package org.example.berva.core.domain.repository
 
-import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.StateFlow
 import org.example.berva.core.domain.model.AppLanguage
 
 interface UserPreferencesRepository {
-
-    val languageFlow: Flow<AppLanguage>
-
-    fun getLanguage(): AppLanguage
+    val languageFlow: StateFlow<AppLanguage>
     fun saveLanguage(language: AppLanguage)
 }

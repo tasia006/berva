@@ -8,9 +8,11 @@ import org.example.berva.core.data.database.BervaDB
 import org.example.berva.core.data.database.createBervaDatabase
 import org.example.berva.core.data.repository.AiOutputRepositoryImpl
 import org.example.berva.core.data.repository.ConsumptionAnalyticsRepositoryImpl
+import org.example.berva.core.data.repository.UserPreferencesRepositoryImpl
 import org.example.berva.core.domain.model.AiService
 import org.example.berva.core.domain.repository.AiOutputRepository
 import org.example.berva.core.domain.repository.ConsumptionAnalyticsRepository
+import org.example.berva.core.domain.repository.UserPreferencesRepository
 import org.example.berva.home.presentation.HomeViewModel
 import org.example.berva.root.presentation.RootViewModel
 import org.example.berva.settings.presentation.SettingsViewModel
@@ -39,6 +41,7 @@ val appModule = module {
     singleOf(::ConsumptionAnalyticsRepositoryImpl) bind ConsumptionAnalyticsRepository::class
     singleOf(::AiOutputRepositoryImpl) bind AiOutputRepository::class
     singleOf(::ScriptRepositoryImpl) bind ScriptRepository::class
+    singleOf(::UserPreferencesRepositoryImpl) bind UserPreferencesRepository::class
 
 //    "viewmodelOf" looks which repositories are requiered for each viewmodel
 //    and passes corresponding ones (from those singleOf created upper)
