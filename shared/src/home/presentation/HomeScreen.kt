@@ -23,12 +23,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import org.example.berva.core.domain.model.AiService
+import org.example.berva.ai_chat.domain.model.AiService
 import org.example.berva.core.presentation.components.ErrorDialog
 import org.example.berva.core.presentation.components.PrimaryButton
 import org.example.berva.core.presentation.components.ScreenLoadingIndicator
 import org.example.berva.core.presentation.theme.LocalDimensions
-import org.example.berva.core.util.VolumeFormatter
+import org.example.berva.core.util.formatVolume
 import org.example.berva.core.util.isExpandedWidth
 import org.example.berva.home.presentation.components.AnimatedVolumeProgressBar
 import org.example.berva.home.presentation.components.WaveBackground
@@ -161,7 +161,7 @@ private fun TopZone(
         Text(
             text = stringResource(
                 resource = Res.string.home_bottom_string,
-                VolumeFormatter.formatVolume(consumedVolume)
+                formatVolume(consumedVolume)
             ),
             color = MaterialTheme.colorScheme.onBackground,
             style = MaterialTheme.typography.titleLarge,

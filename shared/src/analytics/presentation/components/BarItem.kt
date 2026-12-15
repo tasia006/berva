@@ -24,9 +24,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import org.example.berva.analytics.model.BarModel
+import org.example.berva.core.domain.model.WaterLimits
 import org.example.berva.core.presentation.theme.AppAnimation
 import org.example.berva.core.presentation.theme.LocalDimensions
-import org.example.berva.core.util.VolumeFormatter
+import org.example.berva.core.util.formatVolume
 
 @Composable
 fun BarItem(
@@ -36,7 +37,7 @@ fun BarItem(
 ) {
     val dimensions = LocalDimensions.current
 
-    val goal = if (barModel.maxVal > 0) barModel.maxVal else VolumeFormatter.DEFAULT_WATER_LIMIT_LITERS
+    val goal = if (barModel.maxVal > 0) barModel.maxVal else WaterLimits.DEFAULT_LITERS
     val ratio = (barModel.value / goal).toFloat().coerceIn(0.04f, 1.0f)
 
     val activeColor = when {
@@ -66,7 +67,7 @@ fun BarItem(
         )
     ) {
         Text(
-            text = VolumeFormatter.formatVolume(barModel.value),
+            text = formatVolume(barModel.value),
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onBackground,
             maxLines = 1,

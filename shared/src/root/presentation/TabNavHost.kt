@@ -11,9 +11,9 @@ import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import org.example.berva.ai_chat.domain.model.AiService
 import org.example.berva.analytics.presentation.AnalyticsScreen
 import org.example.berva.analytics.presentation.AnalyticsViewModel
-import org.example.berva.core.domain.model.AiService
 import org.example.berva.core.presentation.theme.AppAnimation
 import org.example.berva.home.presentation.HomeScreen
 import org.example.berva.home.presentation.HomeViewModel

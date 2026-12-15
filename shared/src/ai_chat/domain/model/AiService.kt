@@ -1,7 +1,4 @@
-package org.example.berva.core.domain.model
-
-import org.example.berva.ai_chat.domain.model.AiServiceConfig
-import org.example.berva.ai_chat.domain.model.AuthProviders
+package org.example.berva.ai_chat.domain.model
 
 enum class AiService(val service: AiServiceConfig) {
     CHATGPT(

@@ -15,7 +15,7 @@ import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import org.example.berva.core.domain.model.AiService
+import org.example.berva.ai_chat.domain.model.AiService
 import org.example.berva.core.presentation.theme.LocalDimensions
 import org.example.berva.root.presentation.components.BottomNavigationBar
 

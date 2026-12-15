@@ -1,4 +1,4 @@
-package org.example.berva.core.di
+package org.example.berva.di
 
 import org.koin.core.context.startKoin
 import org.koin.core.module.Module

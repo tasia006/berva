@@ -10,13 +10,14 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import org.example.berva.core.domain.model.VolumeUnit
+import org.example.berva.core.domain.model.WaterLimits
 import org.example.berva.core.domain.repository.ConsumptionAnalyticsRepository
 import org.example.berva.core.domain.repository.UserPreferencesRepository
 import org.example.berva.core.util.TimestampUtils
 import org.example.berva.core.util.TimestampUtils.now
-import org.example.berva.core.util.VolumeFormatter
 import org.example.berva.settings.presentation.state.SettingsIntent
 import org.example.berva.settings.presentation.state.SettingsState
+import kotlin.math.roundToInt
 
 class SettingsViewModel(
     private val userPreferencesRepository: UserPreferencesRepository,
@@ -32,10 +33,8 @@ class SettingsViewModel(
         _selectedUnit
     ) { language, waterLimit, unit ->
         val textValue = if (unit == VolumeUnit.MILLILITERS) {
-            (waterLimit * 1000).toInt().toString()
-        } else {
-            waterLimit.toString()
-        }
+            unit.fromLiters(waterLimit).roundToInt().toString()
+        } else waterLimit.toString()
 
         SettingsState.Success(
             waterLimitText = textValue,
@@ -60,9 +59,9 @@ class SettingsViewModel(
 
             is SettingsIntent.EnterWaterVolume -> {
                 val rawNumber = intent.volume.replace(',', '.').toDoubleOrNull() ?: return
-                val liters = if (intent.unit == VolumeUnit.MILLILITERS) rawNumber / 1000.0 else rawNumber
+                val liters = intent.unit.toLiters(rawNumber)
 
-                if (liters in VolumeFormatter.MIN_WATER_LIMIT_LITERS..VolumeFormatter.MAX_WATER_LIMIT_LITERS) {
+                if (liters in WaterLimits.MIN_LITERS..WaterLimits.MAX_LITERS) {
                     runCatching {
                         viewModelScope.launch {
                             consumptionAnalyticsRepository.setWaterGoal(

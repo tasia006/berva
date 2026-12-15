@@ -1,4 +1,4 @@
-package org.example.berva.core.di
+package org.example.berva.di
 
 import org.example.berva.core.data.database.getDatabaseBuilder
 import org.example.berva.core.data.storage.KeyValueStorage

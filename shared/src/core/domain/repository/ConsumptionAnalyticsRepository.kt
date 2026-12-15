@@ -1,6 +1,7 @@
 package org.example.berva.core.domain.repository
 
 import kotlinx.coroutines.flow.Flow
+import kotlinx.datetime.DayOfWeek
 
 interface ConsumptionAnalyticsRepository {
 
@@ -13,5 +14,5 @@ interface ConsumptionAnalyticsRepository {
 
     fun getWaterSumPerModelForPeriod(startTimestamp: Long, endTimestamp: Long): Flow<Map<String, Double>>
 
-    fun getWeeklyWaterSumPerDay(weekStart: Long, weekEnd: Long): Flow<Map<Long, Double>>
+    fun getWeeklyWaterSumPerDay(weekStart: Long, weekEnd: Long): Flow< Map<DayOfWeek, Double > >
 }

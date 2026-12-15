@@ -10,6 +10,7 @@ import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.datetime.DayOfWeek
 import org.example.berva.analytics.model.BarModel
 import org.example.berva.analytics.presentation.state.AnalyticsIntent
 import org.example.berva.analytics.presentation.state.AnalyticsState
@@ -107,7 +108,11 @@ class AnalyticsViewModel(
         }
     }
 
-    private fun Map<Long, Double>.toWeeklyBarModels(selectedDate: Long, goal: Double, language: AppLanguage): List<BarModel> {
+    private fun Map<DayOfWeek, Double>.toWeeklyBarModels(
+        selectedDate: Long,
+        goal: Double,
+        language: AppLanguage
+    ): List<BarModel> {
         if (values.sum() == 0.0) return emptyList()
 
         val daysOfWeek = shortDayOfWeekNames(language)
@@ -115,7 +120,7 @@ class AnalyticsViewModel(
         val todayDayIndex = currentDayOfWeekIndex()
 
         return daysOfWeek.mapIndexed { index, dayLabel ->
-            val volume = this[index.toLong()] ?: 0.0
+            val volume = this[DayOfWeek.entries[index]] ?: 0.0
             val isToday = isCurrentWeek && (index == todayDayIndex)
             BarModel(
                 value = volume,
@@ -159,7 +164,7 @@ class AnalyticsViewModel(
     }
 
     private fun buildWeeklyChartState(
-        weeklyWaterMap: Map<Long, Double>,
+        weeklyWaterMap: Map< DayOfWeek, Double >,
         selectedDate: Long,
         goal: Double,
         language: AppLanguage

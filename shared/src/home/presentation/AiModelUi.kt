@@ -1,7 +1,7 @@
 package org.example.berva.home.presentation
 
 import androidx.compose.runtime.Immutable
-import org.example.berva.core.domain.model.AiService
+import org.example.berva.ai_chat.domain.model.AiService
 import org.example.berva.resources.Res
 import org.example.berva.resources.ic_chatgpt
 import org.example.berva.resources.ic_deepseek

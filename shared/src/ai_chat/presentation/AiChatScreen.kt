@@ -13,10 +13,10 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import org.example.berva.ai_chat.domain.model.AiService
 import org.example.berva.ai_chat.presentation.state.AiChatIntent
 import org.example.berva.ai_chat.presentation.state.AiChatState
 import org.example.berva.ai_chat.presentation.webview.NativeWebView
-import org.example.berva.core.domain.model.AiService
 import org.example.berva.core.presentation.components.ErrorDialog
 import org.example.berva.core.presentation.components.ScreenLoadingIndicator
 

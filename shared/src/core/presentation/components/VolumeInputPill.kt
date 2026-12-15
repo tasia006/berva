@@ -30,12 +30,15 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import org.example.berva.core.domain.model.VolumeUnit
+import org.example.berva.core.domain.model.WaterLimits
 import org.example.berva.core.presentation.theme.LocalDimensions
-import org.example.berva.core.util.VolumeFormatter
+import org.example.berva.core.util.formatVolumeWithUnit
+import org.example.berva.core.util.symbolRes
 import org.example.berva.resources.Res
 import org.example.berva.resources.water_limit_max_hint
 import org.example.berva.resources.water_limit_min_hint
 import org.jetbrains.compose.resources.stringResource
+import kotlin.math.roundToInt
 
 private val DecimalRegex = Regex("^[0-9]*[.,]?[0-9]*$")
 
@@ -56,9 +59,7 @@ fun VolumeInputPill(
     val keyboardController = LocalSoftwareKeyboardController.current
 
     val parsedNumber = inputText.replace(',', '.').toDoubleOrNull()
-    val rawLiters = if (parsedNumber != null) {
-        if (selectedUnit == VolumeUnit.MILLILITERS) parsedNumber / 1000.0 else parsedNumber
-    } else null
+    val rawLiters = parsedNumber?.let { selectedUnit.toLiters(it) }
 
     val errorHint = buildWaterLimitErrorHint(rawLiters, selectedUnit)
     var isFocused by remember { mutableStateOf(false) }
@@ -103,15 +104,11 @@ fun VolumeInputPill(
                             .onFocusChanged { focusState ->
                                 if (isFocused && !focusState.isFocused) {
                                     if (rawLiters != null) {
-                                        val clampedLiters = rawLiters.coerceIn(
-                                            VolumeFormatter.MIN_WATER_LIMIT_LITERS,
-                                            VolumeFormatter.MAX_WATER_LIMIT_LITERS
-                                        )
+                                        val clampedLiters = rawLiters.coerceIn(WaterLimits.MIN_LITERS, WaterLimits.MAX_LITERS)
                                         val clampedText = if (selectedUnit == VolumeUnit.MILLILITERS) {
-                                            (clampedLiters * 1000).toInt().toString()
-                                        } else {
-                                            clampedLiters.toString()
-                                        }
+                                            selectedUnit.fromLiters(clampedLiters).roundToInt().toString()
+                                        } else clampedLiters.toString()
+
                                         onValueEntered(clampedText)
                                         onValueCommitted(clampedText)
                                     } else {
@@ -161,12 +158,12 @@ private fun buildWaterLimitErrorHint(
 ): String? {
     if (rawLiters == null) return null
     return when {
-        rawLiters < VolumeFormatter.MIN_WATER_LIMIT_LITERS -> {
-            val minStr = VolumeFormatter.formatVolumeWithUnit(VolumeFormatter.MIN_WATER_LIMIT_LITERS, selectedUnit)
+        rawLiters < WaterLimits.MIN_LITERS -> {
+            val minStr = formatVolumeWithUnit(WaterLimits.MIN_LITERS, selectedUnit)
             stringResource(Res.string.water_limit_min_hint, minStr)
         }
-        rawLiters > VolumeFormatter.MAX_WATER_LIMIT_LITERS -> {
-            val maxStr = VolumeFormatter.formatVolumeWithUnit(VolumeFormatter.MAX_WATER_LIMIT_LITERS, selectedUnit)
+        rawLiters > WaterLimits.MAX_LITERS -> {
+            val maxStr = formatVolumeWithUnit(WaterLimits.MAX_LITERS, selectedUnit)
             stringResource(Res.string.water_limit_max_hint, maxStr)
         }
         else -> null

@@ -18,9 +18,9 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
+import org.example.berva.ai_chat.domain.model.AiService
 import org.example.berva.ai_chat.presentation.AiChatScreen
 import org.example.berva.ai_chat.presentation.AiChatViewModel
-import org.example.berva.core.domain.model.AiService
 import org.example.berva.core.presentation.theme.AppAnimation
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.parametersOf

@@ -1,6 +1,7 @@
-package org.example.berva.core.di
+package org.example.berva.di
 
 import org.example.berva.ai_chat.data.repository.ScriptRepositoryImpl
+import org.example.berva.ai_chat.domain.model.AiService
 import org.example.berva.ai_chat.domain.repository.ScriptRepository
 import org.example.berva.ai_chat.presentation.AiChatViewModel
 import org.example.berva.analytics.presentation.AnalyticsViewModel
@@ -9,7 +10,6 @@ import org.example.berva.core.data.database.createBervaDatabase
 import org.example.berva.core.data.repository.AiOutputRepositoryImpl
 import org.example.berva.core.data.repository.ConsumptionAnalyticsRepositoryImpl
 import org.example.berva.core.data.repository.UserPreferencesRepositoryImpl
-import org.example.berva.core.domain.model.AiService
 import org.example.berva.core.domain.repository.AiOutputRepository
 import org.example.berva.core.domain.repository.ConsumptionAnalyticsRepository
 import org.example.berva.core.domain.repository.UserPreferencesRepository
